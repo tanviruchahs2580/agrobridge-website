@@ -1,0 +1,39 @@
+import { describe, expect, it } from "vitest";
+import sitemap from "../app/sitemap";
+
+const PUBLIC_PATHS = [
+  "",
+  "/about",
+  "/business-model",
+  "/services",
+  "/services/drone",
+  "/services/agri-inputs",
+  "/services/machinery-tools",
+  "/farmers",
+  "/locations",
+  "/technology/agrobridge-app",
+  "/impact",
+  "/investors",
+  "/partners",
+  "/resources",
+  "/news",
+  "/contact",
+  "/quality-compliance",
+  "/privacy",
+  "/terms",
+];
+
+describe("sitemap", () => {
+  it("covers every public route in both locales with alternates", () => {
+    const entries = sitemap();
+    const urls = new Set(entries.map((e) => new URL(e.url).pathname));
+    for (const path of PUBLIC_PATHS) {
+      expect(urls.has(`/bn${path}`), `/bn${path}`).toBe(true);
+      expect(urls.has(`/en${path}`), `/en${path}`).toBe(true);
+    }
+    for (const entry of entries) {
+      expect(entry.alternates?.languages?.bn).toBeTruthy();
+      expect(entry.alternates?.languages?.en).toBeTruthy();
+    }
+  });
+});

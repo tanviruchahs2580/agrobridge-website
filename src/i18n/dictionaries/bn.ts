@@ -55,6 +55,8 @@ export const bn = {
     optional: "ঐচ্ছিক",
     requestService: "সেবার জন্য আবেদন করুন",
     verifyAvailability: "উপলব্ধতা যাচাই করুন",
+    revenueSource: "আয়ের উৎস",
+    revenueModel: "ব্যবসার ধরন",
   },
   hero: {
     eyebrow: "Integrated Agricultural Services & Technology Platform",

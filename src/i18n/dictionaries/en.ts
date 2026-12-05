@@ -57,6 +57,8 @@ export const en: Dictionary = {
     optional: "Optional",
     requestService: "Request this service",
     verifyAvailability: "Check availability",
+    revenueSource: "Revenue stream",
+    revenueModel: "Business type",
   },
   hero: {
     eyebrow: "Integrated Agricultural Services & Technology Platform",
