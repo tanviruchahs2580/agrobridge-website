@@ -48,7 +48,7 @@ export default async function ResourceArticlePage({
       />
       <Section>
         <div className={`${containerClass} max-w-3xl px-0`}>
-          <p className="text-sm text-charcoal/50">
+          <p className="text-sm text-charcoal/70">
             {dict.common.lastUpdated}: {article.updated}
           </p>
           <div className="mt-5 space-y-5">

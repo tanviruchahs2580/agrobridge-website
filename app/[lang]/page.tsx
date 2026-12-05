@@ -123,7 +123,7 @@ export default async function HomePage({
         <p className="mt-6 max-w-3xl leading-relaxed text-charcoal/70">
           {dict.snapshot.note}
         </p>
-        <p className="mt-2 text-sm text-charcoal/50">
+        <p className="mt-2 text-sm text-charcoal/70">
           {dict.snapshot.footnote} {dict.common.lastUpdated}: {metrics.lastUpdated}
         </p>
       </Section>
@@ -266,7 +266,7 @@ export default async function HomePage({
                   {dict.common.getService}
                 </div>
               </div>
-              <p className="mt-4 text-center text-[11px] text-charcoal/45">
+              <p className="mt-4 text-center text-[11px] text-charcoal/70">
                 {bn ? "চিত্রণমূলক প্রিভিউ" : "Illustrative preview"}
               </p>
             </div>
@@ -317,7 +317,7 @@ export default async function HomePage({
             <ul className="mt-3 divide-y divide-charcoal/10">
               {newsItems.map((item) => (
                 <li key={item.slug} className="py-3.5">
-                  <p className="text-xs font-semibold text-charcoal/50">
+                  <p className="text-xs font-semibold text-charcoal/70">
                     {item.date}
                   </p>
                   <Link

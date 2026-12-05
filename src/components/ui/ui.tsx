@@ -104,7 +104,7 @@ const STATUS_STYLES: Record<ServiceStatus, string> = {
   available: "border-forest/40 bg-forest/10 text-forest",
   limited: "border-warning/40 bg-warning/10 text-warning",
   pilot: "border-sage bg-sage/25 text-charcoal",
-  "coming-soon": "border-charcoal/20 bg-charcoal/5 text-charcoal/60",
+  "coming-soon": "border-charcoal/30 bg-charcoal/10 text-charcoal/75",
   unavailable: "border-danger/30 bg-danger/10 text-danger",
 };
 

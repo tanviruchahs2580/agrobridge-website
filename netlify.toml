@@ -1,0 +1,15 @@
+# Netlify deployment (preview hosting until the real domain is bought).
+# Next.js is detected automatically (Next Runtime); canonical URLs,
+# sitemap, and metadata use this preview origin for now. When the real
+# domain (e.g. agrobridge.com.bd) is configured in Netlify, update
+# NEXT_PUBLIC_SITE_URL below (and DNS) — no code change needed.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_SITE_URL = "https://agrobridge-website.netlify.app"
+
+[functions]
+  directory = ".netlify/functions-internal"

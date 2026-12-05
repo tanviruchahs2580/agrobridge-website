@@ -29,7 +29,7 @@ Request-changes verdict with 3 Critical / 9 Important. Fix pass (commit 06b80fc)
 
 ## Not run / blocked (honest gaps)
 
-- Lighthouse / Core Web Vitals field data: **not run** (no RUM; local preview only) — PRD §17 targets remain unverified.
+- Lighthouse (browser tool, local preview): `/en/investors` Accessibility 100 / Best Practices 100 / SEO 100; `/` (BN) initially 96 (color-contrast failures on `/50`/`/45` opacity text + coming-soon badge) → fixed to **100/100/100, zero failures**. The tool does not benchmark Performance; field RUM/Core Web Vitals still unavailable — PRD §17 field targets remain unverified.
 - Screen-reader manual pass: **not run** (keyboard/DOM labelled checks done; AT pass pending).
 - Real low-end Android device: **not run** (responsive CSS + 670px viewport geometry verified instead).
 - Backup/restore + rollback rehearsal: **not run** (no production/data tier in this repo; runbook defines procedure).
@@ -39,3 +39,10 @@ Request-changes verdict with 3 Critical / 9 Important. Fix pass (commit 06b80fc)
 ## Release candidate
 
 Branch `feat/enterprise-v2`, HEAD at time of report: see git log. Status: **staging/preview-ready; production blocked by external facts/systems** (not by website code defects found in review, after fix pass).
+
+## Addendum 2026-12-06 — Netlify hosting
+
+- Netlify site created: `agrobridge-website` → https://agrobridge-website.netlify.app (project `fb0f6aa6-96c6-4b59-9261-2b99d53e97f6`), linked locally; `netlify.toml` + GitHub Actions deploy workflow (`.github/workflows/deploy-netlify.yml`) committed.
+- Local `netlify deploy --build` on Windows fails bundling the Turbopack edge runtime (`Cannot find module './chunks/[turbopack]_runtime.js'`) — Linux CI build is the supported path (same reason GitHub CI builds pass).
+- First deploy is **blocked on one owner action**: repository secret `NETLIFY_AUTH_TOKEN` (workflow skips cleanly until present). After adding it, push/dispatch deploys and runs the full smoke against the live URL. No credential was copied from the local CLI config into GitHub.
+- Accessibility fixes from Lighthouse findings shipped with this addendum (badge + `/50`/`/45` → `/70` text, footer credit contrast); re-audit: home + investors 100/100/100, zero failures.

@@ -27,7 +27,7 @@ Verdict key: `PASS` evidenced · `BLOCKED` external fact/system · `N/A` rationa
 - [x] Lead BFF contract tests (validation, idempotency, consent stamp, refusal-without-target)
 - [x] Security headers + no-store + request-id (smoke-verified)
 - [ ] Authoritative lead endpoint live + persistence/outbox proven E2E — **BLOCKED-FEATURE**
-- [ ] Staging smoke on canonical-like URL — **PENDING deploy access**
+- [ ] Staging smoke on canonical-like URL — **PENDING first Netlify deploy** (site + CI workflow ready; awaiting `NETLIFY_AUTH_TOKEN` secret, then workflow smokes the live URL automatically)
 - [ ] Rollback rehearsed (redeploy previous build) — **PENDING staging**
 - [x] No secrets/PII in repo or client bundle (reviewed)
 

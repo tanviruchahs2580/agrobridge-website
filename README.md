@@ -103,9 +103,17 @@ the website integrates with the existing app's central operational data via API.
 
 ## Deploy
 
-Vercel-ready (static SSG + one Node API route). Import the repo, set the env vars above (especially
-`LEAD_WEBHOOK_URL` before announcing the forms), build command `npm run build`. Suggested production
-domain per blueprint: `agrobridge.com.bd` (verify availability/DNS first); future subdomains
+**Netlify (current preview hosting):** site `agrobridge-website` → https://agrobridge-website.netlify.app
+(`netlify.toml` in repo). Deploys run from GitHub Actions on Linux (`.github/workflows/deploy-netlify.yml`:
+build → deploy → live smoke). One-time setup: add the `NETLIFY_AUTH_TOKEN` repository secret
+(personal access token from app.netlify.com → User settings → Applications), then run the workflow
+manually or push to `main`. Local Windows `netlify deploy --build` fails in Turbopack edge bundling —
+use CI/Git builds. Before the real domain is bought, canonical URLs point at the netlify.app preview
+origin (`NEXT_PUBLIC_SITE_URL` in `netlify.toml`); updating that one value + DNS moves everything.
+
+Alternative: Vercel-ready (static SSG + one Node API route) — import the repo, set the env vars above
+(especially `LEAD_WEBHOOK_URL` before announcing the forms), build command `npm run build`. Suggested
+production domain per blueprint: `agrobridge.com.bd` (verify availability/DNS first); future subdomains
 `app.` / `ops.` / `invest.` are separate systems, out of scope here.
 
 ## Safety & isolation

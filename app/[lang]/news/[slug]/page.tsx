@@ -47,7 +47,7 @@ export default async function NewsArticlePage({
       />
       <Section>
         <div className={`${containerClass} max-w-3xl px-0`}>
-          <p className="text-sm font-semibold text-charcoal/50">{item.date}</p>
+          <p className="text-sm font-semibold text-charcoal/70">{item.date}</p>
           <p className="mt-5 text-lg leading-relaxed text-charcoal/85">
             {bn ? item.excerptBn : item.excerptEn}
           </p>

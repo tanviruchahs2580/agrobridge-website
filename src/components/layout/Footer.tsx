@@ -130,7 +130,7 @@ export function Footer({ lang, dict }: FooterProps) {
           >
             {dict.pages.accessibility.title}
           </Link>
-          <p className="w-full text-xs text-white/45 sm:w-auto sm:flex-1 sm:text-right">
+          <p className="w-full text-xs text-white/70 sm:w-auto sm:flex-1 sm:text-right">
             {dict.footer.photoCredit}
           </p>
         </div>

@@ -1,0 +1,41 @@
+name: Deploy to Netlify
+
+# Production preview hosting (until the real domain is bought).
+# Requires repository secret NETLIFY_AUTH_TOKEN (personal access token from
+# https://app.netlify.com/user/applications#personal-access-tokens).
+# Without the secret the job skips cleanly instead of failing.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "src/**"
+      - "proxy.ts"
+      - "next.config.ts"
+      - "netlify.toml"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/deploy-netlify.yml"
+
+jobs:
+  deploy:
+    if: ${{ secrets.NETLIFY_AUTH_TOKEN != '' }}
+    runs-on: ubuntu-latest
+    env:
+      NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+      NETLIFY_SITE_ID: fb0f6aa6-96c6-4b59-9261-2b99d53e97f6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Deploy production build to Netlify
+        run: npx -y netlify-cli deploy --build --prod
+      - name: Smoke production deployment
+        run: |
+          for i in $(seq 1 30); do curl -sf https://agrobridge-website.netlify.app/ >/dev/null && break || sleep 2; done
+          SMOKE_BASE_URL=https://agrobridge-website.netlify.app node scripts/smoke.mjs

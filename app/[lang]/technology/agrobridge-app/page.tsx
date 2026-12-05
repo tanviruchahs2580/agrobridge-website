@@ -72,7 +72,7 @@ export default async function TechnologyPage({
                 className="inline-flex items-center gap-2 rounded-full border border-charcoal/15 bg-white px-4 py-2 text-sm font-medium text-charcoal/80"
               >
                 {item}
-                <span className="text-xs font-semibold text-charcoal/50">
+                <span className="text-xs font-semibold text-charcoal/70">
                   {dict.common.comingSoon}
                 </span>
               </li>

@@ -47,7 +47,7 @@ export default async function ResourcesPage({
                 {bn ? article.summaryBn : article.summaryEn}
               </p>
               <div className="mt-5 flex items-center justify-between gap-3">
-                <span className="text-xs font-medium text-charcoal/50">
+                <span className="text-xs font-medium text-charcoal/70">
                   {dict.common.lastUpdated}: {article.updated}
                 </span>
                 <Link

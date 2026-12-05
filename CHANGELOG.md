@@ -4,6 +4,15 @@ All notable changes to the AgroBridge website are recorded here.
 
 ## [Unreleased]
 
+### Added
+
+- Netlify preview hosting configuration (`netlify.toml`, site `agrobridge-website`) and a GitHub Actions Linux deploy workflow with live smoke; first deploy awaits the `NETLIFY_AUTH_TOKEN` repository secret.
+- Enterprise V2 upgrade: canonical BN-at-root routing, PRD sitemap routes, hardened lead API, security headers, design tokens/fonts, mobile action bar.
+
+### Fixed
+
+- Lighthouse color-contrast failures (badge + low-opacity text raised to `/70`; footer credit contrast) — home and investors now score 100/100/100 (Accessibility/Best Practices/SEO, local preview).
+
 ## [1.0.0] - 2026-12-05
 
 ### Added

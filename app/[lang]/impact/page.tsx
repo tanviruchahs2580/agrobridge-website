@@ -75,7 +75,7 @@ export default async function ImpactPage({
               key={label}
               className="rounded-2xl border border-dashed border-charcoal/20 bg-soft p-6"
             >
-              <dd className="text-lg font-bold text-charcoal/45">
+              <dd className="text-lg font-bold text-charcoal/70">
                 {dict.common.notReported}
               </dd>
               <dt className="mt-2 text-sm font-medium leading-relaxed text-charcoal/60">
@@ -84,7 +84,7 @@ export default async function ImpactPage({
             </div>
           ))}
         </dl>
-        <p className="mt-4 text-sm text-charcoal/50">
+        <p className="mt-4 text-sm text-charcoal/70">
           {dict.common.lastUpdated}: {metrics.lastUpdated}
         </p>
 
@@ -96,7 +96,7 @@ export default async function ImpactPage({
           <article className="rounded-3xl border border-charcoal/10 p-7 sm:p-9">
             <h2 className="text-xl font-bold text-charcoal">{page.casesTitle}</h2>
             <p className="mt-3 leading-relaxed text-charcoal/80">{page.casesText}</p>
-            <p className="mt-4 text-sm text-charcoal/50">
+            <p className="mt-4 text-sm text-charcoal/70">
               {bn
                 ? "নিবন্ধিত কৃষক: ১০০ · কেন্দ্র: ২ · এলাকা: পুঠিয়া-কেন্দ্রিক"
                 : "Registered farmers: 100 · Centres: 2 · Area: Puthia-focused"}
