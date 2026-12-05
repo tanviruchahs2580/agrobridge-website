@@ -1,18 +1,27 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri } from "next/font/google";
+import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import "@/app/globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { siteConfig } from "@/config/site";
+import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { phoneHref, siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, locales } from "@/i18n/locales";
 
-const hindSiliguri = Hind_Siliguri({
-  subsets: ["bengali", "latin"],
+/* PRD §6.3: Inter for Latin, Noto Sans Bengali for Bangla glyphs. */
+const inter = Inter({
+  subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-hind-siliguri",
+  variable: "--font-inter",
+  display: "swap",
+});
+
+const notoSansBengali = Noto_Sans_Bengali({
+  subsets: ["bengali"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-bengali",
   display: "swap",
 });
 
@@ -40,7 +49,10 @@ export default async function LocaleLayout({
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang === "bn" ? "bn-BD" : lang} className={hindSiliguri.variable}>
+    <html
+      lang={lang === "bn" ? "bn-BD" : lang}
+      className={`${inter.variable} ${notoSansBengali.variable}`}
+    >
       <body className="bg-white font-sans text-charcoal antialiased">
         <a
           href="#main"
@@ -56,6 +68,14 @@ export default async function LocaleLayout({
         />
         <main id="main">{children}</main>
         <Footer lang={lang} dict={dict} />
+        <div aria-hidden="true" className="h-16 md:hidden" />
+        <MobileActionBar
+          lang={lang}
+          centreLabel={dict.nav.locations}
+          serviceLabel={dict.common.getService}
+          callLabel={dict.common.callUs}
+          phoneHref={phoneHref}
+        />
       </body>
     </html>
   );

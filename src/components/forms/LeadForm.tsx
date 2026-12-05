@@ -20,7 +20,9 @@ type ErrorKey =
   | "email"
   | "organisation"
   | "message"
-  | "consent";
+  | "consent"
+  | "village"
+  | "upazila";
 
 const ERROR_FIELD_MAP: Record<string, ErrorKey> = {
   name: "name",
@@ -29,7 +31,15 @@ const ERROR_FIELD_MAP: Record<string, ErrorKey> = {
   organisation: "organisation",
   message: "message",
   consent: "consent",
+  village: "village",
+  upazila: "upazila",
 };
+
+function newIdempotencyKey(): string {
+  return typeof crypto !== "undefined" && "randomUUID" in crypto
+    ? crypto.randomUUID()
+    : `idem-${Date.now()}`;
+}
 
 const inputClass =
   "mt-1.5 w-full rounded-lg border border-charcoal/20 bg-white px-3.5 py-3 text-base text-charcoal placeholder:text-charcoal/40 focus:border-forest";
@@ -55,6 +65,7 @@ export function LeadForm({
   const [values, setValues] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
+  const [idempotencyKey, setIdempotencyKey] = useState(newIdempotencyKey);
   const [fieldErrors, setFieldErrors] = useState<Partial<Record<ErrorKey, string>>>({});
   const [formError, setFormError] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "failed">(
@@ -80,6 +91,13 @@ export function LeadForm({
       name: values.name?.trim() ?? "",
       consent,
       website,
+      locale:
+        typeof document !== "undefined" &&
+        document.documentElement.lang.toLowerCase().startsWith("en")
+          ? "en"
+          : "bn",
+      sourcePath:
+        typeof window !== "undefined" ? window.location.pathname : undefined,
     };
     const put = (key: string) => {
       const v = values[key]?.trim();
@@ -139,27 +157,37 @@ export function LeadForm({
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
-        headers: { "content-type": "application/json" },
+        headers: {
+          "content-type": "application/json",
+          "Idempotency-Key": idempotencyKey,
+        },
         body: JSON.stringify(clientResult.data),
       });
       const data = (await response.json()) as {
-        ok: boolean;
-        referenceId?: string;
-        error?: string;
-        errors?: Array<{ field: string }>;
+        success?: boolean;
+        data?: { referenceCode?: string };
+        error?: {
+          code?: string;
+          fieldErrors?: Record<string, string>;
+        };
       };
-      if (response.ok && data.ok && data.referenceId) {
-        setReferenceId(data.referenceId);
+      if (response.status === 201 && data.success && data.data?.referenceCode) {
+        setReferenceId(data.data.referenceCode);
         setStatus("success");
         return;
       }
-      if (response.status === 400 && data.errors) {
-        setFieldErrors(
-          mapErrors(data.errors.map((e) => ({ path: [e.field] }))),
-        );
+      if (response.status === 422 && data.error?.fieldErrors) {
+        const next: Partial<Record<ErrorKey, string>> = {};
+        for (const field of Object.keys(data.error.fieldErrors)) {
+          const key = ERROR_FIELD_MAP[field];
+          if (key) next[key] = labels.errors[key];
+        }
+        setFieldErrors(next);
         setFormError(labels.errors.generic);
-      } else {
+      } else if (response.status === 503) {
         setFormError(labels.errors.deliveryFailed);
+      } else {
+        setFormError(labels.errors.generic);
       }
       setStatus("failed");
     } catch {
@@ -246,6 +274,7 @@ export function LeadForm({
           value={type}
           onChange={(e) => {
             setType(e.target.value as LeadType);
+            setIdempotencyKey(newIdempotencyKey());
             setFieldErrors({});
             setFormError(null);
           }}
@@ -293,9 +322,17 @@ export function LeadForm({
 
       {showFarmerExtras ? (
         <div className="grid gap-5 sm:grid-cols-2">
-          {textField({ name: "village", label: labels.fields.village })}
+          {textField({
+            name: "village",
+            label: labels.fields.village,
+            required: true,
+          })}
           {textField({ name: "union", label: labels.fields.union })}
-          {textField({ name: "upazila", label: labels.fields.upazila })}
+          {textField({
+            name: "upazila",
+            label: labels.fields.upazila,
+            required: true,
+          })}
           {textField({ name: "mainCrop", label: labels.fields.mainCrop })}
           {textField({
             name: "farmSize",

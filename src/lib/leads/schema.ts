@@ -35,27 +35,33 @@ const optionalPhone = z
 
 const optionalText = (max = 120) => z.string().trim().max(max).optional();
 
+/** Consent wording version stamped onto every delivered lead (PRD §10.1). */
+export const CONSENT_WORDING_VERSION = "website-forms-v2-2026-12-05";
+
 const baseFields = {
-  name: z.string().trim().min(2).max(80),
+  name: z.string().trim().min(2).max(120),
   consent: z.literal(true),
   website: z.literal(""),
+  locale: z.enum(["bn", "en"]).optional(),
+  sourcePath: z.string().startsWith("/").max(200).optional(),
 };
 
-const farmerLead = z.object({
+const farmerLead = z.strictObject({
   type: z.literal("farmer"),
   ...baseFields,
   phone: requiredPhone,
-  email: z.string().trim().regex(emailPattern).optional(),
-  village: optionalText(),
+  email: z.string().trim().regex(emailPattern).max(254).optional(),
+  // PRD §10.2: village and upazila are required for registration requests.
+  village: z.string().trim().min(2).max(120),
   union: optionalText(),
-  upazila: optionalText(),
+  upazila: z.string().trim().min(2).max(120),
   mainCrop: optionalText(),
   farmSize: optionalText(60),
   preferredCentre: z.enum(["mollapara", "taherpur"]).optional(),
-  message: optionalText(2000),
+  message: optionalText(1000),
 });
 
-const serviceLead = z.object({
+const serviceLead = z.strictObject({
   type: z.literal("service"),
   ...baseFields,
   phone: requiredPhone,
@@ -65,29 +71,29 @@ const serviceLead = z.object({
   message: z.string().trim().min(10).max(2000),
 });
 
-const investorLead = z.object({
+const investorLead = z.strictObject({
   type: z.literal("investor"),
   ...baseFields,
-  email: z.string().trim().regex(emailPattern),
+  email: z.string().trim().regex(emailPattern).max(254),
   phone: optionalPhone,
   organisation: optionalText(),
   message: optionalText(2000),
 });
 
-const partnerLead = z.object({
+const partnerLead = z.strictObject({
   type: z.literal("partner"),
   ...baseFields,
   phone: requiredPhone,
   organisation: z.string().trim().min(2).max(120),
-  email: z.string().trim().regex(emailPattern).optional(),
+  email: z.string().trim().regex(emailPattern).max(254).optional(),
   message: optionalText(2000),
 });
 
-const contactLead = z.object({
+const contactLead = z.strictObject({
   type: z.literal("contact"),
   ...baseFields,
   phone: optionalPhone,
-  email: z.string().trim().regex(emailPattern).optional(),
+  email: z.string().trim().regex(emailPattern).max(254).optional(),
   message: z.string().trim().min(10).max(2000),
 });
 

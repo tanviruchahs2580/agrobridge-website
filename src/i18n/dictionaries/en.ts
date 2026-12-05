@@ -466,14 +466,14 @@ export const en: Dictionary = {
       organisation: "Organisation",
       message: "Message",
       consent:
-        "I consent to AgroBridge using the information I provide to deliver services and contact me.",
+        "I agree that AgroBridge may use the information I provide to respond to this request and make necessary follow-up contact.",
     },
     placeholders: {
       phone: "01XXXXXXXXX",
       farmSize: "e.g. 2 acres",
       message: "Tell us what you need…",
     },
-    successTitle: "Thank you — your request has been received.",
+    successTitle: "Your request has been received.",
     successText:
       "Please keep your reference number. Our team will verify and contact you soon.",
     referenceLabel: "Reference number",
@@ -483,6 +483,8 @@ export const en: Dictionary = {
       email: "Enter a valid email address.",
       organisation: "Please enter your organisation name.",
       message: "Please write a message (at least 10 characters).",
+      village: "Please enter your village name.",
+      upazila: "Please enter your upazila name.",
       consent: "Consent is required to proceed.",
       generic: "Something went wrong. Please try again.",
       deliveryFailed:
