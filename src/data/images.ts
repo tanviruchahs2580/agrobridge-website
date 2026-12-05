@@ -7,21 +7,21 @@ export interface SiteImage {
 
 /**
  * Temporary launch photography (Unsplash). Every ID below was verified
- * HTTP 200 on 2026-12-05 (see docs/audit/env-and-image-audit.md).
- * Replace entries with AgroBridge's own field photography post-launch;
- * keep alt text honest — never caption stock imagery as AgroBridge operations.
+ * HTTP 200 AND visually identified on 2026-12-05 (see
+ * docs/audit/env-and-image-audit.md) — alt text describes what the
+ * photograph actually shows. Replace with AgroBridge's own field
+ * photography post-launch; never caption stock imagery as AgroBridge ops.
  */
 export const verifiedImageIds: ReadonlySet<string> = new Set([
-  "photo-1625246333195-78d9c38ad449",
-  "photo-1560493676-04071c5f467b",
-  "photo-1586771107445-d3ca888129ff",
-  "photo-1416879595882-3373a0480b5b",
-  "photo-1508614589041-895b88991e3e",
-  "photo-1473188588951-666fce8e7c68",
-  "photo-1499529112087-3cb3b73cec95",
-  "photo-1592982537447-7440770cbfc9",
-  "photo-1536657464919-892534f60d6e",
-  "photo-1589923188900-85dae523342b",
+  "photo-1625246333195-78d9c38ad449", // young corn plants in rows
+  "photo-1560493676-04071c5f467b", // wide crop rows at sunset
+  "photo-1530836369250-ef72a3f5cda8", // hand placing seedling in tray
+  "photo-1508614589041-895b88991e3e", // white drone close-up
+  "photo-1574943320219-553eb213f72d", // tractor ploughing flooded paddy
+  "photo-1592982537447-7440770cbfc9", // green and golden field patches
+  "photo-1586771107445-d3ca888129ff", // young seedling rows
+  "photo-1499529112087-3cb3b73cec95", // golden wheat ears at sunset
+  "photo-1589923188900-85dae523342b", // woman planting seedlings in field
 ]);
 
 function unsplash(id: string, width = 1600): string {
@@ -30,21 +30,21 @@ function unsplash(id: string, width = 1600): string {
 
 export const images = {
   hero: {
-    src: unsplash("photo-1473188588951-666fce8e7c68", 2400),
-    altBn: "চাষযোগ্য জমি ও নদীর ওপর আকাশ থেকে তোলা দৃশ্য",
-    altEn: "Aerial view over cultivated land and a river",
+    src: unsplash("photo-1625246333195-78d9c38ad449", 2400),
+    altBn: "সারি সারিতে বেড়ে ওঠা তরুণ ভুট্টা গাছ",
+    altEn: "Young corn plants growing in rows",
     credit: "Unsplash",
   },
   farmerTech: {
-    src: unsplash("photo-1586771107445-d3ca888129ff"),
-    altBn: "মাঠে ট্যাবলেট হাতে কৃষক",
-    altEn: "A farmer holding a tablet in a field",
+    src: unsplash("photo-1560493676-04071c5f467b"),
+    altBn: "সূর্যাস্তের আলোয় বিস্তৃত ফসলের সারি",
+    altEn: "Wide rows of crops at sunset",
     credit: "Unsplash",
   },
   planting: {
-    src: unsplash("photo-1416879595882-3373a0480b5b"),
-    altBn: "মাটিতে চারা রোপণ করছেন হাত",
-    altEn: "Hands planting a seedling in soil",
+    src: unsplash("photo-1530836369250-ef72a3f5cda8"),
+    altBn: "বীজের ট্রেতে চারা বসাচ্ছেন হাত",
+    altEn: "A hand placing a seedling into a seed tray",
     credit: "Unsplash",
   },
   droneSky: {
@@ -54,39 +54,39 @@ export const images = {
     credit: "Unsplash",
   },
   droneField: {
-    src: unsplash("photo-1589923188900-85dae523342b"),
-    altBn: "জমির ওপরে ড্রোন",
-    altEn: "A drone over farmland",
+    src: unsplash("photo-1508614589041-895b88991e3e"),
+    altBn: "আকাশে উড়ন্ত ড্রোন",
+    altEn: "A drone flying in the sky",
     credit: "Unsplash",
   },
   tractor: {
-    src: unsplash("photo-1625246333195-78d9c38ad449"),
-    altBn: "জমিতে যন্ত্রপাতি নিয়ে কাজ",
-    altEn: "Machinery working a field",
+    src: unsplash("photo-1574943320219-553eb213f72d"),
+    altBn: "পানিভরা ধানক্ষেতে ট্রাক্টরে চাষ করছেন কৃষক",
+    altEn: "A farmer ploughing a flooded paddy field with a tractor",
     credit: "Unsplash",
   },
   cropRows: {
-    src: unsplash("photo-1560493676-04071c5f467b"),
-    altBn: "সারি সারি ফসলের মাঠ উপর থেকে",
-    altEn: "Rows of crops seen from above",
+    src: unsplash("photo-1592982537447-7440770cbfc9"),
+    altBn: "সবুজ ও সোনালি জমির প্যাচ",
+    altEn: "Patches of green and golden farmland",
     credit: "Unsplash",
   },
   greenhouse: {
-    src: unsplash("photo-1499529112087-3cb3b73cec95"),
-    altBn: "গ্রিনহাউসে চারা গাছ",
-    altEn: "Seedlings inside a greenhouse",
+    src: unsplash("photo-1586771107445-d3ca888129ff"),
+    altBn: "মাটিতে সারিবদ্ধ তরুণ চারা",
+    altEn: "Rows of young seedlings in soil",
     credit: "Unsplash",
   },
   riceField: {
-    src: unsplash("photo-1592982537447-7440770cbfc9"),
-    altBn: "ধানক্ষেতের সবুজ প্রাকৃতিক দৃশ্য",
-    altEn: "A green rice-field landscape",
+    src: unsplash("photo-1499529112087-3cb3b73cec95"),
+    altBn: "সোনালি গমক্ষেত সূর্যের আলোয়",
+    altEn: "A golden wheat field in sunlight",
     credit: "Unsplash",
   },
   fieldWork: {
-    src: unsplash("photo-1536657464919-892534f60d6e"),
-    altBn: "ফসলের মাঠে কাজ চলছে",
-    altEn: "Work underway in a crop field",
+    src: unsplash("photo-1589923188900-85dae523342b"),
+    altBn: "মাঠে চারা রোপণ করছেন কৃষক",
+    altEn: "A farmer planting seedlings in a field",
     credit: "Unsplash",
   },
 } as const satisfies Record<string, SiteImage>;

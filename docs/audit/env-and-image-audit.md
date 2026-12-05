@@ -32,3 +32,17 @@ Verified HTTP 200 (eligible):
 Rejected (404, excluded): `photo-1500937386664-56d9f1d7e39e`, `photo-1625246333528-7978c8bbb1e2`
 
 Temporary photography only — replace with AgroBridge's own field photography after launch (blueprint §12 target 70–80% own imagery). Unsplash credit in footer.
+
+## Visual verification addendum (2026-12-05, browser screenshots)
+
+HTTP 200 proved existence, not subject. Every image was screenshot-identified:
+
+- `photo-1473188588951-666fce8e7c68` = leather bag → **dropped** (was hero; caught by screenshot critique)
+- `photo-1536657464919-892534f60d6e` = oranges on tree → dropped
+- `photo-1416879595882-3373a0480b5b` = soil-scoop flat-lay → dropped (weak fit)
+- `photo-1595855759920-86582396756a` = asparagus → dropped
+- `photo-1585320806297-9794b3e4eeae` = flower garden path → dropped
+- `photo-1595273670150-bd0c3c392e46` = chef with desserts → dropped
+- `photo-1605000797499-95a51c5269ae` = strawberry pickers (back view) → not used
+
+Final verified pool (9): corn sprouts `1625246333195` (hero), wide crop rows `1560493676`, seed-tray hand `1530836369250`, drone `1508614589041`, paddy tractor `1574943320219`, field patches `1592982537447`, seedling rows `1586771107445`, wheat ears `1499529112087`, planter `1589923188900`. Alt text in `src/data/images.ts` describes each photograph truthfully.

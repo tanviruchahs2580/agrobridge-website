@@ -377,12 +377,19 @@ export function LeadForm({
       </div>
 
       <div>
-        <label className="flex items-start gap-3 text-sm text-charcoal/90">
+        <label
+          htmlFor={fieldId("consent")}
+          className="flex items-start gap-3 text-sm text-charcoal/90"
+        >
           <input
+            id={fieldId("consent")}
             type="checkbox"
             checked={consent}
             onChange={(e) => setConsent(e.target.checked)}
             aria-invalid={fieldErrors.consent ? true : undefined}
+            aria-describedby={
+              fieldErrors.consent ? `${fieldId("consent")}-error` : undefined
+            }
             className="mt-0.5 h-5 w-5 shrink-0 accent-forest"
           />
           <span>
@@ -391,7 +398,12 @@ export function LeadForm({
           </span>
         </label>
         {fieldErrors.consent ? (
-          <p className="mt-1.5 text-sm text-red-700">{fieldErrors.consent}</p>
+          <p
+            id={`${fieldId("consent")}-error`}
+            className="mt-1.5 text-sm text-red-700"
+          >
+            {fieldErrors.consent}
+          </p>
         ) : null}
       </div>
 

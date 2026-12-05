@@ -73,7 +73,7 @@ export default async function HomePage({
           className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-charcoal/10"
         />
         <div className={`relative ${containerClass} pb-16 pt-40 sm:pb-20`}>
-          <p className="text-sm font-semibold tracking-wide text-sage">
+          <p className="text-sm font-semibold tracking-wide text-sage [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]">
             {dict.hero.eyebrow}
           </p>
           <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-6xl">
@@ -99,13 +99,19 @@ export default async function HomePage({
       {/* Current snapshot */}
       <Section soft>
         <SectionTitle title={dict.snapshot.title} subtitle={dict.snapshot.subtitle} />
-        <dl className="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-5">
+        <dl className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
           {metricTiles.map((tile) => (
             <div
               key={tile.label}
               className="rounded-2xl border border-charcoal/10 bg-white p-5"
             >
-              <dd className="text-3xl font-bold text-forest sm:text-4xl">
+              <dd
+                className={
+                  tile.value.length <= 3
+                    ? "text-3xl font-bold text-forest sm:text-4xl"
+                    : "text-xl font-bold leading-snug text-forest sm:text-2xl"
+                }
+              >
                 {tile.value}
               </dd>
               <dt className="mt-1.5 text-sm font-medium text-charcoal/70">

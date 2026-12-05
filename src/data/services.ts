@@ -86,7 +86,7 @@ export const services: Service[] = [
     detailsBn: ["ফসল ও জমি সংক্রান্ত পরামর্শ", "কেন্দ্রে এসে অথবা আবেদনের মাধ্যমে", "মাঠপর্যায়ের ফলো-আপ"],
     detailsEn: ["Advice on crops and land", "In person at a centre or via request", "Field-level follow-up"],
     status: "available",
-    imageKey: "farmerTech",
+    imageKey: "fieldWork",
   },
 ];
 

@@ -56,7 +56,13 @@ export default async function ImpactPage({
               key={tile.label}
               className="rounded-2xl border border-forest/25 bg-white p-6"
             >
-              <dd className="text-2xl font-bold text-forest sm:text-3xl">
+              <dd
+                className={
+                  tile.value.length <= 3
+                    ? "text-2xl font-bold text-forest sm:text-3xl"
+                    : "text-lg font-bold leading-snug text-forest sm:text-xl"
+                }
+              >
                 {tile.value}
               </dd>
               <dt className="mt-2 text-sm font-medium leading-relaxed text-charcoal/70">
