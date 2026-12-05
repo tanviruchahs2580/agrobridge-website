@@ -3,7 +3,7 @@ name: Deploy to Netlify
 # Production preview hosting (until the real domain is bought).
 # Requires repository secret NETLIFY_AUTH_TOKEN (personal access token from
 # https://app.netlify.com/user/applications#personal-access-tokens).
-# Without the secret the job skips cleanly instead of failing.
+# Without the secret the deploy job is skipped cleanly (check job reports it).
 
 on:
   workflow_dispatch:
@@ -20,8 +20,20 @@ on:
       - ".github/workflows/deploy-netlify.yml"
 
 jobs:
+  check-secret:
+    runs-on: ubuntu-latest
+    outputs:
+      has-token: ${{ steps.check.outputs.has-token }}
+    steps:
+      - id: check
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          if [ -n "$NETLIFY_AUTH_TOKEN" ]; then echo "has-token=true" >> "$GITHUB_OUTPUT"; else echo "has-token=false" >> "$GITHUB_OUTPUT"; echo "::warning::NETLIFY_AUTH_TOKEN secret not set — deploy will be skipped."; fi
+
   deploy:
-    if: ${{ secrets.NETLIFY_AUTH_TOKEN != '' }}
+    needs: check-secret
+    if: ${{ needs.check-secret.outputs.has-token == 'true' }}
     runs-on: ubuntu-latest
     env:
       NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
