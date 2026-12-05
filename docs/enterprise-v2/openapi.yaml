@@ -1,0 +1,169 @@
+openapi: 3.1.0
+info:
+  title: AgroBridge Website Lead Intake (BFF contract)
+  version: 2.0.0
+  description: >
+    Public lead submission contract for the AgroBridge corporate website BFF
+    (POST /api/leads in this repo) and the webhook envelope forwarded to the
+    authoritative AgroBridge API. The authoritative endpoint must persist
+    transactionally (with outbox) before acknowledging; see PRD §13.9.
+    Handover artefact for the existing-API change (no endpoint exists yet — W0).
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/leads:
+    post:
+      summary: Submit a public lead / registration / service request
+      operationId: submitLead
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 200 }
+          description: Unique random value per logical submission; same key + same payload replays the original result.
+        - name: Accept-Language
+          in: header
+          required: false
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LeadInput'
+      responses:
+        '201':
+          description: Persisted (RECEIVED). Never a confirmed booking.
+          headers:
+            X-Request-Id: { schema: { type: string } }
+            Cache-Control: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SuccessEnvelope' }
+        '400': { description: Missing Idempotency-Key or malformed JSON, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '409': { description: Idempotency key reused with a different payload, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '413': { description: Body exceeds 16 KB, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '415': { description: Content-Type is not application/json, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '422': { description: Validation failure with fieldErrors, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '429': { description: Rate limited, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+        '503': { description: Delivery target unavailable/not configured — client must not claim success, content: { application/json: { schema: { $ref: '#/components/schemas/ErrorEnvelope' } } } }
+components:
+  schemas:
+    LeadInput:
+      oneOf:
+        - $ref: '#/components/schemas/FarmerLead'
+        - $ref: '#/components/schemas/ServiceLead'
+        - $ref: '#/components/schemas/InvestorLead'
+        - $ref: '#/components/schemas/PartnerLead'
+        - $ref: '#/components/schemas/ContactLead'
+    BaseLead:
+      type: object
+      additionalProperties: false
+      required: [name, consent, website]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 120 }
+        phone: { type: string, description: BD mobile; server-normalised to 01XXXXXXXXX }
+        email: { type: string, format: email, maxLength: 254 }
+        consent: { const: true }
+        website: { const: '', description: Honeypot — must be empty }
+        locale: { type: string, enum: [bn, en] }
+        sourcePath: { type: string, maxLength: 200 }
+        message: { type: string, maxLength: 2000 }
+    FarmerLead:
+      allOf:
+        - $ref: '#/components/schemas/BaseLead'
+        - type: object
+          required: [type, phone, village, upazila]
+          properties:
+            type: { const: farmer }
+            phone: { type: string }
+            village: { type: string, minLength: 2, maxLength: 120 }
+            union: { type: string, maxLength: 120 }
+            upazila: { type: string, minLength: 2, maxLength: 120 }
+            mainCrop: { type: string, maxLength: 120 }
+            farmSize: { type: string, maxLength: 60 }
+            preferredCentre: { type: string, enum: [mollapara, taherpur] }
+            message: { type: string, maxLength: 1000 }
+    ServiceLead:
+      allOf:
+        - $ref: '#/components/schemas/BaseLead'
+        - type: object
+          required: [type, phone, message]
+          properties:
+            type: { const: service }
+            phone: { type: string }
+            village: { type: string, maxLength: 120 }
+            upazila: { type: string, maxLength: 120 }
+            preferredCentre: { type: string, enum: [mollapara, taherpur] }
+            message: { type: string, minLength: 10, maxLength: 2000 }
+    InvestorLead:
+      allOf:
+        - $ref: '#/components/schemas/BaseLead'
+        - type: object
+          required: [type, email]
+          properties:
+            type: { const: investor }
+            email: { type: string, format: email, maxLength: 254 }
+            phone: { type: string }
+            organisation: { type: string, maxLength: 120 }
+            message: { type: string, maxLength: 2000 }
+    PartnerLead:
+      allOf:
+        - $ref: '#/components/schemas/BaseLead'
+        - type: object
+          required: [type, phone, organisation]
+          properties:
+            type: { const: partner }
+            phone: { type: string }
+            organisation: { type: string, minLength: 2, maxLength: 120 }
+            email: { type: string, format: email, maxLength: 254 }
+            message: { type: string, maxLength: 2000 }
+    ContactLead:
+      allOf:
+        - $ref: '#/components/schemas/BaseLead'
+        - type: object
+          required: [type, message]
+          properties:
+            type: { const: contact }
+            phone: { type: string }
+            email: { type: string, format: email, maxLength: 254 }
+            message: { type: string, minLength: 10, maxLength: 2000 }
+    SuccessEnvelope:
+      type: object
+      required: [success, data, meta]
+      properties:
+        success: { const: true }
+        data:
+          type: object
+          required: [referenceCode, status, message]
+          properties:
+            referenceCode: { type: string, description: Safe public reference (not an internal ID) }
+            status: { const: RECEIVED }
+            message: { type: string }
+        meta:
+          $ref: '#/components/schemas/Meta'
+    ErrorEnvelope:
+      type: object
+      required: [success, error, meta]
+      properties:
+        success: { const: false }
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code: { type: string, enum: [MALFORMED_REQUEST, IDEMPOTENCY_KEY_REQUIRED, IDEMPOTENCY_CONFLICT, PAYLOAD_TOO_LARGE, UNSUPPORTED_MEDIA_TYPE, VALIDATION_ERROR, RATE_LIMITED, DELIVERY_NOT_CONFIGURED, DEPENDENCY_UNAVAILABLE] }
+            message: { type: string }
+            fieldErrors: { type: object, additionalProperties: { type: string } }
+        meta:
+          $ref: '#/components/schemas/Meta'
+    Meta:
+      type: object
+      required: [requestId]
+      properties:
+        requestId: { type: string }
+  # Webhook envelope forwarded by the BFF to the authoritative API:
+  # { referenceId, receivedAt (ISO-8601 UTC),
+  #   consent: { purpose, wordingVersion: "website-forms-v2-2026-12-05", locale, sourcePath, capturedAt },
+  #   lead: <LeadInput with phone normalised> }
+  # Headers: content-type application/json, idempotency-key (same key),
+  # optional x-agrobridge-secret. Cache-Control: no-store on all responses.
