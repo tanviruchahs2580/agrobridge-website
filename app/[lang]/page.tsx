@@ -59,7 +59,7 @@ export default async function HomePage({
   return (
     <>
       {/* Hero */}
-      <section className="relative flex min-h-[86vh] items-end overflow-hidden bg-charcoal">
+      <section className="relative flex items-end overflow-hidden bg-charcoal md:min-h-[86vh]">
         <Image
           src={images.hero.src}
           alt={bn ? images.hero.altBn : images.hero.altEn}
@@ -72,14 +72,14 @@ export default async function HomePage({
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-charcoal/10"
         />
-        <div className={`relative ${containerClass} pb-16 pt-40 sm:pb-20`}>
+        <div className={`relative ${containerClass} pb-28 pt-16 sm:pt-24 md:pb-20 md:pt-40`}>
           <p className="text-sm font-semibold tracking-wide text-sage [text-shadow:0_1px_10px_rgba(0,0,0,0.55)]">
             {dict.hero.eyebrow}
           </p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-[1.15] tracking-tight text-white sm:text-6xl">
+          <h1 className="mt-4 max-w-3xl text-[2rem] font-bold leading-[1.25] tracking-tight text-white sm:text-5xl sm:leading-[1.15] lg:text-6xl">
             {dict.hero.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl">
             {dict.hero.subtitle}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
