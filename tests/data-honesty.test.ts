@@ -70,7 +70,9 @@ describe("content data honesty", () => {
       expect(service.summaryEn.trim().length).toBeGreaterThan(0);
       expect(service.detailsBn.length).toBeGreaterThan(0);
       expect(service.detailsEn.length).toBeGreaterThan(0);
-      expect(["available", "pilot", "coming-soon"]).toContain(service.status);
+      expect(["available", "limited", "pilot", "coming-soon", "unavailable"]).toContain(
+        service.status,
+      );
     }
   });
 });

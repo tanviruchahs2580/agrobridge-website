@@ -26,6 +26,8 @@ describe("leadSchema", () => {
       type: "farmer",
       name: "Test Farmer",
       phone: "+8801712345678",
+      village: "Test Village",
+      upazila: "Puthia",
       preferredCentre: "mollapara",
       ...consent,
     });
@@ -40,8 +42,31 @@ describe("leadSchema", () => {
       type: "farmer",
       name: "Test Farmer",
       phone: "01712345678",
+      village: "Test Village",
+      upazila: "Puthia",
       consent: false,
       website: "",
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("requires village and upazila for farmer registration (PRD §10.2)", () => {
+    const result = leadSchema.safeParse({
+      type: "farmer",
+      name: "Test Farmer",
+      phone: "01712345678",
+      ...consent,
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects unknown fields (strict payloads)", () => {
+    const result = leadSchema.safeParse({
+      type: "contact",
+      name: "Test Person",
+      message: "Hello, I have a question.",
+      evil: "injected",
+      ...consent,
     });
     expect(result.success).toBe(false);
   });
@@ -101,6 +126,10 @@ describe("deliverLead", () => {
     type: "farmer" as const,
     name: "Test Farmer",
     phone: "01712345678",
+    village: "Test Village",
+    upazila: "Puthia",
+    locale: "bn" as const,
+    sourcePath: "/farmers/register",
     consent: true as const,
     website: "" as const,
   };
@@ -146,5 +175,138 @@ describe("deliverLead", () => {
     });
     expect(badResult.ok).toBe(false);
     if (!badResult.ok) expect(badResult.reason).toBe("delivery-failed");
+  });
+
+  it("stamps consent metadata (version, locale, source, timestamp) into the webhook envelope", async () => {
+    let sentBody: unknown = null;
+    const fetchFn = vi.fn(async (_url: string, init: { body: string }) => {
+      sentBody = JSON.parse(init.body) as unknown;
+      return new Response(null, { status: 200 });
+    });
+    const result = await deliverLead(lead, {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+    });
+    expect(result.ok).toBe(true);
+    const body = sentBody as {
+      consent: {
+        wordingVersion: string;
+        locale: string;
+        sourcePath: string;
+        capturedAt: string;
+      };
+    };
+    expect(body.consent.wordingVersion).toBeTruthy();
+    expect(body.consent.locale).toBe("bn");
+    expect(body.consent.sourcePath).toBe("/farmers/register");
+    expect(body.consent.capturedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+  });
+
+  it("replays the same result for the same idempotency key without a second delivery", async () => {
+    const fetchFn = vi.fn(async () => new Response(null, { status: 200 }));
+    const opts = {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+      idempotencyKey: "key-replay-1",
+      createReferenceId: () => "AB-IDEM-0001",
+    };
+    const first = await deliverLead(lead, opts);
+    const second = await deliverLead(lead, opts);
+    expect(first.ok && second.ok).toBe(true);
+    if (first.ok && second.ok) {
+      expect(second.referenceId).toBe(first.referenceId);
+    }
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it("rejects HTML/control characters in free-text fields (plain text only)", () => {
+    const badName = leadSchema.safeParse({
+      type: "farmer",
+      name: "<b>Test</b>",
+      phone: "01712345678",
+      village: "Test Village",
+      upazila: "Puthia",
+      ...consent,
+    });
+    expect(badName.success).toBe(false);
+    const badMessage = leadSchema.safeParse({
+      type: "contact",
+      name: "Test Person",
+      message: "Hello <script>alert(1)</script> there",
+      ...consent,
+    });
+    expect(badMessage.success).toBe(false);
+  });
+
+  it("maps farmer consent purpose to the registration purpose code", async () => {
+    let sentBody: unknown = null;
+    const fetchFn = vi.fn(async (_url: string, init: { body: string }) => {
+      sentBody = JSON.parse(init.body) as { consent: { purpose: string } };
+      return new Response(JSON.stringify({ data: { referenceCode: "AGB-REQ-DOWN1" } }), {
+        status: 201,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    const result = await deliverLead(lead, {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+      createReferenceId: () => "AB-LOCAL-9999",
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.referenceId).toBe("AGB-REQ-DOWN1");
+    expect(
+      (sentBody as { consent: { purpose: string } } | null)?.consent.purpose,
+    ).toBe("respond_to_farmer_registration_request");
+  });
+
+  it("refuses plain-http webhooks in production (PII + secret must use TLS)", async () => {
+    const fetchFn = vi.fn(async () => new Response(null, { status: 200 }));
+    const result = await deliverLead(lead, {
+      nodeEnv: "production",
+      webhookUrl: "http://example.invalid/leads",
+      fetchFn: fetchFn as never,
+    });
+    expect(result.ok).toBe(false);
+    expect(fetchFn).not.toHaveBeenCalled();
+  });
+
+  it("coalesces concurrent same-key submissions into one delivery", async () => {
+    let calls = 0;
+    const fetchFn = vi.fn(async () => {
+      calls += 1;
+      await new Promise((r) => setTimeout(r, 30));
+      return new Response(null, { status: 200 });
+    });
+    const opts = {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+      idempotencyKey: "key-concurrent-1",
+      createReferenceId: () => "AB-CONC-0001",
+    };
+    const [a, b] = await Promise.all([deliverLead(lead, opts), deliverLead(lead, opts)]);
+    expect(a.ok && b.ok).toBe(true);
+    if (a.ok && b.ok) expect(b.referenceId).toBe(a.referenceId);
+    expect(calls).toBe(1);
+  });
+
+  it("reports a conflict when an idempotency key is reused with a different payload", async () => {
+    const fetchFn = vi.fn(async () => new Response(null, { status: 200 }));
+    const opts = {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+      idempotencyKey: "key-conflict-1",
+    };
+    const first = await deliverLead(lead, opts);
+    expect(first.ok).toBe(true);
+    const changed = { ...lead, village: "Another Village" };
+    const second = await deliverLead(changed, opts);
+    expect(second.ok).toBe(false);
+    if (!second.ok) expect(second.reason).toBe("idempotency-conflict");
+    expect(fetchFn).toHaveBeenCalledTimes(1);
   });
 });

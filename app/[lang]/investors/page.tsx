@@ -113,9 +113,9 @@ export default async function InvestorsPage({
           </Link>
         </div>
 
-        <h2 className="mt-16">
+        <div className="mt-16">
           <InvestorHeading>{page.expansionTitle}</InvestorHeading>
-        </h2>
+        </div>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {page.phases.map((phase) => (
             <article

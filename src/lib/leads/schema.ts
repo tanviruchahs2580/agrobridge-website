@@ -33,62 +33,105 @@ const optionalPhone = z
   .transform((v) => (v === "" ? undefined : (normalizeBdPhone(v) as string)))
   .optional();
 
-const optionalText = (max = 120) => z.string().trim().max(max).optional();
+/** Plain-text only (PRD §10.2/§10.3): no angle brackets or control chars. */
+function hasForbiddenPlainText(value: string, multiline: boolean): boolean {
+  return (
+    /[<>]/.test(value) ||
+    /[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(value) ||
+    (!multiline && /[\n\r]/.test(value))
+  );
+}
+
+const plainName = z
+  .string()
+  .trim()
+  .min(2)
+  .max(120)
+  .refine((v) => !hasForbiddenPlainText(v, false), "plain-text-only");
+
+const optionalText = (max = 120, multiline = false) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .refine((v) => !hasForbiddenPlainText(v, multiline), "plain-text-only")
+    .optional();
+
+const requiredText = (max = 120, multiline = false) =>
+  z
+    .string()
+    .trim()
+    .min(2)
+    .max(max)
+    .refine((v) => !hasForbiddenPlainText(v, multiline), "plain-text-only");
+
+const requiredMessage = z
+  .string()
+  .trim()
+  .min(10)
+  .max(2000)
+  .refine((v) => !hasForbiddenPlainText(v, true), "plain-text-only");
+
+/** Consent wording version stamped onto every delivered lead (PRD §10.1). */
+export const CONSENT_WORDING_VERSION = "website-forms-v2-2026-12-05";
 
 const baseFields = {
-  name: z.string().trim().min(2).max(80),
+  name: plainName,
   consent: z.literal(true),
   website: z.literal(""),
+  locale: z.enum(["bn", "en"]).optional(),
+  sourcePath: z.string().startsWith("/").max(200).optional(),
 };
 
-const farmerLead = z.object({
+const farmerLead = z.strictObject({
   type: z.literal("farmer"),
   ...baseFields,
   phone: requiredPhone,
-  email: z.string().trim().regex(emailPattern).optional(),
-  village: optionalText(),
+  email: z.string().trim().regex(emailPattern).max(254).optional(),
+  // PRD §10.2: village and upazila are required for registration requests.
+  village: requiredText(),
   union: optionalText(),
-  upazila: optionalText(),
+  upazila: requiredText(),
   mainCrop: optionalText(),
   farmSize: optionalText(60),
   preferredCentre: z.enum(["mollapara", "taherpur"]).optional(),
-  message: optionalText(2000),
+  message: optionalText(1000, true),
 });
 
-const serviceLead = z.object({
+const serviceLead = z.strictObject({
   type: z.literal("service"),
   ...baseFields,
   phone: requiredPhone,
   village: optionalText(),
   upazila: optionalText(),
   preferredCentre: z.enum(["mollapara", "taherpur"]).optional(),
-  message: z.string().trim().min(10).max(2000),
+  message: requiredMessage,
 });
 
-const investorLead = z.object({
+const investorLead = z.strictObject({
   type: z.literal("investor"),
   ...baseFields,
-  email: z.string().trim().regex(emailPattern),
+  email: z.string().trim().regex(emailPattern).max(254),
   phone: optionalPhone,
   organisation: optionalText(),
-  message: optionalText(2000),
+  message: optionalText(2000, true),
 });
 
-const partnerLead = z.object({
+const partnerLead = z.strictObject({
   type: z.literal("partner"),
   ...baseFields,
   phone: requiredPhone,
-  organisation: z.string().trim().min(2).max(120),
-  email: z.string().trim().regex(emailPattern).optional(),
-  message: optionalText(2000),
+  organisation: requiredText(),
+  email: z.string().trim().regex(emailPattern).max(254).optional(),
+  message: optionalText(2000, true),
 });
 
-const contactLead = z.object({
+const contactLead = z.strictObject({
   type: z.literal("contact"),
   ...baseFields,
   phone: optionalPhone,
-  email: z.string().trim().regex(emailPattern).optional(),
-  message: z.string().trim().min(10).max(2000),
+  email: z.string().trim().regex(emailPattern).max(254).optional(),
+  message: requiredMessage,
 });
 
 export const leadSchema = z.discriminatedUnion("type", [

@@ -42,12 +42,15 @@ export const en: Dictionary = {
     notReported: "Not reported",
     lastUpdated: "Last updated",
     available: "Available",
+    limited: "Limited availability",
     pilot: "Pilot",
-    comingSoon: "Coming soon",
+    comingSoon: "Planned",
+    unavailable: "Temporarily unavailable",
     statusLabel: "Status",
     readMore: "Read more",
     viewAll: "View all",
     callUs: "Call us",
+    quickActions: "Quick actions",
     whatsapp: "Message on WhatsApp",
     emailUs: "Email us",
     sendRequest: "Send request",
@@ -61,12 +64,12 @@ export const en: Dictionary = {
     revenueModel: "Business type",
   },
   hero: {
-    eyebrow: "Integrated Agricultural Services & Technology Platform",
-    title: "Everything a farmer needs, on one platform.",
+    eyebrow: "INTEGRATED AGRICULTURAL SERVICES & TECHNOLOGY",
+    title: "Agricultural services, connected around farmers.",
     subtitle:
-      "Agricultural products, modern farming technology, drone and machinery services, and digital farmer support — brought together in one integrated service system.",
-    primaryCta: "Explore our services",
-    secondaryCta: "Business & investment",
+      "Connect with AgroBridge for seeds, fertilizers, crop-protection products, drone services, agricultural tools and related support. Through local service centres and a digital platform, we aim to make agricultural services easier to access.",
+    primaryCta: "Request a Service",
+    secondaryCta: "Explore AgroBridge",
   },
   snapshot: {
     title: "Current operations at a glance",
@@ -77,31 +80,33 @@ export const en: Dictionary = {
     digitalPlatform: "Digital platform",
     serviceCategories: "Service categories",
     note: "100 registered farmers does not mean 100 active customers — the two numbers are different. Monthly active farmers, revenue, profit, and order figures are not yet reported; we never publish a number we have not verified.",
+    footnote: "Figures reflect the latest approved records.",
   },
   whatWeDo: {
-    title: "What we do",
+    title: "Products and services for everyday farming needs",
     subtitle:
-      "Every service is delivered through three connected channels: physical centres, field teams, and the AgroBridge App.",
+      "Explore products and services based on your needs. Confirm availability, pricing and service timing with the relevant AgroBridge centre.",
   },
   howItWorks: {
-    title: "How AgroBridge works",
-    subtitle: "Access a service in four simple steps",
+    title: "How to access AgroBridge services",
+    subtitle:
+      "Sending a request does not confirm a booking — our team verifies your needs and confirms the arrangement.",
     steps: [
       {
-        title: "Get in touch",
-        text: "Tell us what you need through your nearest centre, by phone or WhatsApp, or via the AgroBridge App.",
+        title: "Tell us what you need",
+        text: "Select a product or service, or contact us directly.",
       },
       {
-        title: "Choose a product or service",
-        text: "Select the right seed, fertilizer, pesticide, tool, or drone service for your land, crop, and season.",
+        title: "Confirm the details",
+        text: "Our team will verify your needs, area, and availability.",
       },
       {
         title: "Receive the service",
-        text: "Our team supplies products from the centre, or delivers machinery and drone services in your field.",
+        text: "Collect products or receive the service based on the confirmed arrangement.",
       },
       {
-        title: "Follow-up and feedback",
-        text: "After completion we follow up and record your feedback, so service quality keeps improving.",
+        title: "Share feedback",
+        text: "After the service, tell us about your experience.",
       },
     ],
   },
@@ -158,6 +163,16 @@ export const en: Dictionary = {
       maturityTitle: "Where we are today",
       maturity:
         "AgroBridge is at an early operating and validation stage: two physical centres, 100 registered farmers, multiple service categories, and a digital product. We do not present ourselves as a nationwide platform — our priority is making this integrated model, operating in Puthia, verifiable and repeatable.",
+      ourStory: {
+        title: "Our Story",
+        intro:
+          "From two local centres, AgroBridge is building one coordinated system that brings products, services, and technology to farmers — physical presence, field support, and a digital platform working together.",
+      },
+      aboutCompliance: {
+        title: "Compliance & Quality",
+        intro:
+          "Our commitments on licensing, responsible sale, and safe use of crop-protection products are described on the Quality & Compliance page.",
+      },
     },
     businessModel: {
       title: "Business Model",
@@ -207,19 +222,50 @@ export const en: Dictionary = {
         howText:
           "Complete the form below or contact your nearest centre. Every request receives a reference number; our team verifies and confirms by phone. Completed drone-operation counts are not yet reported.",
       },
-      inputs: {
+      agriculturalInputs: {
         title: "Agricultural Inputs",
         intro:
-          "Seeds, fertilizers, pesticides, and other essential farm inputs are available from our centres. Brands, pack sizes, and availability vary by centre — please verify before purchasing.",
+          "Seeds, fertilizers, crop-protection products, and other essential farm inputs are available from our centres. Brands, pack sizes, and availability vary by centre — please verify before purchasing.",
+      },
+      seeds: {
+        title: "Seeds",
+        intro:
+          "Seed categories and brands suited to your crop are verifiable at our centres. We publish no germination or yield claims — decide from the product label and information.",
         points: [
-          "Seeds: categories, brands, and crop compatibility",
-          "Fertilizers: types, application guidance, and available brands",
-          "Pesticides: registered-product information, label instructions, and safe use",
-          "Other farm inputs",
+          "Seed categories, brands, and pack sizes",
+          "Help choosing by crop compatibility",
+          "Availability subject to centre verification",
         ],
         howTitle: "How to buy",
         howText:
-          "Visit your nearest centre to see products in person, or send an enquiry and our team will confirm availability. Always follow label instructions and applicable rules when buying and using pesticides — see Quality & Compliance.",
+          "Visit your nearest centre to see products in person, or send an enquiry below — the team will confirm available brands and packs.",
+      },
+      fertilizers: {
+        title: "Fertilizers",
+        intro:
+          "Fertilizer types and brands may be available at our centres — please verify stock. Correct dose depends on crop and soil — no single dose fits every plot. Follow label instructions and ask an expert when unsure.",
+        points: [
+          "Fertilizer types, brands, and pack sizes",
+          "Correct application per label instructions",
+          "Help matching fertilizer to crop and soil condition",
+        ],
+        howTitle: "How to buy",
+        howText:
+          "Visit a centre to see products, or send an enquiry. For a specific dose recommendation, speak to an expert with your land and crop details.",
+      },
+      cropProtection: {
+        title: "Crop Protection & Pest Management",
+        intro:
+          "Crop-protection sales follow a label-first, licence-compliant policy; specific products are offered only after applicable licence verification. No product guarantees a specific outcome.",
+        points: [
+          "Registered-product information and brands",
+          "Follow label dose, crop, and warnings",
+          "Safe use including personal protective equipment",
+          "Licence-verified sale with cash memo (policy)",
+        ],
+        howTitle: "How to buy",
+        howText:
+          "Visit a centre to inspect the product and label before buying. Never use off-label, mix contrary to instructions, or exceed the labelled dose — see Quality & Compliance.",
       },
       machinery: {
         title: "Machinery & Tools",
@@ -257,6 +303,17 @@ export const en: Dictionary = {
         "Not every field is mandatory — we ask only for what is needed to serve you. Your information is stored and used only with your consent.",
       complaintText:
         "If you face any problem with a service, write to us through the contact form or tell the centre — every complaint is recorded.",
+      registerPage: {
+        title: "Farmer Registration Request",
+        intro:
+          "This is a registration request — submitting it does not create an account automatically. Our team verifies your information and completes the registration.",
+        notice:
+          "After submitting, you will receive a reference number. We may call to verify your information; registration completes after verification.",
+      },
+      howItWorksPage: {
+        title: "How to get a service",
+        intro: "See the steps from sending a request to receiving a service.",
+      },
     },
     locations: {
       title: "Our Locations",
@@ -369,6 +426,11 @@ export const en: Dictionary = {
         "For seriously interested investors we share a detailed presentation, financial summary, and operating reports under approval. Sensitive financial statements, farmers' personal data, and confidential supplier agreements are never left open on the public website.",
       requestDeckCta: "Request the investor deck",
       discussCta: "Discuss investment",
+      requestInfo: {
+        title: "Investor Information Request",
+        intro:
+          "Management will review your details. Approved presentations or information are shared through a separate approved channel — no confidential document is available through this form.",
+      },
     },
     partners: {
       title: "Partnerships",
@@ -380,6 +442,16 @@ export const en: Dictionary = {
         { title: "Institutional collaboration", text: "Discuss project and institutional collaboration opportunities.", cta: "Talk about collaboration" },
       ],
       logosNote: "Partner logos will be displayed here with each organisation's permission.",
+      suppliers: {
+        title: "Become a Supplier",
+        intro:
+          "Tell us about your organisation, product or service category, brands/portfolio, and distribution areas. Our team will verify and get back to you.",
+      },
+      institutions: {
+        title: "Institutional Collaboration",
+        intro:
+          "Share your project or institutional collaboration proposal. Describing its type, area, and timeline helps the discussion.",
+      },
     },
     resources: {
       title: "Knowledge Hub",
@@ -431,6 +503,16 @@ export const en: Dictionary = {
         { title: "Contact", text: "Questions about these terms can be sent through the contact page." },
       ],
     },
+    accessibility: {
+      title: "Accessibility",
+      intro:
+        "AgroBridge works to make this website usable for everyone — especially farmers and mobile users.",
+      sections: [
+        { title: "What we do", text: "Keyboard navigation, visible focus, labelled forms with associated errors, reduced-motion support, and large touch targets on mobile are built into this site." },
+        { title: "Language & readability", text: "Bangla pages carry the correct language attribute (`bn-BD`) so screen readers pronounce them properly. Bangla and English versions carry equivalent information." },
+        { title: "Feedback", text: "If you face any difficulty using a page, tell us through the contact page — we will work to fix it." },
+      ],
+    },
   },
   footer: {
     blurb:
@@ -466,14 +548,14 @@ export const en: Dictionary = {
       organisation: "Organisation",
       message: "Message",
       consent:
-        "I consent to AgroBridge using the information I provide to deliver services and contact me.",
+        "I agree that AgroBridge may use the information I provide to respond to this request and make necessary follow-up contact.",
     },
     placeholders: {
       phone: "01XXXXXXXXX",
       farmSize: "e.g. 2 acres",
       message: "Tell us what you need…",
     },
-    successTitle: "Thank you — your request has been received.",
+    successTitle: "Your request has been received.",
     successText:
       "Please keep your reference number. Our team will verify and contact you soon.",
     referenceLabel: "Reference number",
@@ -483,7 +565,11 @@ export const en: Dictionary = {
       email: "Enter a valid email address.",
       organisation: "Please enter your organisation name.",
       message: "Please write a message (at least 10 characters).",
+      village: "Please enter your village name.",
+      upazila: "Please enter your upazila name.",
       consent: "Consent is required to proceed.",
+      conflict:
+        "This request may have already been received. Please try again to send corrected details.",
       generic: "Something went wrong. Please try again.",
       deliveryFailed:
         "Online submission is unavailable right now. Please contact us by phone or at your nearest centre.",

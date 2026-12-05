@@ -39,8 +39,9 @@ describe("bilingual dictionaries", () => {
     }
   });
 
-  it("keeps the blueprint Bengali hero headline", () => {
-    expect(bn.hero.title).toContain("কৃষকের সব প্রয়োজন");
+  it("keeps the PRD §9.2 Bengali hero headline", () => {
+    expect(bn.hero.title).toContain("কৃষকের প্রয়োজন");
+    expect(bn.hero.title).toContain("সমন্বিত সেবাব্যবস্থায়");
   });
 
   it("getDictionary resolves bn/en and rejects unknown locales", async () => {

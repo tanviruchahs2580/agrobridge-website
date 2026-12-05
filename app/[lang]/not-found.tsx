@@ -12,7 +12,7 @@ export default function NotFound() {
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
-          href="/bn"
+          href="/"
           className="inline-flex min-h-12 items-center rounded-full bg-forest px-6 py-3 font-semibold text-white hover:bg-forest-dark"
         >
           হোমে ফিরে যান

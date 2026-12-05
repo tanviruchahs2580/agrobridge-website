@@ -11,34 +11,38 @@ export const newsItems: NewsItem[] = [
   {
     slug: "website-launched",
     date: "2026-12-05",
-    titleBn: "AgroBridge ওয়েবসাইট চালু হয়েছে",
-    titleEn: "The AgroBridge website is live",
+    titleBn: "AgroBridge ওয়েবসাইট প্রিভিউ চালু",
+    titleEn: "AgroBridge website preview",
     excerptBn:
-      "আমাদের সেবা, কেন্দ্র, প্রভাব ও বিনিয়োগ তথ্য এখন অনলাইনে — বাংলা ও English-এ।",
+      "আমাদের সেবা, কেন্দ্র ও বিনিয়োগ তথ্যের প্রিভিউ এখন দেখা যাবে — চূড়ান্ত যাচাইকরণের পর পাবলিক লঞ্চ।",
     excerptEn:
-      "Our services, centres, impact, and investor information are now online — in Bangla and English.",
+      "A preview of our services, centres, and investor information is available — public launch follows final verification gates.",
   },
   {
     slug: "farmer-registration-online",
     date: "2026-12-05",
-    titleBn: "কৃষক নিবন্ধন এখন অনলাইনে করা যাবে",
-    titleEn: "Farmer registration is now available online",
+    titleBn: "কৃষক নিবন্ধন আবেদন (প্রিভিউ)",
+    titleEn: "Farmer registration request (preview)",
     excerptBn:
-      "কৃষক পেজ থেকে নিবন্ধন আবেদন পাঠানো যাবে; কেন্দ্রে এসেও নিবন্ধন করা যাবে।",
+      "প্রিভিউতে নিবন্ধন আবেদন ফর্মটি পরীক্ষা করা যাবে; লিড সিস্টেম চালু হলে আবেদন সংরক্ষণ করা হবে।",
     excerptEn:
-      "Submit a registration request from the For Farmers page — or register in person at any centre.",
+      "The registration request form can be previewed now; requests will be persisted once the lead system is live.",
   },
   {
     slug: "drone-booking-online",
     date: "2026-12-05",
-    titleBn: "ড্রোন সেবার আবেদন ওয়েবসাইট থেকে পাঠানো যাবে",
-    titleEn: "Drone-service requests can now be sent from the website",
+    titleBn: "ড্রোন সেবা আবেদন (প্রিভিউ)",
+    titleEn: "Drone-service request (preview)",
     excerptBn:
-      "আবেদনের পর টিম যাচাই করে মূল্য ও সময়সূচি ফোনে নিশ্চিত করবে; প্রতিটি আবেদনে রেফারেন্স নম্বর দেওয়া হবে।",
+      "প্রিভিউতে আবেদন প্রক্রিয়া দেখা যাবে; সিস্টেম চালু হলে রেফারেন্স নম্বরসহ আবেদন গৃহীত হবে — অনুরোধ মানেই বুকিং নিশ্চিত নয়।",
     excerptEn:
-      "After you request, our team verifies and confirms price and schedule by phone; every request receives a reference number.",
+      "The request process can be previewed now; once the system is live, requests will be received with a reference number — a request is not a confirmed booking.",
   },
 ];
+
+export function newsBySlug(slug: string): NewsItem | undefined {
+  return newsItems.find((n) => n.slug === slug);
+}
 
 export interface ResourceArticle {
   slug: string;

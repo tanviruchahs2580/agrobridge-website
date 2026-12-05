@@ -1,7 +1,9 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { PageHeader, Section, containerClass } from "@/components/ui/ui";
 import { centres } from "@/data/centres";
+import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -36,7 +38,7 @@ export default async function PartnersPage({
       <PageHeader title={page.title} intro={page.intro} />
       <Section>
         <div className="grid gap-6 md:grid-cols-3">
-          {page.cards.map((card) => (
+          {page.cards.map((card, index) => (
             <article
               key={card.title}
               className="flex flex-col rounded-3xl border border-charcoal/10 p-7"
@@ -45,12 +47,15 @@ export default async function PartnersPage({
               <p className="mt-3 flex-1 leading-relaxed text-charcoal/75">
                 {card.text}
               </p>
-              <a
-                href="#apply"
+              <Link
+                href={localizedPath(
+                  lang,
+                  index === 2 ? "/partners/institutions" : "/partners/suppliers",
+                )}
                 className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-5 py-2.5 font-semibold text-white transition-colors hover:bg-forest-dark"
               >
                 {card.cta}
-              </a>
+              </Link>
             </article>
           ))}
         </div>

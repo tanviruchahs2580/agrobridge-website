@@ -10,7 +10,9 @@ export function isLocale(value: string): value is Locale {
 
 export function localizedPath(lang: Locale, path: string): string {
   const clean = path.startsWith("/") ? path : `/${path}`;
-  return clean === "/" ? `/${lang}` : `/${lang}${clean}`;
+  const suffix = clean === "/" ? "" : clean;
+  // Bangla is canonical at the root (no prefix); English is under /en.
+  return lang === "en" ? `/en${suffix}` : suffix || "/";
 }
 
 export function alternatePath(currentLang: Locale, path: string): string {
