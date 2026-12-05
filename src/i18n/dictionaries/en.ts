@@ -61,12 +61,12 @@ export const en: Dictionary = {
     revenueModel: "Business type",
   },
   hero: {
-    eyebrow: "Integrated Agricultural Services & Technology Platform",
-    title: "Everything a farmer needs, on one platform.",
+    eyebrow: "INTEGRATED AGRICULTURAL SERVICES & TECHNOLOGY",
+    title: "Agricultural services, connected around farmers.",
     subtitle:
-      "Agricultural products, modern farming technology, drone and machinery services, and digital farmer support — brought together in one integrated service system.",
-    primaryCta: "Explore our services",
-    secondaryCta: "Business & investment",
+      "Connect with AgroBridge for seeds, fertilizers, crop-protection products, drone services, agricultural tools and related support. Through local service centres and a digital platform, we aim to make agricultural services easier to access.",
+    primaryCta: "Request a Service",
+    secondaryCta: "Explore AgroBridge",
   },
   snapshot: {
     title: "Current operations at a glance",

@@ -29,15 +29,16 @@ export function pageMetadata({
 }): Metadata {
   const suffix = path === "" ? "" : path;
   const desc = description ?? dict.meta.defaultDescription;
+  const canonical = lang === "en" ? `/en${suffix}` : suffix || "/";
   return {
     title,
     description: desc,
     alternates: {
-      canonical: `/${lang}${suffix}`,
+      canonical,
       languages: {
-        bn: `/bn${suffix}`,
+        "bn-BD": suffix || "/",
         en: `/en${suffix}`,
-        "x-default": `/bn${suffix}`,
+        "x-default": suffix || "/",
       },
     },
     openGraph: {

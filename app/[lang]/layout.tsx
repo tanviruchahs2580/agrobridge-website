@@ -40,7 +40,7 @@ export default async function LocaleLayout({
   const dict = await getDictionary(lang);
 
   return (
-    <html lang={lang} className={hindSiliguri.variable}>
+    <html lang={lang === "bn" ? "bn-BD" : lang} className={hindSiliguri.variable}>
       <body className="bg-white font-sans text-charcoal antialiased">
         <a
           href="#main"

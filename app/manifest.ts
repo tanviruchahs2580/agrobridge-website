@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
     description:
       "Integrated Agricultural Services & Technology Platform — কৃষকের সব প্রয়োজন, এক প্ল্যাটফর্মে।",
     lang: "bn",
-    start_url: "/bn",
+    start_url: "/",
     display: "standalone",
     background_color: "#ffffff",
     theme_color: "#166534",

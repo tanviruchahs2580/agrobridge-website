@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const REQUIRED_FILES = [
-  "app/route.ts",
+  "proxy.ts",
   "app/api/leads/route.ts",
   "app/sitemap.ts",
   "app/robots.ts",

@@ -24,7 +24,7 @@ export function LanguageSwitch({
         return (
           <Link
             key={locale}
-            href={`/${locale}${restPath}`}
+            href={locale === "en" ? `/en${restPath}` : restPath || "/"}
             aria-current={active ? "true" : undefined}
             className={
               active

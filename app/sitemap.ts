@@ -35,16 +35,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
+  const urlFor = (lang: string, path: string) =>
+    lang === "en"
+      ? `${siteConfig.siteUrl}/en${path}`
+      : `${siteConfig.siteUrl}${path === "" ? "/" : path}`;
+
   return paths.flatMap(({ path, priority }) =>
     locales.map((lang) => ({
-      url: `${siteConfig.siteUrl}/${lang}${path}`,
+      url: urlFor(lang, path),
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority,
       alternates: {
-        languages: Object.fromEntries(
-          locales.map((l) => [l, `${siteConfig.siteUrl}/${l}${path}`]),
-        ),
+        languages: {
+          "bn-BD": urlFor("bn", path),
+          en: urlFor("en", path),
+        },
       },
     })),
   );

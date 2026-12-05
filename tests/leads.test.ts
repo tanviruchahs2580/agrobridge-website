@@ -26,6 +26,8 @@ describe("leadSchema", () => {
       type: "farmer",
       name: "Test Farmer",
       phone: "+8801712345678",
+      village: "Test Village",
+      upazila: "Puthia",
       preferredCentre: "mollapara",
       ...consent,
     });
@@ -40,8 +42,31 @@ describe("leadSchema", () => {
       type: "farmer",
       name: "Test Farmer",
       phone: "01712345678",
+      village: "Test Village",
+      upazila: "Puthia",
       consent: false,
       website: "",
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("requires village and upazila for farmer registration (PRD §10.2)", () => {
+    const result = leadSchema.safeParse({
+      type: "farmer",
+      name: "Test Farmer",
+      phone: "01712345678",
+      ...consent,
+    });
+    expect(result.success).toBe(false);
+  });
+
+  it("rejects unknown fields (strict payloads)", () => {
+    const result = leadSchema.safeParse({
+      type: "contact",
+      name: "Test Person",
+      message: "Hello, I have a question.",
+      evil: "injected",
+      ...consent,
     });
     expect(result.success).toBe(false);
   });
@@ -101,6 +126,10 @@ describe("deliverLead", () => {
     type: "farmer" as const,
     name: "Test Farmer",
     phone: "01712345678",
+    village: "Test Village",
+    upazila: "Puthia",
+    locale: "bn" as const,
+    sourcePath: "/farmers/register",
     consent: true as const,
     website: "" as const,
   };
@@ -146,5 +175,66 @@ describe("deliverLead", () => {
     });
     expect(badResult.ok).toBe(false);
     if (!badResult.ok) expect(badResult.reason).toBe("delivery-failed");
+  });
+
+  it("stamps consent metadata (version, locale, source, timestamp) into the webhook envelope", async () => {
+    let sentBody: unknown = null;
+    const fetchFn = vi.fn(async (_url: string, init: { body: string }) => {
+      sentBody = JSON.parse(init.body) as unknown;
+      return new Response(null, { status: 200 });
+    });
+    const result = await deliverLead(lead, {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+    });
+    expect(result.ok).toBe(true);
+    const body = sentBody as {
+      consent: {
+        wordingVersion: string;
+        locale: string;
+        sourcePath: string;
+        capturedAt: string;
+      };
+    };
+    expect(body.consent.wordingVersion).toBeTruthy();
+    expect(body.consent.locale).toBe("bn");
+    expect(body.consent.sourcePath).toBe("/farmers/register");
+    expect(body.consent.capturedAt).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+  });
+
+  it("replays the same result for the same idempotency key without a second delivery", async () => {
+    const fetchFn = vi.fn(async () => new Response(null, { status: 200 }));
+    const opts = {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+      idempotencyKey: "key-replay-1",
+      createReferenceId: () => "AB-IDEM-0001",
+    };
+    const first = await deliverLead(lead, opts);
+    const second = await deliverLead(lead, opts);
+    expect(first.ok && second.ok).toBe(true);
+    if (first.ok && second.ok) {
+      expect(second.referenceId).toBe(first.referenceId);
+    }
+    expect(fetchFn).toHaveBeenCalledTimes(1);
+  });
+
+  it("reports a conflict when an idempotency key is reused with a different payload", async () => {
+    const fetchFn = vi.fn(async () => new Response(null, { status: 200 }));
+    const opts = {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+      idempotencyKey: "key-conflict-1",
+    };
+    const first = await deliverLead(lead, opts);
+    expect(first.ok).toBe(true);
+    const changed = { ...lead, village: "Another Village" };
+    const second = await deliverLead(changed, opts);
+    expect(second.ok).toBe(false);
+    if (!second.ok) expect(second.reason).toBe("idempotency-conflict");
+    expect(fetchFn).toHaveBeenCalledTimes(1);
   });
 });

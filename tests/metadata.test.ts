@@ -28,11 +28,12 @@ describe("sitemap", () => {
     const entries = sitemap();
     const urls = new Set(entries.map((e) => new URL(e.url).pathname));
     for (const path of PUBLIC_PATHS) {
-      expect(urls.has(`/bn${path}`), `/bn${path}`).toBe(true);
+      // Bangla is canonical at the root (no /bn prefix); English under /en.
+      expect(urls.has(path === "" ? "/" : path), `bn:${path}`).toBe(true);
       expect(urls.has(`/en${path}`), `/en${path}`).toBe(true);
     }
     for (const entry of entries) {
-      expect(entry.alternates?.languages?.bn).toBeTruthy();
+      expect(entry.alternates?.languages?.["bn-BD"]).toBeTruthy();
       expect(entry.alternates?.languages?.en).toBeTruthy();
     }
   });
