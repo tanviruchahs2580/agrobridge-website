@@ -11,25 +11,25 @@ export async function generateMetadata({
   return pageMetadata({
     lang,
     dict,
-    path: "/services/agri-inputs",
-    title: dict.pages.services.inputs.title,
+    path: "/services/fertilizers",
+    title: dict.pages.services.fertilizers.title,
   });
 }
 
-export default async function AgriInputsPage({
+export default async function FertilizersPage({
   params,
 }: {
   params: Promise<{ lang: string }>;
 }) {
   const { lang, dict } = await loadPage(params);
-  const copy = dict.pages.services.inputs;
+  const copy = dict.pages.services.fertilizers;
   return (
     <ServiceSubPage
       lang={lang}
       dict={dict}
       title={copy.title}
       intro={copy.intro}
-      imageKey="greenhouse"
+      imageKey="cropRows"
       points={copy.points}
       howTitle={copy.howTitle}
       howText={copy.howText}

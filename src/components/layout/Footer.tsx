@@ -28,7 +28,7 @@ export function Footer({ lang, dict }: FooterProps) {
   ];
   const serviceLinks: Array<[string, string]> = [
     ["/services", dict.nav.services],
-    ["/services/agri-inputs", dict.pages.services.inputs.title],
+    ["/services/agricultural-inputs", dict.pages.services.agriculturalInputs.title],
     ["/services/drone", dict.pages.services.drone.title],
     ["/services/machinery-tools", dict.pages.services.machinery.title],
     ["/farmers", dict.nav.farmers],
@@ -123,6 +123,12 @@ export function Footer({ lang, dict }: FooterProps) {
           </Link>
           <Link href={localizedPath(lang, "/terms")} className="hover:text-white">
             {dict.pages.terms.title}
+          </Link>
+          <Link
+            href={localizedPath(lang, "/accessibility")}
+            className="hover:text-white"
+          >
+            {dict.pages.accessibility.title}
           </Link>
           <p className="w-full text-xs text-white/45 sm:w-auto sm:flex-1 sm:text-right">
             {dict.footer.photoCredit}

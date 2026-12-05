@@ -11,6 +11,17 @@ import type { NextRequest } from "next/server";
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
+  // Legacy v1 slug → PRD V2 route (308, query preserved).
+  if (
+    pathname === "/services/agri-inputs" ||
+    pathname === "/en/services/agri-inputs"
+  ) {
+    const target = pathname.startsWith("/en")
+      ? "/en/services/agricultural-inputs"
+      : "/services/agricultural-inputs";
+    return NextResponse.redirect(new URL(`${target}${search}`, request.url), 308);
+  }
+
   if (pathname === "/en" || pathname.startsWith("/en/")) {
     return NextResponse.next();
   }

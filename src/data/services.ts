@@ -23,7 +23,7 @@ export interface Service {
 export const services: Service[] = [
   {
     slug: "seeds",
-    pageSlug: "agri-inputs",
+    pageSlug: "seeds",
     titleBn: "বীজ",
     titleEn: "Seeds",
     summaryBn: "ফসল অনুযায়ী উপযুক্ত বীজ — ব্র্যান্ড ও প্যাক কেন্দ্রভেদে যাচাই করুন।",
@@ -35,7 +35,7 @@ export const services: Service[] = [
   },
   {
     slug: "fertilizers",
-    pageSlug: "agri-inputs",
+    pageSlug: "fertilizers",
     titleBn: "সার",
     titleEn: "Fertilizers",
     summaryBn: "বিভিন্ন ধরনের সার ও ব্যবহারবিধি সম্পর্কে নির্দেশনা।",
@@ -47,7 +47,7 @@ export const services: Service[] = [
   },
   {
     slug: "pesticides",
-    pageSlug: "agri-inputs",
+    pageSlug: "crop-protection",
     titleBn: "বালাইনাশক",
     titleEn: "Crop Protection (Pesticides)",
     summaryBn: "নিবন্ধিত পণ্য, লেবেলের নির্দেশনা ও নিরাপদ ব্যবহারে সহায়তা।",

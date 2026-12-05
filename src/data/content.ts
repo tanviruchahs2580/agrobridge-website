@@ -40,6 +40,10 @@ export const newsItems: NewsItem[] = [
   },
 ];
 
+export function newsBySlug(slug: string): NewsItem | undefined {
+  return newsItems.find((n) => n.slug === slug);
+}
+
 export interface ResourceArticle {
   slug: string;
   titleBn: string;

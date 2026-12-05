@@ -162,6 +162,16 @@ export const en: Dictionary = {
       maturityTitle: "Where we are today",
       maturity:
         "AgroBridge is at an early operating and validation stage: two physical centres, 100 registered farmers, multiple service categories, and a digital product. We do not present ourselves as a nationwide platform — our priority is making this integrated model, operating in Puthia, verifiable and repeatable.",
+      ourStory: {
+        title: "Our Story",
+        intro:
+          "From two local centres, AgroBridge is building one coordinated system that brings products, services, and technology to farmers — physical presence, field support, and a digital platform working together.",
+      },
+      aboutCompliance: {
+        title: "Compliance & Quality",
+        intro:
+          "Our commitments on licensing, responsible sale, and safe use of crop-protection products are described on the Quality & Compliance page.",
+      },
     },
     businessModel: {
       title: "Business Model",
@@ -292,6 +302,17 @@ export const en: Dictionary = {
         "Not every field is mandatory — we ask only for what is needed to serve you. Your information is stored and used only with your consent.",
       complaintText:
         "If you face any problem with a service, write to us through the contact form or tell the centre — every complaint is recorded.",
+      registerPage: {
+        title: "Farmer Registration Request",
+        intro:
+          "This is a registration request — submitting it does not create an account automatically. Our team verifies your information and completes the registration.",
+        notice:
+          "After submitting, you will receive a reference number. We may call to verify your information; registration completes after verification.",
+      },
+      howItWorksPage: {
+        title: "How to get a service",
+        intro: "See the steps from sending a request to receiving a service.",
+      },
     },
     locations: {
       title: "Our Locations",
@@ -404,6 +425,11 @@ export const en: Dictionary = {
         "For seriously interested investors we share a detailed presentation, financial summary, and operating reports under approval. Sensitive financial statements, farmers' personal data, and confidential supplier agreements are never left open on the public website.",
       requestDeckCta: "Request the investor deck",
       discussCta: "Discuss investment",
+      requestInfo: {
+        title: "Investor Information Request",
+        intro:
+          "Management will review your details. Approved presentations or information are shared through a separate approved channel — no confidential document is available through this form.",
+      },
     },
     partners: {
       title: "Partnerships",
@@ -415,6 +441,16 @@ export const en: Dictionary = {
         { title: "Institutional collaboration", text: "Discuss project and institutional collaboration opportunities.", cta: "Talk about collaboration" },
       ],
       logosNote: "Partner logos will be displayed here with each organisation's permission.",
+      suppliers: {
+        title: "Become a Supplier",
+        intro:
+          "Tell us about your organisation, product or service category, brands/portfolio, and distribution areas. Our team will verify and get back to you.",
+      },
+      institutions: {
+        title: "Institutional Collaboration",
+        intro:
+          "Share your project or institutional collaboration proposal. Describing its type, area, and timeline helps the discussion.",
+      },
     },
     resources: {
       title: "Knowledge Hub",
@@ -464,6 +500,16 @@ export const en: Dictionary = {
         { title: "Products & services", text: "All products, including pesticides, must be used according to applicable rules and label instructions. Drone and machinery schedules and prices are confirmed after request verification." },
         { title: "Accuracy", text: "We work to keep information current, but liability for unverified or outdated information is limited. Figures and metrics are published only after verification." },
         { title: "Contact", text: "Questions about these terms can be sent through the contact page." },
+      ],
+    },
+    accessibility: {
+      title: "Accessibility",
+      intro:
+        "AgroBridge works to make this website usable for everyone — especially farmers and mobile users.",
+      sections: [
+        { title: "What we do", text: "Keyboard navigation, visible focus, labelled forms with associated errors, reduced-motion support, and large touch targets on mobile are built into this site." },
+        { title: "Language & readability", text: "Bangla pages carry the correct language attribute (`bn-BD`) so screen readers pronounce them properly. Bangla and English versions carry equivalent information." },
+        { title: "Feedback", text: "If you face any difficulty using a page, tell us through the contact page — we will work to fix it." },
       ],
     },
   },
