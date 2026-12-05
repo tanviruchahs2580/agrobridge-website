@@ -1,9 +1,8 @@
 import Image from "next/image";
 import type { Metadata } from "next";
 import { PageHeader, Section } from "@/components/ui/ui";
-import { centres, mapsDirectionsUrl } from "@/data/centres";
+import { centres } from "@/data/centres";
 import { images } from "@/data/images";
-import { services } from "@/data/services";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -28,11 +27,6 @@ export default async function LocationsPage({
   const { lang, dict } = await loadPage(params);
   const page = dict.pages.locations;
   const bn = lang === "bn";
-  const serviceTitle = (slug: string) => {
-    const service = services.find((s) => s.slug === slug);
-    if (!service) return slug;
-    return bn ? service.titleBn : service.titleEn;
-  };
 
   return (
     <>
@@ -62,28 +56,9 @@ export default async function LocationsPage({
                 {bn ? centre.areaBn : centre.areaEn}
               </p>
 
-              <h3 className="mt-6 text-sm font-bold uppercase tracking-wide text-charcoal/50">
-                {page.servicesAtCentre}
-              </h3>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {centre.serviceSlugs.map((slug) => (
-                  <li
-                    key={slug}
-                    className="rounded-full bg-soft px-3 py-1.5 text-sm font-medium text-charcoal/85"
-                  >
-                    {serviceTitle(slug)}
-                  </li>
-                ))}
-              </ul>
-
-              <a
-                href={mapsDirectionsUrl(centre)}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-7 inline-flex min-h-12 items-center rounded-full border border-forest/40 px-5 py-2.5 font-semibold text-forest transition-colors hover:bg-soft"
-              >
-                {dict.common.directions}
-              </a>
+              <p className="mt-6 leading-relaxed text-charcoal/70">
+                {page.bothCentresNote}
+              </p>
             </article>
           ))}
         </div>

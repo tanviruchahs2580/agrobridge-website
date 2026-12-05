@@ -50,6 +50,7 @@ export const en: Dictionary = {
     readMore: "Read more",
     viewAll: "View all",
     callUs: "Call us",
+    quickActions: "Quick actions",
     whatsapp: "Message on WhatsApp",
     emailUs: "Email us",
     sendRequest: "Send request",
@@ -242,7 +243,7 @@ export const en: Dictionary = {
       fertilizers: {
         title: "Fertilizers",
         intro:
-          "Fertilizer types and available brands are stocked at our centres. Correct dose depends on crop and soil — no single dose fits every plot. Follow label instructions and ask an expert when unsure.",
+          "Fertilizer types and brands may be available at our centres — please verify stock. Correct dose depends on crop and soil — no single dose fits every plot. Follow label instructions and ask an expert when unsure.",
         points: [
           "Fertilizer types, brands, and pack sizes",
           "Correct application per label instructions",
@@ -255,12 +256,12 @@ export const en: Dictionary = {
       cropProtection: {
         title: "Crop Protection & Pest Management",
         intro:
-          "Registered crop-protection products are sold under applicable licence conditions. No product guarantees a specific outcome — label instructions and safe use are the basis.",
+          "Crop-protection sales follow a label-first, licence-compliant policy; specific products are offered only after applicable licence verification. No product guarantees a specific outcome.",
         points: [
           "Registered-product information and brands",
           "Follow label dose, crop, and warnings",
           "Safe use including personal protective equipment",
-          "Sale under licence conditions with cash memo",
+          "Licence-verified sale with cash memo (policy)",
         ],
         howTitle: "How to buy",
         howText:
@@ -567,6 +568,8 @@ export const en: Dictionary = {
       village: "Please enter your village name.",
       upazila: "Please enter your upazila name.",
       consent: "Consent is required to proceed.",
+      conflict:
+        "This request may have already been received. Please try again to send corrected details.",
       generic: "Something went wrong. Please try again.",
       deliveryFailed:
         "Online submission is unavailable right now. Please contact us by phone or at your nearest centre.",

@@ -68,9 +68,13 @@ export default async function LocaleLayout({
         />
         <main id="main">{children}</main>
         <Footer lang={lang} dict={dict} />
-        <div aria-hidden="true" className="h-16 md:hidden" />
+        <div
+          aria-hidden="true"
+          className="h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden"
+        />
         <MobileActionBar
           lang={lang}
+          navLabel={dict.common.quickActions}
           centreLabel={dict.nav.locations}
           serviceLabel={dict.common.getService}
           callLabel={dict.common.callUs}

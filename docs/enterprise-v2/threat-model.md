@@ -3,7 +3,7 @@
 | Threat | Controls in this repo | Test/evidence | Residual risk |
 |---|---|---|---|
 | PII scraping via public API | POST-only lead intake; no public GET data endpoints; DTO envelope returns only referenceCode/status | Smoke API checks; no GET routes exist | Low. Authoritative endpoint must keep allowlist (OpenAPI handover) |
-| Form spam / flood | Honeypot field, hashed-IP rate limit (10/min/IP-class), 16 KB body cap, strict schemas | `tests/leads.test.ts`, smoke honeypot/429 path (unit) | Medium: in-memory limiter is per-instance; move to edge/durable limiter at deploy (P2) |
+| Form spam / flood | Honeypot field; hashed-IP rate limit (10/min) keyed on platform `x-real-ip` or last (trusted) XFF hop with bounded/pruned maps + `Retry-After`; streamed 16 KB body cap enforced before parsing; strict plain-text schemas | `tests/leads.test.ts`, `tests/lead-route.test.ts`, smoke | Medium: in-memory limiter is per-instance — move to edge/durable limiter at deploy (P2); CGNAT sharing noted |
 | Duplicate submission | Idempotency-Key required; BFF replay cache (key hash + payload fingerprint); conflict → 409 | Unit tests: replay single-fetch, conflict | Low at BFF; authoritative endpoint must enforce durably |
 | IDOR | No object-read endpoints exist; reference codes are random (`AB-`+UUID slice), no status lookup by code | Route inventory | Low |
 | Stored XSS | Plain-text inputs (Zod length/type limits), React output encoding, no dangerouslySetInnerHTML | Code search + schema tests | Low |

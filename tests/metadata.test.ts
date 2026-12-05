@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "../app/sitemap";
+import { bn } from "@/i18n/dictionaries/bn";
+import { pageMetadata } from "@/lib/metadata";
 
 const PUBLIC_PATHS = [
   "",
@@ -45,5 +47,13 @@ describe("sitemap", () => {
       expect(entry.alternates?.languages?.["bn-BD"]).toBeTruthy();
       expect(entry.alternates?.languages?.en).toBeTruthy();
     }
+  });
+
+  it("advertises unprefixed BN canonical and og:url (no /bn leak)", () => {
+    const meta = pageMetadata({ lang: "bn", dict: bn, path: "/about", title: "About" });
+    expect(meta.alternates?.canonical).toBe("/about");
+    expect(meta.openGraph?.url).toBe("/about");
+    const home = pageMetadata({ lang: "bn", dict: bn, path: "", title: "Home" });
+    expect(home.openGraph?.url).toBe("/");
   });
 });

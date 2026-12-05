@@ -221,6 +221,78 @@ describe("deliverLead", () => {
     expect(fetchFn).toHaveBeenCalledTimes(1);
   });
 
+  it("rejects HTML/control characters in free-text fields (plain text only)", () => {
+    const badName = leadSchema.safeParse({
+      type: "farmer",
+      name: "<b>Test</b>",
+      phone: "01712345678",
+      village: "Test Village",
+      upazila: "Puthia",
+      ...consent,
+    });
+    expect(badName.success).toBe(false);
+    const badMessage = leadSchema.safeParse({
+      type: "contact",
+      name: "Test Person",
+      message: "Hello <script>alert(1)</script> there",
+      ...consent,
+    });
+    expect(badMessage.success).toBe(false);
+  });
+
+  it("maps farmer consent purpose to the registration purpose code", async () => {
+    let sentBody: unknown = null;
+    const fetchFn = vi.fn(async (_url: string, init: { body: string }) => {
+      sentBody = JSON.parse(init.body) as { consent: { purpose: string } };
+      return new Response(JSON.stringify({ data: { referenceCode: "AGB-REQ-DOWN1" } }), {
+        status: 201,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    const result = await deliverLead(lead, {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+      createReferenceId: () => "AB-LOCAL-9999",
+    });
+    expect(result.ok).toBe(true);
+    if (result.ok) expect(result.referenceId).toBe("AGB-REQ-DOWN1");
+    expect(
+      (sentBody as { consent: { purpose: string } } | null)?.consent.purpose,
+    ).toBe("respond_to_farmer_registration_request");
+  });
+
+  it("refuses plain-http webhooks in production (PII + secret must use TLS)", async () => {
+    const fetchFn = vi.fn(async () => new Response(null, { status: 200 }));
+    const result = await deliverLead(lead, {
+      nodeEnv: "production",
+      webhookUrl: "http://example.invalid/leads",
+      fetchFn: fetchFn as never,
+    });
+    expect(result.ok).toBe(false);
+    expect(fetchFn).not.toHaveBeenCalled();
+  });
+
+  it("coalesces concurrent same-key submissions into one delivery", async () => {
+    let calls = 0;
+    const fetchFn = vi.fn(async () => {
+      calls += 1;
+      await new Promise((r) => setTimeout(r, 30));
+      return new Response(null, { status: 200 });
+    });
+    const opts = {
+      nodeEnv: "production",
+      webhookUrl: "https://example.invalid/leads",
+      fetchFn: fetchFn as never,
+      idempotencyKey: "key-concurrent-1",
+      createReferenceId: () => "AB-CONC-0001",
+    };
+    const [a, b] = await Promise.all([deliverLead(lead, opts), deliverLead(lead, opts)]);
+    expect(a.ok && b.ok).toBe(true);
+    if (a.ok && b.ok) expect(b.referenceId).toBe(a.referenceId);
+    expect(calls).toBe(1);
+  });
+
   it("reports a conflict when an idempotency key is reused with a different payload", async () => {
     const fetchFn = vi.fn(async () => new Response(null, { status: 200 }));
     const opts = {

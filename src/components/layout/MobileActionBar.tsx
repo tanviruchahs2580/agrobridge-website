@@ -3,6 +3,7 @@ import { localizedPath, type Locale } from "@/i18n/locales";
 
 interface MobileActionBarProps {
   lang: Locale;
+  navLabel: string;
   centreLabel: string;
   serviceLabel: string;
   callLabel: string;
@@ -69,6 +70,7 @@ function PhoneIcon() {
  */
 export function MobileActionBar({
   lang,
+  navLabel,
   centreLabel,
   serviceLabel,
   callLabel,
@@ -78,7 +80,7 @@ export function MobileActionBar({
     "flex min-h-14 flex-col items-center justify-center gap-1 px-2 py-2 text-[12px] font-semibold text-charcoal";
   return (
     <nav
-      aria-label={centreLabel}
+      aria-label={navLabel}
       className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-white/97 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden"
     >
       <div

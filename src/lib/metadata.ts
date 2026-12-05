@@ -47,7 +47,7 @@ export function pageMetadata({
       siteName: "AgroBridge",
       locale: lang === "bn" ? "bn_BD" : "en_US",
       type: "website",
-      url: `/${lang}${suffix}`,
+      url: canonical,
     },
   };
 }

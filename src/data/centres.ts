@@ -6,10 +6,10 @@ export interface Centre {
   areaBn: string;
   areaEn: string;
   upazila: { bn: string; en: string } | null;
-  /** "pending" until the owner confirms the full postal address. */
+  /** "pending" until the owner confirms the full postal address.
+   * Per-centre service availability is intentionally NOT modelled here
+   * until F-08 signed matrices exist (reviewer finding I4). */
   verificationStatus: "verified" | "pending";
-  serviceSlugs: string[];
-  mapQuery: string;
 }
 
 export const centres: Centre[] = [
@@ -21,15 +21,6 @@ export const centres: Centre[] = [
     areaEn: "Puthia, Rajshahi",
     upazila: { bn: "পুঠিয়া", en: "Puthia" },
     verificationStatus: "pending",
-    serviceSlugs: [
-      "seeds",
-      "fertilizers",
-      "pesticides",
-      "drone-services",
-      "tools-machinery",
-      "expert-support",
-    ],
-    mapQuery: "Mollapara Hat, Puthia, Rajshahi, Bangladesh",
   },
   {
     id: "taherpur",
@@ -41,18 +32,5 @@ export const centres: Centre[] = [
     // branch-address record). Do not assert one until the owner verifies it.
     upazila: null,
     verificationStatus: "pending",
-    serviceSlugs: [
-      "seeds",
-      "fertilizers",
-      "pesticides",
-      "drone-services",
-      "tools-machinery",
-      "expert-support",
-    ],
-    mapQuery: "Taherpur Bazar, Rajshahi, Bangladesh",
   },
 ];
-
-export function mapsDirectionsUrl(centre: Centre): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(centre.mapQuery)}`;
-}

@@ -36,9 +36,14 @@ const ERROR_FIELD_MAP: Record<string, ErrorKey> = {
 };
 
 function newIdempotencyKey(): string {
-  return typeof crypto !== "undefined" && "randomUUID" in crypto
-    ? crypto.randomUUID()
-    : `idem-${Date.now()}`;
+  const c = (globalThis as { crypto?: Crypto }).crypto;
+  if (c?.randomUUID) return c.randomUUID();
+  if (c?.getRandomValues) {
+    const bytes = new Uint8Array(16);
+    c.getRandomValues(bytes);
+    return [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  return `idem-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
 }
 
 const inputClass =
@@ -74,6 +79,13 @@ export function LeadForm({
   const [referenceId, setReferenceId] = useState<string | null>(null);
 
   const setValue = (field: string, value: string) => {
+    if (status === "failed") {
+      // Editing after a failed attempt starts a new logical submission so
+      // the idempotency key cannot collide with the previous payload (409).
+      setIdempotencyKey(newIdempotencyKey());
+      setStatus("idle");
+      setFormError(null);
+    }
     setValues((prev) => ({ ...prev, [field]: value }));
   };
 
@@ -184,6 +196,9 @@ export function LeadForm({
         }
         setFieldErrors(next);
         setFormError(labels.errors.generic);
+      } else if (response.status === 409) {
+        setFormError(labels.errors.conflict);
+        setIdempotencyKey(newIdempotencyKey());
       } else if (response.status === 503) {
         setFormError(labels.errors.deliveryFailed);
       } else {
@@ -422,7 +437,14 @@ export function LeadForm({
             id={fieldId("consent")}
             type="checkbox"
             checked={consent}
-            onChange={(e) => setConsent(e.target.checked)}
+            onChange={(e) => {
+              if (status === "failed") {
+                setIdempotencyKey(newIdempotencyKey());
+                setStatus("idle");
+                setFormError(null);
+              }
+              setConsent(e.target.checked);
+            }}
             aria-invalid={fieldErrors.consent ? true : undefined}
             aria-describedby={
               fieldErrors.consent ? `${fieldId("consent")}-error` : undefined
