@@ -1,0 +1,25 @@
+# Changelog
+
+All notable changes to the AgroBridge website are recorded here.
+
+## [Unreleased]
+
+## [1.0.0] - 2026-12-05
+
+### Added
+
+- Bilingual (বাংলা default / English) Next.js 16 corporate website: Home, About, Business Model,
+  Services (+ Drone, Agricultural Inputs, Machinery & Tools), For Farmers, Locations,
+  Technology/AgroBridge App, Impact, Investors, Partners, Knowledge Hub (+ articles), News,
+  Contact, Quality & Compliance, Privacy, Terms — statically prerendered in both locales.
+- Verified operating snapshot (2 centres, 100 registered farmers, Puthia-focused) with honest
+  “Not reported” states for unmeasured metrics; Taherpur upazila intentionally unasserted pending verification.
+- Lead capture (farmer registration, service, investor, partner, contact) with Zod validation,
+  Bangladeshi phone normalisation, honeypot anti-spam, rate-limited API route, and a webhook
+  delivery adapter that refuses silently-dropped leads in production.
+- SEO: per-locale metadata with hreflang alternates, sitemap, robots, manifest, favicon.
+- Test suite (Vitest): dictionary parity, data-honesty guards, lead schema/delivery, route
+  manifest, sitemap coverage; runtime smoke script over all routes × locales.
+- Visually verified temporary Unsplash photography with truthful alt text (replacement with
+  AgroBridge's own field photography tracked as post-launch work).
+- CI workflow (typecheck, lint, test, build on Node 22).
