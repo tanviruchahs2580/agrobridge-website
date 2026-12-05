@@ -42,8 +42,10 @@ export const en: Dictionary = {
     notReported: "Not reported",
     lastUpdated: "Last updated",
     available: "Available",
+    limited: "Limited availability",
     pilot: "Pilot",
-    comingSoon: "Coming soon",
+    comingSoon: "Planned",
+    unavailable: "Temporarily unavailable",
     statusLabel: "Status",
     readMore: "Read more",
     viewAll: "View all",
@@ -77,31 +79,33 @@ export const en: Dictionary = {
     digitalPlatform: "Digital platform",
     serviceCategories: "Service categories",
     note: "100 registered farmers does not mean 100 active customers — the two numbers are different. Monthly active farmers, revenue, profit, and order figures are not yet reported; we never publish a number we have not verified.",
+    footnote: "Figures reflect the latest approved records.",
   },
   whatWeDo: {
-    title: "What we do",
+    title: "Products and services for everyday farming needs",
     subtitle:
-      "Every service is delivered through three connected channels: physical centres, field teams, and the AgroBridge App.",
+      "Explore products and services based on your needs. Confirm availability, pricing and service timing with the relevant AgroBridge centre.",
   },
   howItWorks: {
-    title: "How AgroBridge works",
-    subtitle: "Access a service in four simple steps",
+    title: "How to access AgroBridge services",
+    subtitle:
+      "Sending a request does not confirm a booking — our team verifies your needs and confirms the arrangement.",
     steps: [
       {
-        title: "Get in touch",
-        text: "Tell us what you need through your nearest centre, by phone or WhatsApp, or via the AgroBridge App.",
+        title: "Tell us what you need",
+        text: "Select a product or service, or contact us directly.",
       },
       {
-        title: "Choose a product or service",
-        text: "Select the right seed, fertilizer, pesticide, tool, or drone service for your land, crop, and season.",
+        title: "Confirm the details",
+        text: "Our team will verify your needs, area, and availability.",
       },
       {
         title: "Receive the service",
-        text: "Our team supplies products from the centre, or delivers machinery and drone services in your field.",
+        text: "Collect products or receive the service based on the confirmed arrangement.",
       },
       {
-        title: "Follow-up and feedback",
-        text: "After completion we follow up and record your feedback, so service quality keeps improving.",
+        title: "Share feedback",
+        text: "After the service, tell us about your experience.",
       },
     ],
   },
@@ -207,19 +211,50 @@ export const en: Dictionary = {
         howText:
           "Complete the form below or contact your nearest centre. Every request receives a reference number; our team verifies and confirms by phone. Completed drone-operation counts are not yet reported.",
       },
-      inputs: {
+      agriculturalInputs: {
         title: "Agricultural Inputs",
         intro:
-          "Seeds, fertilizers, pesticides, and other essential farm inputs are available from our centres. Brands, pack sizes, and availability vary by centre — please verify before purchasing.",
+          "Seeds, fertilizers, crop-protection products, and other essential farm inputs are available from our centres. Brands, pack sizes, and availability vary by centre — please verify before purchasing.",
+      },
+      seeds: {
+        title: "Seeds",
+        intro:
+          "Seed categories and brands suited to your crop are verifiable at our centres. We publish no germination or yield claims — decide from the product label and information.",
         points: [
-          "Seeds: categories, brands, and crop compatibility",
-          "Fertilizers: types, application guidance, and available brands",
-          "Pesticides: registered-product information, label instructions, and safe use",
-          "Other farm inputs",
+          "Seed categories, brands, and pack sizes",
+          "Help choosing by crop compatibility",
+          "Availability subject to centre verification",
         ],
         howTitle: "How to buy",
         howText:
-          "Visit your nearest centre to see products in person, or send an enquiry and our team will confirm availability. Always follow label instructions and applicable rules when buying and using pesticides — see Quality & Compliance.",
+          "Visit your nearest centre to see products in person, or send an enquiry below — the team will confirm available brands and packs.",
+      },
+      fertilizers: {
+        title: "Fertilizers",
+        intro:
+          "Fertilizer types and available brands are stocked at our centres. Correct dose depends on crop and soil — no single dose fits every plot. Follow label instructions and ask an expert when unsure.",
+        points: [
+          "Fertilizer types, brands, and pack sizes",
+          "Correct application per label instructions",
+          "Help matching fertilizer to crop and soil condition",
+        ],
+        howTitle: "How to buy",
+        howText:
+          "Visit a centre to see products, or send an enquiry. For a specific dose recommendation, speak to an expert with your land and crop details.",
+      },
+      cropProtection: {
+        title: "Crop Protection & Pest Management",
+        intro:
+          "Registered crop-protection products are sold under applicable licence conditions. No product guarantees a specific outcome — label instructions and safe use are the basis.",
+        points: [
+          "Registered-product information and brands",
+          "Follow label dose, crop, and warnings",
+          "Safe use including personal protective equipment",
+          "Sale under licence conditions with cash memo",
+        ],
+        howTitle: "How to buy",
+        howText:
+          "Visit a centre to inspect the product and label before buying. Never use off-label, mix contrary to instructions, or exceed the labelled dose — see Quality & Compliance.",
       },
       machinery: {
         title: "Machinery & Tools",

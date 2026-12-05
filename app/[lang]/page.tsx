@@ -87,7 +87,7 @@ export default async function HomePage({
               {dict.hero.primaryCta}
             </PrimaryLink>
             <Link
-              href={localizedPath(lang, "/business-model")}
+              href={localizedPath(lang, "/about")}
               className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/60 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
             >
               {dict.hero.secondaryCta}
@@ -124,7 +124,7 @@ export default async function HomePage({
           {dict.snapshot.note}
         </p>
         <p className="mt-2 text-sm text-charcoal/50">
-          {dict.common.lastUpdated}: {metrics.lastUpdated}
+          {dict.snapshot.footnote} {dict.common.lastUpdated}: {metrics.lastUpdated}
         </p>
       </Section>
 

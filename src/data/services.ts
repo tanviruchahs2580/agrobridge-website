@@ -1,6 +1,11 @@
 import type { ImageKey } from "./images";
 
-export type ServiceStatus = "available" | "pilot" | "coming-soon";
+export type ServiceStatus =
+  | "available"
+  | "limited"
+  | "pilot"
+  | "coming-soon"
+  | "unavailable";
 
 export interface Service {
   slug: string;

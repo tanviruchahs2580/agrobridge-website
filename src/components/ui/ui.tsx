@@ -102,8 +102,10 @@ export function SectionTitle({
 
 const STATUS_STYLES: Record<ServiceStatus, string> = {
   available: "border-forest/40 bg-forest/10 text-forest",
+  limited: "border-warning/40 bg-warning/10 text-warning",
   pilot: "border-sage bg-sage/25 text-charcoal",
   "coming-soon": "border-charcoal/20 bg-charcoal/5 text-charcoal/60",
+  unavailable: "border-danger/30 bg-danger/10 text-danger",
 };
 
 export function StatusBadge({
@@ -111,14 +113,24 @@ export function StatusBadge({
   labels,
 }: {
   status: ServiceStatus;
-  labels: { available: string; pilot: string; comingSoon: string };
+  labels: {
+    available: string;
+    limited: string;
+    pilot: string;
+    comingSoon: string;
+    unavailable: string;
+  };
 }) {
   const text =
     status === "available"
       ? labels.available
-      : status === "pilot"
-        ? labels.pilot
-        : labels.comingSoon;
+      : status === "limited"
+        ? labels.limited
+        : status === "pilot"
+          ? labels.pilot
+          : status === "unavailable"
+            ? labels.unavailable
+            : labels.comingSoon;
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold ${STATUS_STYLES[status]}`}
