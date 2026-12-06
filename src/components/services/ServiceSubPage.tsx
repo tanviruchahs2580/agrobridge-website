@@ -14,9 +14,10 @@ import {
 } from "@/components/ui/ui";
 import { centres } from "@/data/centres";
 import { siteConfig } from "@/config/site";
-import { images, type ImageKey } from "@/data/images";
+import { servicePhotos } from "@/data/service-photos";
 import { serviceBySlug, services } from "@/data/services";
 import { localizedPath, type Locale } from "@/i18n/locales";
+import { PhotoCreditLine } from "./PhotoCredits";
 import { ServiceCard } from "./ServiceCard";
 
 /**
@@ -62,7 +63,6 @@ export function ServiceSubPage({
   serviceSlug,
   title,
   intro,
-  imageKey,
   points,
   howTitle,
   howText,
@@ -73,14 +73,13 @@ export function ServiceSubPage({
   serviceSlug: string;
   title: string;
   intro: string;
-  imageKey: ImageKey;
   points: string[];
   howTitle: string;
   howText: string;
 }) {
   const bn = lang === "bn";
-  const image = images[imageKey];
   const service = serviceBySlug(serviceSlug);
+  const photo = servicePhotos[serviceSlug];
   // Next three services in catalogue order (wrapping), so every page
   // cross-links to different neighbours.
   const start = Math.max(0, services.findIndex((s) => s.slug === serviceSlug));
@@ -107,18 +106,24 @@ export function ServiceSubPage({
 
       <Section labelledBy="included-title">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <figure>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-soft">
-              <Image
-                src={image.src}
-                alt={bn ? image.altBn : image.altEn}
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-            <figcaption className="mt-3 text-xs text-charcoal/70">{dict.hero.imageCaption}</figcaption>
-          </figure>
+          {photo ? (
+            <figure>
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-soft">
+                <Image
+                  src={photo.image}
+                  alt={bn ? photo.altBn : photo.altEn}
+                  fill
+                  placeholder="blur"
+                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  className="object-cover"
+                  style={{ objectPosition: photo.position ?? "center" }}
+                />
+              </div>
+              <figcaption className="mt-3 text-xs leading-relaxed text-charcoal/70">
+                {dict.hero.imageCaption} · <PhotoCreditLine credit={photo.credit} label={dict.common.photoBy} />
+              </figcaption>
+            </figure>
+          ) : null}
           <div>
             <SectionHeading id="included-title" title={dict.common.included} />
             <CheckList items={points} className="mt-8" />

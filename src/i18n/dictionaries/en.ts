@@ -69,6 +69,7 @@ export const en: Dictionary = {
     region: "Rajshahi, Bangladesh",
     included: "What's included",
     relatedServices: "Related services",
+    photoBy: "Photo",
   },
   hero: {
     eyebrow: "Integrated agricultural services & technology",
@@ -347,6 +348,9 @@ export const en: Dictionary = {
         "Seven service categories, each with a clearly stated status. Availability, brands and prices are confirmed by your nearest centre — so we do not show prices or stock online.",
       statusNote:
         "Available — offered today · Limited — offered under specific conditions · Pilot — running as a pilot · Planned — not yet offered",
+      photoCreditsTitle: "Photo credits",
+      photoCreditsNote:
+        "Photographs are illustrative. They show farming practice in Bangladesh and the region — not AgroBridge staff, customers or operations. Sourced from Wikimedia Commons under the licences shown; resized and cropped for the web.",
       drone: {
         title: "Drone Services",
         intro:
@@ -852,7 +856,8 @@ export const en: Dictionary = {
     stakeholdersTitle: "Stakeholders",
     centresTitle: "Service centres",
     rights: "© {year} {name}. All rights reserved.",
-    photoCredit: "Photography: Unsplash (illustrative).",
+    photoCredit: "Photography: Wikimedia Commons contributors and Unsplash (illustrative).",
+    photoCreditsLink: "Photo credits",
   },
   forms: {
     typeLabel: "What is this about?",

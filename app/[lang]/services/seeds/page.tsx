@@ -30,7 +30,6 @@ export default async function SeedsPage({
       serviceSlug="seeds"
       title={copy.title}
       intro={copy.intro}
-      imageKey="planting"
       points={copy.points}
       howTitle={copy.howTitle}
       howText={copy.howText}

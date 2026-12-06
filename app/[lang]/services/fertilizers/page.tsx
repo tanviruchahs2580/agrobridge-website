@@ -30,7 +30,6 @@ export default async function FertilizersPage({
       serviceSlug="fertilizers"
       title={copy.title}
       intro={copy.intro}
-      imageKey="cropRows"
       points={copy.points}
       howTitle={copy.howTitle}
       howText={copy.howText}

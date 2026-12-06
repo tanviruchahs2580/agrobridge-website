@@ -30,7 +30,6 @@ export default async function MachineryToolsPage({
       serviceSlug="tools-machinery"
       title={copy.title}
       intro={copy.intro}
-      imageKey="tractor"
       points={copy.points}
       howTitle={copy.howTitle}
       howText={copy.howText}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ClosingCta } from "@/components/sections/ClosingCta";
+import { PhotoCreditsList } from "@/components/services/PhotoCredits";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { Icon } from "@/components/ui/icons";
 import { ButtonLink, PageHeader, Section } from "@/components/ui/ui";
@@ -48,6 +49,7 @@ export default async function ServicesPage({
         </div>
       </Section>
       <ClosingCta lang={lang} dict={dict} />
+      <PhotoCreditsList lang={lang} dict={dict} />
     </>
   );
 }

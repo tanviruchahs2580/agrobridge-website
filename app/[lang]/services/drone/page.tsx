@@ -30,7 +30,6 @@ export default async function DroneServicePage({
       serviceSlug="drone-services"
       title={copy.title}
       intro={copy.intro}
-      imageKey="droneSky"
       points={copy.points}
       howTitle={copy.howTitle}
       howText={copy.howText}
