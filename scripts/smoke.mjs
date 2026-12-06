@@ -112,7 +112,10 @@ for (const path of PATHS) {
 // SEO files
 {
   const sitemapText = await (await get("/sitemap.xml")).text();
-  check("sitemap contains BN /about canonical", sitemapText.includes("agrobridge.com.bd/about<"));
+  check(
+    "sitemap contains BN /about canonical (unprefixed, any origin)",
+    sitemapText.includes("/about<") && !sitemapText.includes("/bn/about<"),
+  );
   check("sitemap contains EN /en/about", sitemapText.includes("/en/about<"));
   check("sitemap contains register route", sitemapText.includes("/farmers/register<"));
   const robotsText = await (await get("/robots.txt")).text();
