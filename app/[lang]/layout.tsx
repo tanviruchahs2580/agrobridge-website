@@ -6,7 +6,7 @@ import "@/app/globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
-import { phoneHref, siteConfig } from "@/config/site";
+import { emailHref, phoneHref, siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n/get-dictionary";
 import { isLocale, locales } from "@/i18n/locales";
 
@@ -65,6 +65,11 @@ export default async function LocaleLayout({
           nav={dict.nav}
           langLabels={dict.lang}
           registerLabel={dict.common.registerFarmer}
+          statusLine={dict.footer.statusLine}
+          phoneDisplay={siteConfig.phoneDisplay}
+          phoneHref={phoneHref}
+          emailDisplay={siteConfig.contactEmail}
+          emailHref={emailHref}
         />
         <main id="main">{children}</main>
         <Footer lang={lang} dict={dict} />

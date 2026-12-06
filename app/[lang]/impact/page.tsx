@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader, Section } from "@/components/ui/ui";
 import { snapshotMetrics } from "@/data/metrics";
+import { formatDisplayDate } from "@/lib/format";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -59,8 +60,8 @@ export default async function ImpactPage({
               <dd
                 className={
                   tile.value.length <= 3
-                    ? "text-2xl font-bold text-forest sm:text-3xl"
-                    : "text-lg font-bold leading-snug text-forest sm:text-xl"
+                    ? "text-2xl font-bold tabular-nums text-forest sm:text-3xl"
+                    : "text-lg font-bold tabular-nums leading-snug text-forest sm:text-xl"
                 }
               >
                 {tile.value}
@@ -85,7 +86,7 @@ export default async function ImpactPage({
           ))}
         </dl>
         <p className="mt-4 text-sm text-charcoal/70">
-          {dict.common.lastUpdated}: {metrics.lastUpdated}
+          {dict.common.lastUpdated}: {formatDisplayDate(metrics.lastUpdated, lang)}
         </p>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-2">

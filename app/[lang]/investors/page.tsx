@@ -109,7 +109,7 @@ export default async function InvestorsPage({
             href={localizedPath(lang, "/business-model")}
             className="mt-4 inline-block font-semibold text-forest underline-offset-4 hover:underline"
           >
-            {dict.nav.businessModel} →
+            {dict.nav.businessModel}
           </Link>
         </div>
 

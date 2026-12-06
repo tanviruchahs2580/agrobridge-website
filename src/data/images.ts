@@ -21,7 +21,7 @@ export const verifiedImageIds: ReadonlySet<string> = new Set([
   "photo-1592982537447-7440770cbfc9", // green and golden field patches
   "photo-1586771107445-d3ca888129ff", // young seedling rows
   "photo-1499529112087-3cb3b73cec95", // golden wheat ears at sunset
-  "photo-1589923188900-85dae523342b", // woman planting seedlings in field
+  "photo-1569880153113-76e33fc52d5f", // man planting in a field (daytime)
 ]);
 
 function unsplash(id: string, width = 1600): string {
@@ -84,9 +84,9 @@ export const images = {
     credit: "Unsplash",
   },
   fieldWork: {
-    src: unsplash("photo-1589923188900-85dae523342b"),
+    src: unsplash("photo-1569880153113-76e33fc52d5f"),
     altBn: "মাঠে চারা রোপণ করছেন কৃষক",
-    altEn: "A farmer planting seedlings in a field",
+    altEn: "A farmer planting in a field",
     credit: "Unsplash",
   },
 } as const satisfies Record<string, SiteImage>;

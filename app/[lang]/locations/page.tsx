@@ -56,9 +56,7 @@ export default async function LocationsPage({
                 {bn ? centre.areaBn : centre.areaEn}
               </p>
 
-              <p className="mt-6 leading-relaxed text-charcoal/70">
-                {page.bothCentresNote}
-              </p>
+
             </article>
           ))}
         </div>

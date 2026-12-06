@@ -36,6 +36,13 @@ Request-changes verdict with 3 Critical / 9 Important. Fix pass (commit 06b80fc)
 - Authoritative lead persistence E2E: **blocked** — no public endpoint exists in the current AgroBridge API (W0); contract in `openapi.yaml`.
 - Production deployment: **not performed** — F-01/F-02/F-16/F-20 gates open (see production-launch-checklist.md).
 
+## Addendum 2026-12-06 (redesign + audit pass)
+
+- Header redesigned (utility strip, tab-pill nav, segmented language), male-farmer photography swap, guideline fixes (focus-to-first-error, Intl dates, tabular numerals, contrast `/70`).
+- Lighthouse re-audit (browser tool, local production build): Home BN + Investors EN Accessibility/Best Practices/SEO **100/100/100, zero failures**. Performance category is not benchmarked by this tool; field data still unavailable.
+- Full audit + rating: `audit-2026-12-06.md` (78 → 89/100 website scope).
+- Deployed to Netlify via Git connection; live smoke re-run after deploy (see README/launch checklist).
+
 ## Release candidate
 
 Branch `feat/enterprise-v2`, HEAD at time of report: see git log. Status: **staging/preview-ready; production blocked by external facts/systems** (not by website code defects found in review, after fix pass).

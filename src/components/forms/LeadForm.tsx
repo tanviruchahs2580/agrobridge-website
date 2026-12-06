@@ -154,13 +154,34 @@ export function LeadForm({
     return next;
   }
 
+  function focusFirstError(errs: Partial<Record<ErrorKey, string>>) {
+    const order: ErrorKey[] = [
+      "name",
+      "phone",
+      "email",
+      "organisation",
+      "village",
+      "upazila",
+      "message",
+      "consent",
+    ];
+    for (const key of order) {
+      if (errs[key]) {
+        document.getElementById(`${uid}-${key}`)?.focus();
+        break;
+      }
+    }
+  }
+
   async function handleSubmit(event: React.FormEvent) {
     event.preventDefault();
     setFormError(null);
     const payload = buildPayload();
     const clientResult = leadSchema.safeParse(payload);
     if (!clientResult.success) {
-      setFieldErrors(mapErrors(clientResult.error.issues));
+      const errs = mapErrors(clientResult.error.issues);
+      setFieldErrors(errs);
+      focusFirstError(errs);
       setFormError(labels.errors.generic);
       return;
     }
@@ -195,6 +216,7 @@ export function LeadForm({
           if (key) next[key] = labels.errors[key];
         }
         setFieldErrors(next);
+        focusFirstError(next);
         setFormError(labels.errors.generic);
       } else if (response.status === 409) {
         setFormError(labels.errors.conflict);
@@ -261,7 +283,8 @@ export function LeadForm({
           required={required}
           value={values[name] ?? ""}
           placeholder={placeholder}
-          autoComplete={autoComplete}
+          autoComplete={autoComplete ?? "off"}
+          spellCheck={inputType === "email" ? false : undefined}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${fieldId(name)}-error` : undefined}
           onChange={(e) => setValue(name, e.target.value)}

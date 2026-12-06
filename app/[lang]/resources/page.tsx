@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { PageHeader, Section } from "@/components/ui/ui";
 import { resourceArticles } from "@/data/content";
 import { localizedPath } from "@/i18n/locales";
+import { formatDisplayDate } from "@/lib/format";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -48,7 +49,7 @@ export default async function ResourcesPage({
               </p>
               <div className="mt-5 flex items-center justify-between gap-3">
                 <span className="text-xs font-medium text-charcoal/70">
-                  {dict.common.lastUpdated}: {article.updated}
+                  {dict.common.lastUpdated}: {formatDisplayDate(article.updated, lang)}
                 </span>
                 <Link
                   href={localizedPath(lang, `/resources/${article.slug}`)}

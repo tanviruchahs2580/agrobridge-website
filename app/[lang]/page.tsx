@@ -16,6 +16,7 @@ import { images } from "@/data/images";
 import { snapshotMetrics } from "@/data/metrics";
 import { services } from "@/data/services";
 import { localizedPath } from "@/i18n/locales";
+import { formatDisplayDate } from "@/lib/format";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -73,7 +74,7 @@ export default async function HomePage({
           className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-charcoal/10"
         />
         <div className={`relative ${containerClass} pb-28 pt-16 sm:pt-24 md:pb-20 md:pt-40`}>
-          <p className="text-sm font-bold tracking-wide text-sage [text-shadow:0_1px_12px_rgba(0,0,0,0.8)]">
+          <p className="inline-flex rounded-full bg-forest-dark/60 px-3.5 py-1.5 text-[13px] font-bold tracking-wide text-white backdrop-blur-sm">
             {dict.hero.eyebrow}
           </p>
           <h1 className="mt-4 max-w-3xl text-[2rem] font-bold leading-[1.25] tracking-tight text-white sm:text-5xl sm:leading-[1.15] lg:text-6xl">
@@ -108,8 +109,8 @@ export default async function HomePage({
               <dd
                 className={
                   tile.value.length <= 3
-                    ? "text-3xl font-bold text-forest sm:text-4xl"
-                    : "text-xl font-bold leading-snug text-forest sm:text-2xl"
+                    ? "text-3xl font-bold tabular-nums text-forest sm:text-4xl"
+                    : "text-xl font-bold tabular-nums leading-snug text-forest sm:text-2xl"
                 }
               >
                 {tile.value}
@@ -124,7 +125,7 @@ export default async function HomePage({
           {dict.snapshot.note}
         </p>
         <p className="mt-2 text-sm text-charcoal/70">
-          {dict.snapshot.footnote} {dict.common.lastUpdated}: {metrics.lastUpdated}
+          {dict.snapshot.footnote} {dict.common.lastUpdated}: {formatDisplayDate(metrics.lastUpdated, lang)}
         </p>
       </Section>
 
@@ -318,7 +319,7 @@ export default async function HomePage({
               {newsItems.map((item) => (
                 <li key={item.slug} className="py-3.5">
                   <p className="text-xs font-semibold text-charcoal/70">
-                    {item.date}
+                    {formatDisplayDate(item.date, lang)}
                   </p>
                   <Link
                     href={localizedPath(lang, "/news")}

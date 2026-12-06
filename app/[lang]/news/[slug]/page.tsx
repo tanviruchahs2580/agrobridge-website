@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHeader, Section, containerClass } from "@/components/ui/ui";
 import { newsBySlug, newsItems } from "@/data/content";
 import { localizedPath } from "@/i18n/locales";
+import { formatDisplayDate } from "@/lib/format";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
@@ -47,7 +48,7 @@ export default async function NewsArticlePage({
       />
       <Section>
         <div className={`${containerClass} max-w-3xl px-0`}>
-          <p className="text-sm font-semibold text-charcoal/70">{item.date}</p>
+          <p className="text-sm font-semibold text-charcoal/70">{formatDisplayDate(item.date, lang)}</p>
           <p className="mt-5 text-lg leading-relaxed text-charcoal/85">
             {bn ? item.excerptBn : item.excerptEn}
           </p>

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { PageHeader, Section, containerClass } from "@/components/ui/ui";
 import { resourceArticles, resourceBySlug } from "@/data/content";
 import { localizedPath } from "@/i18n/locales";
+import { formatDisplayDate } from "@/lib/format";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export function generateStaticParams() {
@@ -49,7 +50,7 @@ export default async function ResourceArticlePage({
       <Section>
         <div className={`${containerClass} max-w-3xl px-0`}>
           <p className="text-sm text-charcoal/70">
-            {dict.common.lastUpdated}: {article.updated}
+            {dict.common.lastUpdated}: {formatDisplayDate(article.updated, lang)}
           </p>
           <div className="mt-5 space-y-5">
             {paragraphs.map((paragraph) => (

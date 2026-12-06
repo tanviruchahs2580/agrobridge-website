@@ -8,6 +8,11 @@ All notable changes to the AgroBridge website are recorded here.
 
 - Netlify preview hosting configuration (`netlify.toml`, site `agrobridge-website`) and a GitHub Actions Linux deploy workflow with live smoke; first deploy awaits the `NETLIFY_AUTH_TOKEN` repository secret.
 - Enterprise V2 upgrade: canonical BN-at-root routing, PRD sitemap routes, hardened lead API, security headers, design tokens/fonts, mobile action bar.
+- Enterprise tab-pill header (utility strip, segmented language switch, pill mobile menu) and a full audit with quality rating (`docs/enterprise-v2/audit-2026-12-06.md`: 78 → 89/100 website scope).
+
+### Changed
+
+- Female-worker stock photo replaced everywhere with a realistic male farmer planting photo (visually verified); hero eyebrow restyled as a contrast-safe pill badge.
 
 ### Fixed
 
