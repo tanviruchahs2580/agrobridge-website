@@ -1,7 +1,6 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
+import { PageHeader, Section, TextLink } from "@/components/ui/ui";
 import { newsBySlug, newsItems } from "@/data/content";
 import { localizedPath } from "@/i18n/locales";
 import { formatDisplayDate } from "@/lib/format";
@@ -43,22 +42,20 @@ export default async function NewsArticlePage({
   return (
     <>
       <PageHeader
+        eyebrow={dict.pages.news.title}
         title={bn ? item.titleBn : item.titleEn}
         intro={bn ? item.excerptBn : item.excerptEn}
       />
       <Section>
-        <div className={`${containerClass} max-w-3xl px-0`}>
-          <p className="text-sm font-semibold text-charcoal/70">{formatDisplayDate(item.date, lang)}</p>
-          <p className="mt-5 text-lg leading-relaxed text-charcoal/85">
-            {bn ? item.excerptBn : item.excerptEn}
-          </p>
-          <Link
-            href={localizedPath(lang, "/news")}
-            className="mt-10 inline-block font-semibold text-forest underline-offset-4 hover:underline"
-          >
-            {dict.pages.news.title}
-          </Link>
-        </div>
+        <article className="max-w-[68ch]">
+          <time dateTime={item.date} className="text-sm font-semibold text-harvest-ink">
+            {formatDisplayDate(item.date, lang)}
+          </time>
+          <p className="mt-5 text-lg leading-[1.8] text-charcoal/85">{bn ? item.excerptBn : item.excerptEn}</p>
+          <div className="mt-10">
+            <TextLink href={localizedPath(lang, "/news")}>{dict.pages.news.title}</TextLink>
+          </div>
+        </article>
       </Section>
     </>
   );

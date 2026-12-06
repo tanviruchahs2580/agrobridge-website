@@ -1,8 +1,20 @@
 import type { Metadata } from "next";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
-import { centres } from "@/data/centres";
+import { FormLayout } from "@/components/sections/FormLayout";
+import { Icon, type IconName } from "@/components/ui/icons";
+import {
+  ButtonLink,
+  CheckList,
+  FeatureCard,
+  NumberedSteps,
+  PageHeader,
+  Section,
+  SectionHeading,
+  TextLink,
+} from "@/components/ui/ui";
 import { siteConfig } from "@/config/site";
+import { centres } from "@/data/centres";
+import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -16,8 +28,11 @@ export async function generateMetadata({
     dict,
     path: "/farmers",
     title: dict.pages.farmers.title,
+    description: dict.pages.farmers.intro,
   });
 }
+
+const RIGHTS_ICONS: IconName[] = ["document", "clipboard", "message", "shield"];
 
 export default async function FarmersPage({
   params,
@@ -27,93 +42,64 @@ export default async function FarmersPage({
   const { lang, dict } = await loadPage(params);
   const page = dict.pages.farmers;
   const bn = lang === "bn";
-  const centreOptions = centres.map((c) => ({
-    id: c.id,
-    label: bn ? c.nameBn : c.nameEn,
-  }));
+  const centreOptions = centres.map((c) => ({ id: c.id, label: bn ? c.nameBn : c.nameEn }));
 
   return (
     <>
-      <PageHeader title={page.title} intro={page.intro} />
-      <Section>
-        <ol className="grid gap-6 md:grid-cols-3">
-          {page.steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="rounded-2xl border border-charcoal/10 p-6"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-forest text-base font-bold text-white"
-              >
-                {index + 1}
-              </span>
-              <h2 className="mt-4 text-lg font-bold text-charcoal">{step.title}</h2>
-              <p className="mt-2 leading-relaxed text-charcoal/75">{step.text}</p>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-12 grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-xl font-bold text-charcoal">{page.helpTitle}</h2>
-            <ul className="mt-4 space-y-2.5">
-              {page.helpItems.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-charcoal/85">
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="mt-1 h-4 w-4 shrink-0 text-forest"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M4 12.5l5 5L20 6.5" />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p className="self-start rounded-2xl bg-soft p-6 leading-relaxed text-charcoal/80">
-            {page.complaintText}
-          </p>
+      <PageHeader eyebrow={page.eyebrow} title={page.title} intro={page.intro}>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="#register" variant="gold" icon>
+            {dict.common.registerFarmer}
+          </ButtonLink>
+          <ButtonLink href={localizedPath(lang, "/services")} variant="outlineLight">
+            {dict.common.getService}
+          </ButtonLink>
         </div>
+      </PageHeader>
 
-        <h2 className="mt-14 text-2xl font-bold text-charcoal">{page.rights.title}</h2>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2">
-          {page.rights.items.map((item) => (
-            <article
-              key={item.title}
-              className="rounded-2xl border border-charcoal/10 p-6"
-            >
-              <h3 className="font-bold text-charcoal">{item.title}</h3>
-              <p className="mt-2 leading-relaxed text-charcoal/75">{item.text}</p>
-            </article>
+      <Section>
+        <NumberedSteps lang={lang} steps={page.steps} columns={3} headingLevel={2} />
+        <div className="mt-8">
+          <TextLink href={localizedPath(lang, "/farmers/how-it-works")}>{page.howItWorksPage.title}</TextLink>
+        </div>
+      </Section>
+
+      <Section tone="soft" labelledBy="help-title">
+        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeading id="help-title" title={page.helpTitle} />
+            <CheckList items={page.helpItems} className="mt-8" />
+          </div>
+          <div className="self-start rounded-2xl border-l-4 border-harvest bg-white p-7 sm:p-8">
+            <Icon name="message" className="h-6 w-6 text-harvest-ink" />
+            <h2 className="mt-4 text-xl font-bold text-charcoal">{page.complaintTitle}</h2>
+            <p className="mt-3 leading-relaxed text-charcoal/80">{page.complaintText}</p>
+            <div className="mt-6">
+              <TextLink href={localizedPath(lang, "/contact")}>{dict.common.contactUs}</TextLink>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      <Section labelledBy="rights-title">
+        <SectionHeading id="rights-title" eyebrow={page.rights.eyebrow} title={page.rights.title} />
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {page.rights.items.map((item, index) => (
+            <FeatureCard key={item.title} icon={RIGHTS_ICONS[index] ?? "shield"} title={item.title} text={item.text} />
           ))}
         </div>
       </Section>
 
-      <section id="register" className="scroll-mt-24 border-t border-charcoal/10">
-        <div className={`${containerClass} max-w-3xl py-14 sm:py-20`}>
-          <h2 className="text-2xl font-bold text-charcoal sm:text-3xl">
-            {page.registrationTitle}
-          </h2>
-          <p className="mt-3 leading-relaxed text-charcoal/75">
-            {page.registrationNote}
-          </p>
-          <div className="mt-8">
-            <LeadForm
-              labels={dict.forms}
-              common={dict.common}
-              defaultType="farmer" lockType="farmer" phoneDisplay={siteConfig.phoneDisplay}
-              centreOptions={centreOptions}
-            />
-          </div>
-        </div>
-      </section>
+      <FormLayout id="register" eyebrow={dict.common.registerFarmer} title={page.registrationTitle} lead={page.registrationNote}>
+        <LeadForm
+          labels={dict.forms}
+          common={dict.common}
+          defaultType="farmer"
+          lockType="farmer"
+          phoneDisplay={siteConfig.phoneDisplay}
+          centreOptions={centreOptions}
+        />
+      </FormLayout>
     </>
   );
 }

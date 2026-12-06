@@ -27,6 +27,7 @@ export default async function FertilizersPage({
     <ServiceSubPage
       lang={lang}
       dict={dict}
+      serviceSlug="fertilizers"
       title={copy.title}
       intro={copy.intro}
       imageKey="cropRows"

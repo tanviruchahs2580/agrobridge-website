@@ -230,7 +230,7 @@ export function LeadForm({
       } else if (response.status === 503) {
         setFormError(
           phoneDisplay
-            ? `${labels.errors.deliveryFailed} ${common.callUs}: ${phoneDisplay}`
+            ? `${labels.errors.deliveryFailed} ${labels.errors.callFallback} ${phoneDisplay}`
             : `${labels.errors.deliveryFailed} ${labels.errors.centreFallback}`,
         );
       } else {
@@ -240,7 +240,7 @@ export function LeadForm({
     } catch {
       setFormError(
         phoneDisplay
-          ? `${labels.errors.deliveryFailed} ${common.callUs}: ${phoneDisplay}`
+          ? `${labels.errors.deliveryFailed} ${labels.errors.callFallback} ${phoneDisplay}`
           : `${labels.errors.deliveryFailed} ${labels.errors.centreFallback}`,
       );
       setStatus("failed");

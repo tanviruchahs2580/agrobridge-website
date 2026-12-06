@@ -1,17 +1,29 @@
-import Link from "next/link";
 import type { Metadata } from "next";
-import { LeadForm } from "@/components/forms/LeadForm";
+import { InvestorEnquiry } from "@/components/sections/InvestorEnquiry";
+import { LeadershipGrid } from "@/components/sections/LeadershipGrid";
+import { MarketStats } from "@/components/sections/MarketStats";
+import { Icon, type IconName } from "@/components/ui/icons";
+import { SectionNav } from "@/components/ui/SectionNav";
 import {
+  ButtonLink,
+  CheckList,
+  Eyebrow,
+  FeatureCard,
+  NumberedSteps,
   PageHeader,
-  PrimaryLink,
   Section,
+  SectionHeading,
+  SourceNote,
+  StatGrid,
   StatusBadge,
-  containerClass,
+  TextLink,
   statusFromKey,
 } from "@/components/ui/ui";
-import { centres } from "@/data/centres";
 import { siteConfig } from "@/config/site";
+import { leadership } from "@/data/leadership";
+import { snapshotMetrics } from "@/data/metrics";
 import { localizedPath } from "@/i18n/locales";
+import { formatCount, formatDisplayDate } from "@/lib/format";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -24,17 +36,15 @@ export async function generateMetadata({
     lang,
     dict,
     path: "/investors",
-    title: dict.pages.investors.title,
+    title: dict.nav.investorRelations,
+    description: dict.pages.investors.intro,
   });
 }
 
-function InvestorHeading({ children }: { children: string }) {
-  return (
-    <h2 className="text-2xl font-bold tracking-tight text-charcoal sm:text-3xl">
-      {children}
-    </h2>
-  );
-}
+const THESIS_ICONS: IconName[] = ["store", "layers", "clipboard", "database", "scale"];
+const FUND_ICONS: IconName[] = ["store", "sack", "drone", "smartphone", "expert", "truck", "users"];
+const RISK_ICONS: IconName[] = ["leaf", "sack", "scale", "target", "clipboard", "lock"];
+const PRINCIPLE_ICONS: IconName[] = ["document", "chart", "users", "shield"];
 
 export default async function InvestorsPage({
   params,
@@ -43,231 +53,322 @@ export default async function InvestorsPage({
 }) {
   const { lang, dict } = await loadPage(params);
   const page = dict.pages.investors;
-  const bn = lang === "bn";
-  const centreOptions = centres.map((c) => ({
-    id: c.id,
-    label: bn ? c.nameBn : c.nameEn,
-  }));
+  const metrics = snapshotMetrics;
+  const rows = dict.pages.businessModel.economics.rows;
+  const modelColumns = [
+    {
+      title: page.model.liveTitle,
+      status: "available" as const,
+      streams: rows.filter((r) => r.statusKey === "available" || r.statusKey === "limited"),
+    },
+    { title: page.model.pilotTitle, status: "pilot" as const, streams: rows.filter((r) => r.statusKey === "pilot") },
+    {
+      title: page.model.plannedTitle,
+      status: "coming-soon" as const,
+      streams: rows.filter((r) => r.statusKey === "comingSoon"),
+    },
+  ];
+
+  const nav = page.sectionNav;
+  const navItems = [
+    { id: "thesis", label: nav.thesis },
+    { id: "market", label: nav.market },
+    { id: "model", label: nav.model },
+    { id: "traction", label: nav.traction },
+    { id: "strategy", label: nav.strategy },
+    { id: "risks", label: nav.risks },
+    { id: "governance", label: nav.governance },
+    { id: "process", label: nav.process },
+  ];
 
   return (
     <>
-      <PageHeader title={page.title} intro={page.intro} />
-      <Section>
-        <InvestorHeading>{page.atAGlance.title}</InvestorHeading>
-        <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {page.atAGlance.items.map((item) => (
-            <div
-              key={item.label}
-              className="rounded-2xl border border-forest/20 bg-soft p-5"
-            >
-              <dt className="text-sm font-semibold text-charcoal/60">{item.label}</dt>
-              <dd className="mt-1.5 font-bold leading-snug text-charcoal">{item.value}</dd>
+      <PageHeader eyebrow={page.eyebrow} title={page.title} intro={page.intro}>
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="#enquiry" variant="gold" icon>
+            {page.primaryCta}
+          </ButtonLink>
+          <ButtonLink href={localizedPath(lang, "/business-model")} variant="outlineLight">
+            {page.secondaryCta}
+          </ButtonLink>
+        </div>
+        <div className="mt-12 border-t border-white/15 pt-10">
+          <StatGrid
+            tone="dark"
+            items={[
+              { value: page.keyFacts.stageValue, label: page.keyFacts.stage, hint: page.keyFacts.stageHint },
+              { value: formatCount(metrics.serviceCentres, lang), label: page.keyFacts.centres },
+              {
+                value: formatCount(metrics.registeredFarmers, lang),
+                label: page.keyFacts.farmers,
+                hint: `${page.keyFacts.farmersHint} · ${dict.common.asOf} ${formatDisplayDate(metrics.lastUpdated, lang)}`,
+              },
+              { value: formatCount(metrics.serviceCategories, lang), label: page.keyFacts.categories },
+            ]}
+          />
+          <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 text-sm">
+            <div className="flex gap-2">
+              <dt className="text-white/65">{page.keyFacts.headquarters}:</dt>
+              <dd className="font-semibold text-white">{dict.common.region}</dd>
+            </div>
+            {siteConfig.legalName ? (
+              <div className="flex gap-2">
+                <dt className="text-white/65">{page.keyFacts.legalEntity}:</dt>
+                <dd className="font-semibold text-white">{siteConfig.legalName}</dd>
+              </div>
+            ) : null}
+          </dl>
+        </div>
+      </PageHeader>
+
+      <SectionNav label={dict.common.onThisPage} items={navItems} />
+
+      {/* Thesis */}
+      <Section id="thesis" labelledBy="thesis-title">
+        <SectionHeading id="thesis-title" eyebrow={page.thesis.eyebrow} title={page.thesis.title} lead={page.thesis.lead} />
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {page.thesis.pillars.map((pillar, index) => (
+            <div key={pillar.title} className={index < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+              <FeatureCard icon={THESIS_ICONS[index]} title={pillar.title} text={pillar.text} />
             </div>
           ))}
-        </dl>
-        <article className="mt-8 rounded-3xl border border-dashed border-charcoal/25 bg-white p-7">
-          <h3 className="text-lg font-bold text-charcoal">{page.team.title}</h3>
-          <p className="mt-2 max-w-3xl leading-relaxed text-charcoal/80">{page.team.text}</p>
-        </article>
+        </div>
+      </Section>
 
-        <div className="mt-14 grid gap-14 lg:grid-cols-2">
-          <div>
-            <InvestorHeading>{page.problemTitle}</InvestorHeading>
-            <ul className="mt-5 space-y-3">
-              {page.problemPoints.map((point) => (
-                <li
-                  key={point}
-                  className="rounded-xl bg-soft px-5 py-4 leading-relaxed text-charcoal/85"
-                >
-                  {point}
+      {/* Market */}
+      <Section id="market" tone="soft" labelledBy="market-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <SectionHeading id="market-title" eyebrow={dict.market.eyebrow} title={dict.market.title} lead={dict.market.lead} />
+            <div className="mt-10">
+              <MarketStats market={dict.market} sourceLabel={dict.common.sourceLabel} />
+            </div>
+          </div>
+          <aside className="self-start rounded-2xl border border-line bg-white p-7 sm:p-8 lg:col-span-5 lg:mt-24">
+            <Eyebrow>{page.gap.eyebrow}</Eyebrow>
+            <h3 className="mt-4 text-2xl font-bold text-charcoal">{page.gap.title}</h3>
+            <ul className="mt-6 space-y-4">
+              {page.gap.points.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <Icon name="target" className="mt-0.5 h-5 w-5 shrink-0 text-harvest-ink" />
+                  <span className="leading-relaxed text-charcoal/85">{point}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 leading-relaxed text-charcoal/70">{page.problemNote}</p>
-          </div>
-
-          <div>
-            <InvestorHeading>{page.solutionTitle}</InvestorHeading>
-            <p className="mt-5 text-lg leading-relaxed text-charcoal/85">
-              {page.solutionText}
-            </p>
-
-            <InvestorHeading>{page.tractionTitle}</InvestorHeading>
-            <ul className="mt-5 space-y-2.5">
-              {page.tractionItems.map((item) => (
-                <li key={item} className="flex items-start gap-3 text-charcoal/85">
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="mt-1 h-4 w-4 shrink-0 text-forest"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="3"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M4 12.5l5 5L20 6.5" />
-                  </svg>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-4 leading-relaxed text-charcoal/70">
-              {page.tractionNote}
-            </p>
-          </div>
+          </aside>
         </div>
+      </Section>
 
-        <div className="mt-14 rounded-3xl bg-soft p-7 sm:p-9">
-          <InvestorHeading>{page.modelTitle}</InvestorHeading>
-          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/80">
-            {page.modelText}
-          </p>
-          <Link
-            href={localizedPath(lang, "/business-model")}
-            className="mt-4 inline-block font-semibold text-forest underline-offset-4 hover:underline"
-          >
-            {dict.nav.businessModel}
-          </Link>
+      {/* Business model */}
+      <Section id="model" labelledBy="model-title">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading id="model-title" eyebrow={page.model.eyebrow} title={page.model.title} lead={page.model.lead} />
+          <TextLink href={localizedPath(lang, "/business-model")}>{page.secondaryCta}</TextLink>
         </div>
-
-        <div className="mt-16">
-          <InvestorHeading>{page.unitEconomics.title}</InvestorHeading>
-          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/75">
-            {page.unitEconomics.intro}
-          </p>
-          <div className="mt-6 overflow-x-auto rounded-2xl border border-charcoal/10">
-            <table className="w-full min-w-[560px] text-left">
-              <tbody>
-                {page.unitEconomics.rows.map((row) => (
-                  <tr key={row.name} className="border-t border-charcoal/10 first:border-t-0">
-                    <td className="px-5 py-4 font-medium text-charcoal">{row.name}</td>
-                    <td className="px-5 py-4 text-charcoal/75">{row.desc}</td>
-                    <td className="px-5 py-4 text-right font-semibold text-charcoal/50">
-                      {dict.common.notReported}
-                    </td>
-                  </tr>
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {modelColumns.map((column) => (
+            <div key={column.title} className="rounded-2xl border border-line bg-white p-7">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-lg font-bold text-charcoal">{column.title}</h3>
+                <StatusBadge status={column.status} labels={dict.common} />
+              </div>
+              <ul className="mt-5 divide-y divide-line">
+                {column.streams.map((row) => (
+                  <li key={row.stream} className="py-3">
+                    <p className="font-semibold text-charcoal">{row.stream}</p>
+                    <p className="mt-0.5 text-sm text-charcoal/70">
+                      {dict.pages.businessModel.economics.columns.payer}: {row.payer} ·{" "}
+                      {dict.pages.businessModel.economics.columns.recognition}: {row.recognition}
+                    </p>
+                  </li>
                 ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div className="mt-16">
-          <InvestorHeading>{page.expansionTitle}</InvestorHeading>
-        </div>
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {page.phases.map((phase) => (
-            <article
-              key={phase.name}
-              className="rounded-2xl border border-charcoal/10 p-6"
-            >
-              <StatusBadge
-                status={statusFromKey(
-                  phase.statusKey as "available" | "pilot" | "comingSoon",
-                )}
-                labels={dict.common}
-              />
-              <h3 className="mt-3 font-bold text-charcoal">{phase.name}</h3>
-              <p className="mt-2 leading-relaxed text-charcoal/75">{phase.text}</p>
-            </article>
+              </ul>
+            </div>
           ))}
         </div>
-        <p className="mt-4 text-charcoal/70">{page.expansionNote}</p>
+        <SourceNote>{dict.pages.businessModel.revenueNote}</SourceNote>
+      </Section>
 
-        <div className="mt-14 rounded-3xl bg-soft p-7 sm:p-9">
-          <InvestorHeading>{page.expansionPlaybook.title}</InvestorHeading>
-          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/80">
-            {page.expansionPlaybook.intro}
-          </p>
-          <ol className="mt-5 space-y-2.5">
-            {page.expansionPlaybook.steps.map((step, index) => (
-              <li key={step} className="flex items-start gap-3 text-charcoal/85">
-                <span
-                  aria-hidden="true"
-                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-sm font-bold text-white"
-                >
-                  {index + 1}
-                </span>
-                <span className="pt-0.5 leading-relaxed">{step}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
-
-        <div className="mt-14">
-          <InvestorHeading>{page.risks.title}</InvestorHeading>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {page.risks.items.map((risk) => (
-              <article
-                key={risk.title}
-                className="rounded-2xl border border-charcoal/10 p-6"
-              >
-                <h3 className="font-bold text-charcoal">{risk.title}</h3>
-                <p className="mt-2 leading-relaxed text-charcoal/75">{risk.text}</p>
-              </article>
-            ))}
+      {/* Traction */}
+      <Section id="traction" tone="dark" labelledBy="traction-title">
+        <SectionHeading
+          id="traction-title"
+          tone="dark"
+          eyebrow={page.traction.eyebrow}
+          title={page.traction.title}
+          lead={page.traction.lead}
+        />
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-7 sm:p-8">
+            <CheckList items={page.traction.items} tone="dark" />
           </div>
-        </div>
-
-        <div className="mt-12 rounded-3xl border border-forest/25 bg-soft p-7 sm:p-9">
-          <InvestorHeading>{page.capitalPlan.title}</InvestorHeading>
-          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/80">
-            {page.capitalPlan.text}
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-10 lg:grid-cols-2">
-          <div>
-            <InvestorHeading>{page.fundingTitle}</InvestorHeading>
-            <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
-              {page.fundingAreas.map((area) => (
-                <li
-                  key={area}
-                  className="rounded-xl border border-charcoal/10 px-4 py-3 text-[15px] leading-relaxed text-charcoal/85"
-                >
-                  {area}
+          <div className="rounded-2xl border border-white/12 bg-white/[0.04] p-7 sm:p-8">
+            <h3 className="text-lg font-bold text-white">{page.traction.nextTitle}</h3>
+            <ul className="mt-5 space-y-3">
+              {page.traction.next.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <Icon name="target" className="mt-0.5 h-5 w-5 shrink-0 text-harvest" />
+                  <span className="leading-relaxed text-white/85">{item}</span>
                 </li>
               ))}
             </ul>
-            <p className="mt-4 leading-relaxed text-charcoal/70">{page.fundingNote}</p>
-          </div>
-
-          <div className="rounded-3xl border border-forest/25 bg-soft p-7 sm:p-8">
-            <InvestorHeading>{page.dataRoomTitle}</InvestorHeading>
-            <p className="mt-3 leading-relaxed text-charcoal/80">
-              {page.dataRoomText}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <PrimaryLink href="#request-deck">
-                {page.requestDeckCta}
-              </PrimaryLink>
-              <Link
-                href={localizedPath(lang, "/contact")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full border border-forest/40 px-6 py-3 font-semibold text-forest transition-colors hover:bg-white"
-              >
-                {page.discussCta}
-              </Link>
-            </div>
           </div>
         </div>
       </Section>
 
-      <section id="request-deck" className="scroll-mt-24 border-t border-charcoal/10">
-        <div className={`${containerClass} max-w-3xl py-14 sm:py-20`}>
-          <h2 className="text-2xl font-bold text-charcoal sm:text-3xl">
-            {page.requestDeckCta}
-          </h2>
-          <div className="mt-8">
-            <LeadForm
-              labels={dict.forms}
-              common={dict.common}
-              defaultType="investor" lockType="investor" phoneDisplay={siteConfig.phoneDisplay}
-              centreOptions={centreOptions}
-            />
+      {/* KPI framework */}
+      <Section labelledBy="kpi-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <SectionHeading id="kpi-title" eyebrow={page.kpi.eyebrow} title={page.kpi.title} lead={page.kpi.lead} />
+          </div>
+          {/* A definition list, not a table: it stacks on phones instead of
+              scrolling sideways, and metric → definition is what it is. */}
+          <div className="overflow-hidden rounded-2xl border border-line lg:col-span-8">
+            <div
+              aria-hidden="true"
+              className="hidden grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-6 bg-soft px-6 py-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-charcoal/70 sm:grid"
+            >
+              <span>{page.kpi.nameHeader}</span>
+              <span>{page.kpi.defHeader}</span>
+            </div>
+            <dl className="divide-y divide-line">
+              {page.kpi.rows.map((row) => (
+                <div
+                  key={row.name}
+                  className="grid gap-1 px-6 py-4 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6"
+                >
+                  <dt className="font-semibold text-charcoal">{row.name}</dt>
+                  <dd className="text-charcoal/75">{row.desc}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
-      </section>
+      </Section>
+
+      {/* Strategy: roadmap + playbook */}
+      <Section id="strategy" tone="soft" labelledBy="strategy-title">
+        <SectionHeading
+          id="strategy-title"
+          eyebrow={page.roadmap.eyebrow}
+          title={page.roadmap.title}
+          lead={page.roadmap.lead}
+        />
+        <ol className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {page.roadmap.phases.map((phase, index) => {
+            const current = index === 0;
+            return (
+              <li
+                key={phase.name}
+                className={`relative rounded-2xl p-7 ${
+                  current ? "border-2 border-forest bg-white" : "border border-line bg-white"
+                }`}
+              >
+                <StatusBadge
+                  status={statusFromKey(phase.statusKey)}
+                  labels={dict.common}
+                  current={current ? dict.common.currentPhase : undefined}
+                />
+                <h3 className="mt-5 text-lg font-bold text-charcoal">{phase.name}</h3>
+                <p className="mt-2 leading-relaxed text-charcoal/75">{phase.text}</p>
+              </li>
+            );
+          })}
+        </ol>
+        <SourceNote>{page.roadmap.note}</SourceNote>
+
+        <div className="mt-14 rounded-2xl border border-line bg-white p-7 sm:p-9">
+          <h3 className="text-xl font-bold text-charcoal">{page.roadmap.playbookTitle}</h3>
+          <ol className="mt-6 grid gap-x-10 gap-y-4 md:grid-cols-2">
+            {page.roadmap.playbook.map((step, index) => (
+              <li key={step} className="flex items-start gap-4">
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-100 text-sm font-bold text-forest"
+                >
+                  {formatCount(index + 1, lang)}
+                </span>
+                <span className="pt-1 leading-relaxed text-charcoal/85">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      {/* Use of funds */}
+      <Section labelledBy="funds-title">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading id="funds-title" eyebrow={page.funds.eyebrow} title={page.funds.title} lead={page.funds.lead} />
+          </div>
+          <ul className="divide-y divide-line rounded-2xl border border-line lg:col-span-7">
+            {page.funds.areas.map((area, index) => (
+              <li key={area.title} className="flex items-center gap-5 px-6 py-4">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-forest">
+                  <Icon name={FUND_ICONS[index] ?? "layers"} />
+                </span>
+                <span className="font-semibold text-charcoal">{area.title}</span>
+                <span className="ml-auto text-right text-sm text-charcoal/70">{area.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
+
+      {/* Risks */}
+      <Section id="risks" tone="soft" labelledBy="risks-title">
+        <SectionHeading id="risks-title" eyebrow={page.risks.eyebrow} title={page.risks.title} />
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {page.risks.items.map((risk, index) => (
+            <FeatureCard key={risk.title} icon={RISK_ICONS[index] ?? "shield"} title={risk.title} text={risk.text} />
+          ))}
+        </div>
+      </Section>
+
+      {/* Governance */}
+      <Section id="governance" labelledBy="governance-title">
+        <SectionHeading id="governance-title" eyebrow={page.governance.eyebrow} title={page.governance.title} />
+        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          {page.governance.principles.map((principle, index) => (
+            <FeatureCard
+              key={principle.title}
+              icon={PRINCIPLE_ICONS[index] ?? "shield"}
+              title={principle.title}
+              text={principle.text}
+            />
+          ))}
+        </div>
+        <div className="mt-14">
+          <h3 className="text-xl font-bold text-charcoal">{page.governance.accountabilityTitle}</h3>
+          <dl className="mt-6 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+            {dict.pages.about.governance.areas.map((area) => (
+              <div key={area.title} className="bg-white p-6">
+                <dt className="font-bold text-charcoal">{area.title}</dt>
+                <dd className="mt-2 text-[15px] leading-relaxed text-charcoal/75">{area.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        {leadership.length > 0 ? (
+          <div className="mt-14">
+            <h3 className="text-xl font-bold text-charcoal">{dict.pages.about.leadership.title}</h3>
+            <div className="mt-6">
+              <LeadershipGrid leaders={leadership} lang={lang} />
+            </div>
+          </div>
+        ) : null}
+      </Section>
+
+      {/* Process */}
+      <Section id="process" tone="soft" labelledBy="process-title">
+        <SectionHeading id="process-title" eyebrow={page.process.eyebrow} title={page.process.title} />
+        <div className="mt-12">
+          <NumberedSteps lang={lang} steps={page.process.steps} columns={5} />
+        </div>
+      </Section>
+
+      <InvestorEnquiry lang={lang} dict={dict} />
     </>
   );
 }

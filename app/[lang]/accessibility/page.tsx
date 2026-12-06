@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
+import { LegalPage } from "@/components/sections/LegalPage";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -13,6 +13,7 @@ export async function generateMetadata({
     dict,
     path: "/accessibility",
     title: dict.pages.accessibility.title,
+    description: dict.pages.accessibility.intro,
   });
 }
 
@@ -23,22 +24,13 @@ export default async function AccessibilityPage({
 }) {
   const { dict } = await loadPage(params);
   const page = dict.pages.accessibility;
-
   return (
-    <>
-      <PageHeader title={page.title} intro={page.intro} />
-      <Section>
-        <div className={`${containerClass} max-w-3xl space-y-10 px-0`}>
-          {page.sections.map((section) => (
-            <article key={section.title}>
-              <h2 className="text-xl font-bold text-charcoal">{section.title}</h2>
-              <p className="mt-2.5 leading-relaxed text-charcoal/80">
-                {section.text}
-              </p>
-            </article>
-          ))}
-        </div>
-      </Section>
-    </>
+    <LegalPage
+      eyebrow={dict.meta.siteName}
+      title={page.title}
+      intro={page.intro}
+      tocLabel={dict.common.onThisPage}
+      sections={page.sections}
+    />
   );
 }

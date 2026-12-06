@@ -1,15 +1,65 @@
 import Image from "next/image";
 import type { Dictionary } from "@/i18n/dictionaries/bn";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
+import { CentreLinks } from "@/components/sections/CentreLinks";
+import { FormLayout } from "@/components/sections/FormLayout";
+import {
+  ButtonLink,
+  CheckList,
+  PageHeader,
+  Section,
+  SectionHeading,
+  StatusBadge,
+  TextLink,
+} from "@/components/ui/ui";
 import { centres } from "@/data/centres";
 import { siteConfig } from "@/config/site";
 import { images, type ImageKey } from "@/data/images";
-import type { Locale } from "@/i18n/locales";
+import { serviceBySlug, services } from "@/data/services";
+import { localizedPath, type Locale } from "@/i18n/locales";
+import { ServiceCard } from "./ServiceCard";
+
+/**
+ * Request block shared by every service page: what happens after a
+ * request and the centres (left), the locked service-request form (right).
+ */
+export function ServiceRequestSection({
+  lang,
+  dict,
+  title,
+  text,
+}: {
+  lang: Locale;
+  dict: Dictionary;
+  title: string;
+  text: string;
+}) {
+  const bn = lang === "bn";
+  const centreOptions = centres.map((c) => ({ id: c.id, label: bn ? c.nameBn : c.nameEn }));
+  return (
+    <FormLayout
+      id="request"
+      eyebrow={dict.common.requestService}
+      title={title}
+      lead={text}
+      aside={<CentreLinks lang={lang} />}
+    >
+      <LeadForm
+        labels={dict.forms}
+        common={dict.common}
+        defaultType="service"
+        lockType="service"
+        phoneDisplay={siteConfig.phoneDisplay}
+        centreOptions={centreOptions}
+      />
+    </FormLayout>
+  );
+}
 
 export function ServiceSubPage({
   lang,
   dict,
+  serviceSlug,
   title,
   intro,
   imageKey,
@@ -19,6 +69,8 @@ export function ServiceSubPage({
 }: {
   lang: Locale;
   dict: Dictionary;
+  /** Canonical record in src/data/services.ts (status, icon, related). */
+  serviceSlug: string;
   title: string;
   intro: string;
   imageKey: ImageKey;
@@ -26,70 +78,67 @@ export function ServiceSubPage({
   howTitle: string;
   howText: string;
 }) {
-  const image = images[imageKey];
   const bn = lang === "bn";
-  const centreOptions = centres.map((c) => ({
-    id: c.id,
-    label: bn ? c.nameBn : c.nameEn,
-  }));
+  const image = images[imageKey];
+  const service = serviceBySlug(serviceSlug);
+  // Next three services in catalogue order (wrapping), so every page
+  // cross-links to different neighbours.
+  const start = Math.max(0, services.findIndex((s) => s.slug === serviceSlug));
+  const related = [1, 2, 3].map((offset) => services[(start + offset) % services.length]);
 
   return (
     <>
-      <PageHeader title={title} intro={intro} />
-      <Section>
-        <div className="relative h-64 overflow-hidden rounded-3xl sm:h-80">
-          <Image
-            src={image.src}
-            alt={bn ? image.altBn : image.altEn}
-            fill
-            sizes="100vw"
-            className="object-cover"
-          />
+      <PageHeader eyebrow={dict.pages.services.eyebrow} title={title} intro={intro}>
+        <div className="flex flex-wrap items-center gap-3">
+          <ButtonLink href="#request" variant="gold" icon>
+            {dict.common.requestService}
+          </ButtonLink>
+          <ButtonLink href={localizedPath(lang, "/locations")} variant="outlineLight">
+            {dict.common.findCentre}
+          </ButtonLink>
+          {service ? (
+            <span className="ml-1 inline-flex items-center gap-2 text-sm text-white/75">
+              {dict.common.statusLabel}:
+              <StatusBadge status={service.status} labels={dict.common} />
+            </span>
+          ) : null}
         </div>
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2">
-          {points.map((point) => (
-            <li
-              key={point}
-              className="flex items-start gap-3 rounded-2xl border border-charcoal/10 bg-white p-5"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-                className="mt-0.5 h-5 w-5 shrink-0 text-forest"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M4 12.5l5 5L20 6.5" />
-              </svg>
-              <span className="leading-relaxed text-charcoal/85">{point}</span>
-            </li>
-          ))}
-        </ul>
+      </PageHeader>
 
-        <div className="mt-10 rounded-3xl bg-soft p-7 sm:p-9">
-          <h2 className="text-xl font-bold text-charcoal">{howTitle}</h2>
-          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/75">{howText}</p>
+      <Section labelledBy="included-title">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <figure>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-soft">
+              <Image
+                src={image.src}
+                alt={bn ? image.altBn : image.altEn}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs text-charcoal/70">{dict.hero.imageCaption}</figcaption>
+          </figure>
+          <div>
+            <SectionHeading id="included-title" title={dict.common.included} />
+            <CheckList items={points} className="mt-8" />
+          </div>
         </div>
       </Section>
 
-      <section id="request" className="scroll-mt-24 border-t border-charcoal/10">
-        <div className={`${containerClass} max-w-3xl py-14 sm:py-20`}>
-          <h2 className="text-2xl font-bold text-charcoal sm:text-3xl">
-            {dict.common.requestService}
-          </h2>
-          <div className="mt-8">
-            <LeadForm
-              labels={dict.forms}
-              common={dict.common}
-              defaultType="service" lockType="service" phoneDisplay={siteConfig.phoneDisplay}
-              centreOptions={centreOptions}
-            />
-          </div>
+      <ServiceRequestSection lang={lang} dict={dict} title={howTitle} text={howText} />
+
+      <Section labelledBy="related-title">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading id="related-title" title={dict.common.relatedServices} />
+          <TextLink href={localizedPath(lang, "/services")}>{dict.whatWeDo.viewAll}</TextLink>
         </div>
-      </section>
+        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {related.map((s) => (
+            <ServiceCard key={s.slug} service={s} lang={lang} dict={dict} />
+          ))}
+        </div>
+      </Section>
     </>
   );
 }

@@ -1,8 +1,13 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
+import { CentreLinks } from "@/components/sections/CentreLinks";
+import { FormLayout } from "@/components/sections/FormLayout";
+import { Icon, type IconName } from "@/components/ui/icons";
+import { IconBadge, PageHeader, Section, SectionHeading } from "@/components/ui/ui";
 import { emailHref, phoneHref, siteConfig, whatsappHref } from "@/config/site";
 import { centres } from "@/data/centres";
+import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -15,9 +20,16 @@ export async function generateMetadata({
     lang,
     dict,
     path: "/contact",
-    title: dict.pages.contact.title,
+    title: dict.nav.contact,
+    description: dict.pages.contact.intro,
   });
 }
+
+const ROUTES: Array<{ icon: IconName; path: string }> = [
+  { icon: "sprout", path: "/farmers" },
+  { icon: "chart", path: "/investors" },
+  { icon: "handshake", path: "/partners" },
+];
 
 export default async function ContactPage({
   params,
@@ -25,108 +37,99 @@ export default async function ContactPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang, dict } = await loadPage(params);
+  const page = dict.pages.contact;
   const bn = lang === "bn";
-  const centreOptions = centres.map((c) => ({
-    id: c.id,
-    label: bn ? c.nameBn : c.nameEn,
-  }));
+  const centreOptions = centres.map((c) => ({ id: c.id, label: bn ? c.nameBn : c.nameEn }));
 
-  const channels: Array<{ label: string; value: string; href: string }> = [];
+  // Only owner-configured channels are shown — never a placeholder.
+  const channels: Array<{ icon: IconName; label: string; value: string; href: string }> = [];
   if (phoneHref && siteConfig.phoneDisplay) {
-    channels.push({
-      label: dict.common.callUs,
-      value: siteConfig.phoneDisplay,
-      href: phoneHref,
-    });
+    channels.push({ icon: "phone", label: dict.common.callUs, value: siteConfig.phoneDisplay, href: phoneHref });
   }
   if (whatsappHref) {
-    channels.push({
-      label: dict.common.whatsapp,
-      value: siteConfig.whatsappNumber ?? "",
-      href: whatsappHref,
-    });
+    channels.push({ icon: "message", label: dict.common.whatsapp, value: `+${siteConfig.whatsappNumber}`, href: whatsappHref });
   }
   if (emailHref && siteConfig.contactEmail) {
-    channels.push({
-      label: dict.common.emailUs,
-      value: siteConfig.contactEmail,
-      href: emailHref,
-    });
+    channels.push({ icon: "mail", label: dict.common.emailUs, value: siteConfig.contactEmail, href: emailHref });
   }
 
   return (
     <>
-      <PageHeader
-        title={dict.pages.contact.title}
-        intro={dict.pages.contact.intro}
-      />
-      <Section>
-        <h2 className="text-xl font-bold text-charcoal">
-          {dict.pages.contact.channelsTitle}
-        </h2>
-        {channels.length > 0 ? (
-          <div className="mt-5 grid gap-4 sm:grid-cols-3">
-            {channels.map((channel) => (
-              <a
-                key={channel.label}
-                href={channel.href}
-                target={channel.href.startsWith("http") ? "_blank" : undefined}
-                rel={channel.href.startsWith("http") ? "noreferrer" : undefined}
-                className="rounded-2xl border border-charcoal/10 p-5 transition-colors hover:border-forest/40 hover:bg-soft"
-              >
-                <span className="block text-sm font-semibold text-forest">
-                  {channel.label}
-                </span>
-                {channel.value ? (
-                  <span className="mt-1 block font-medium text-charcoal">
-                    {channel.value}
-                  </span>
-                ) : null}
-              </a>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-5 max-w-3xl rounded-2xl bg-soft p-5 leading-relaxed text-charcoal/80">
-            {dict.pages.contact.noChannelText}
-          </p>
-        )}
+      <PageHeader eyebrow={page.eyebrow} title={page.title} intro={page.intro} />
 
-        <ul className="mt-8 space-y-2 text-charcoal/80">
-          {centres.map((centre) => (
-            <li key={centre.id}>
-              <span className="font-semibold text-charcoal">
-                {bn ? centre.nameBn : centre.nameEn}
-              </span>{" "}
-              · {bn ? centre.areaBn : centre.areaEn}
-            </li>
+      <Section labelledBy="routes-title">
+        <SectionHeading id="routes-title" title={page.routesTitle} />
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {page.routes.map((route, index) => (
+            <Link
+              key={route.title}
+              href={localizedPath(lang, ROUTES[index]?.path ?? "/contact")}
+              className="group flex flex-col rounded-2xl border border-line bg-white p-7 transition-shadow hover:border-forest/30 hover:shadow-[0_12px_32px_-12px_rgba(10,61,42,0.25)]"
+            >
+              <IconBadge name={ROUTES[index]?.icon ?? "message"} />
+              <span className="mt-5 block text-lg font-bold text-charcoal">{route.title}</span>
+              <span className="mt-2 block flex-1 leading-relaxed text-charcoal/75">{route.text}</span>
+              <span className="mt-5 inline-flex items-center gap-1.5 font-semibold text-forest">
+                {route.cta}
+                <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
           ))}
-        </ul>
-
-        <div className="mt-10 max-w-3xl rounded-3xl bg-soft p-7">
-          <h2 className="text-lg font-bold text-charcoal">
-            {dict.pages.contact.grievance.title}
-          </h2>
-          <p className="mt-2 leading-relaxed text-charcoal/80">
-            {dict.pages.contact.grievance.text}
-          </p>
         </div>
       </Section>
 
-      <section className="border-t border-charcoal/10">
-        <div className={`${containerClass} max-w-3xl py-14 sm:py-20`}>
-          <h2 className="text-2xl font-bold text-charcoal sm:text-3xl">
-            {dict.pages.contact.formTitle}
-          </h2>
-          <div className="mt-8">
-            <LeadForm
-              labels={dict.forms}
-              common={dict.common}
-              defaultType="contact" phoneDisplay={siteConfig.phoneDisplay}
-              centreOptions={centreOptions}
-            />
+      <FormLayout
+        id="message"
+        eyebrow={page.eyebrow}
+        title={page.formTitle}
+        lead={page.formLead}
+        aside={
+          <div className="space-y-8">
+            {channels.length > 0 ? (
+              <div>
+                <h3 className="font-bold text-charcoal">{page.channelsTitle}</h3>
+                <ul className="mt-4 space-y-3">
+                  {channels.map((channel) => (
+                    <li key={channel.label}>
+                      <a
+                        href={channel.href}
+                        {...(channel.href.startsWith("http") ? { target: "_blank", rel: "noreferrer" } : {})}
+                        className="flex items-center gap-4 rounded-xl border border-line bg-white p-4 transition-colors hover:border-forest/30"
+                      >
+                        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-forest">
+                          <Icon name={channel.icon} />
+                        </span>
+                        <span>
+                          <span className="block text-sm text-charcoal/70">{channel.label}</span>
+                          <span className="block break-all font-semibold text-charcoal">{channel.value}</span>
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+            <div>
+              <h3 className="font-bold text-charcoal">{page.centresTitle}</h3>
+              <div className="mt-4">
+                <CentreLinks lang={lang} />
+              </div>
+            </div>
+            <div className="rounded-xl border-l-4 border-harvest bg-white p-5">
+              <h3 className="font-bold text-charcoal">{page.grievance.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-charcoal/80">{page.grievance.text}</p>
+            </div>
           </div>
-        </div>
-      </section>
+        }
+      >
+        <LeadForm
+          labels={dict.forms}
+          common={dict.common}
+          defaultType="contact"
+          phoneDisplay={siteConfig.phoneDisplay}
+          centreOptions={centreOptions}
+        />
+      </FormLayout>
     </>
   );
 }

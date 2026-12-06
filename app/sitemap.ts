@@ -20,7 +20,6 @@ const STATIC_PATHS: Array<{ path: string; priority: number }> = [
   { path: "/locations/mollapara", priority: 0.6 },
   { path: "/locations/taherpur", priority: 0.6 },
   { path: "/about/our-story", priority: 0.5 },
-  { path: "/about/compliance", priority: 0.5 },
   { path: "/investors/request-information", priority: 0.5 },
   { path: "/partners/suppliers", priority: 0.6 },
   { path: "/partners/institutions", priority: 0.6 },
@@ -30,7 +29,6 @@ const STATIC_PATHS: Array<{ path: string; priority: number }> = [
   { path: "/investors", priority: 0.8 },
   { path: "/partners", priority: 0.7 },
   { path: "/resources", priority: 0.7 },
-  { path: "/news", priority: 0.6 },
   { path: "/contact", priority: 0.7 },
   { path: "/quality-compliance", priority: 0.4 },
   { path: "/privacy", priority: 0.3 },
@@ -46,6 +44,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: `/resources/${a.slug}`,
       priority: 0.6,
     })),
+    // The newsroom is listed only once it has content (empty = noindex).
+    ...(newsItems.length > 0 ? [{ path: "/news", priority: 0.6 }] : []),
     ...newsItems.map((n) => ({
       path: `/news/${n.slug}`,
       priority: 0.5,

@@ -2,76 +2,41 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/i18n/dictionaries/bn";
 import { localizedPath, type Locale } from "@/i18n/locales";
+import { Icon } from "@/components/ui/icons";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { LogoMark, Wordmark } from "./Logo";
 
 interface HeaderProps {
   lang: Locale;
   nav: Dictionary["nav"];
   langLabels: Dictionary["lang"];
-  registerLabel: string;
-  statusLine: string;
+  ctaLabel: string;
+  regionLabel: string;
   phoneDisplay: string | null;
   phoneHref: string | null;
   emailDisplay: string | null;
   emailHref: string | null;
 }
 
-/**
- * AgroBridge mark: a bridge arch with deck + pillars, crowned by a
- * two-leaf sprout — physical network, digital connection, and growth
- * in one glyph. Gradient forest square; sage/white leaf pair.
- */
-function LogoMark() {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      className="h-10 w-10 shrink-0"
-      role="img"
-      aria-hidden="true"
-    >
-      <defs>
-        <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#166534" />
-          <stop offset="1" stopColor="#14532D" />
-        </linearGradient>
-      </defs>
-      <rect width="48" height="48" rx="12" fill="url(#abg)" />
-      <path
-        d="M9 33 C16 19 32 19 39 33"
-        fill="none"
-        stroke="#ffffff"
-        strokeWidth="3.5"
-        strokeLinecap="round"
-      />
-      <path d="M9 33 H39" stroke="#ffffff" strokeWidth="3.5" strokeLinecap="round" />
-      <path
-        d="M15 33 V39 M24 33 V39 M33 33 V39"
-        stroke="#DCFCE7"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <path d="M24 24 V17" stroke="#A3B18A" strokeWidth="2.5" strokeLinecap="round" />
-      <path
-        d="M24 19 C20 19 17.5 16.5 17.5 13 C21 13 23.5 15.5 24 19 Z"
-        fill="#A3B18A"
-      />
-      <path
-        d="M24 19 C28 19 30.5 16.5 30.5 13 C27 13 24.5 15.5 24 19 Z"
-        fill="#ffffff"
-      />
-    </svg>
-  );
-}
+type NavLink = { path: string; label: string };
 
+/**
+ * Two-tier corporate header.
+ * - Utility bar (md+, scrolls away): region, official contacts when
+ *   configured, investor/partner/knowledge links, language switch.
+ * - Main bar (sticky): logo, primary navigation (xl+), Contact CTA and
+ *   the menu toggle below xl.
+ * Contacts render only when configured — never a placeholder.
+ */
 export function Header({
   lang,
   nav,
   langLabels,
-  registerLabel,
-  statusLine,
+  ctaLabel,
+  regionLabel,
   phoneDisplay,
   phoneHref,
   emailDisplay,
@@ -79,6 +44,7 @@ export function Header({
 }: HeaderProps) {
   const pathname = usePathname() ?? `/${lang}`;
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // Close the mobile menu whenever the route changes (render-time adjustment).
   const [prevPathname, setPrevPathname] = useState(pathname);
@@ -87,31 +53,55 @@ export function Header({
     setMenuOpen(false);
   }
 
-  const primaryLinks: Array<{ path: string; label: string }> = [
-    { path: "/services", label: nav.services },
-    { path: "/business-model", label: nav.businessModel },
-    { path: "/farmers", label: nav.farmers },
-    { path: "/locations", label: nav.locations },
-    { path: "/technology/agrobridge-app", label: nav.technology },
-    { path: "/investors", label: nav.investors },
-    { path: "/contact", label: nav.contact },
-  ];
+  // Escape closes the menu and returns focus to the toggle.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
 
-  const allLinks: Array<{ path: string; label: string }> = [
-    { path: "/", label: nav.home },
+  const primaryLinks: NavLink[] = [
     { path: "/about", label: nav.about },
-    { path: "/business-model", label: nav.businessModel },
     { path: "/services", label: nav.services },
     { path: "/farmers", label: nav.farmers },
     { path: "/locations", label: nav.locations },
     { path: "/technology/agrobridge-app", label: nav.technology },
     { path: "/impact", label: nav.impact },
     { path: "/investors", label: nav.investors },
+  ];
+
+  // Investors already sits in the primary nav; the utility bar carries the
+  // due-diligence and stakeholder pages that would otherwise be footer-only.
+  const utilityLinks: NavLink[] = [
+    { path: "/quality-compliance", label: nav.quality },
     { path: "/partners", label: nav.partners },
     { path: "/resources", label: nav.resources },
-    { path: "/news", label: nav.news },
-    { path: "/quality-compliance", label: nav.quality },
-    { path: "/contact", label: nav.contact },
+  ];
+
+  const menuGroups: NavLink[][] = [
+    [
+      { path: "/", label: nav.home },
+      { path: "/about", label: nav.about },
+      { path: "/business-model", label: nav.businessModel },
+      { path: "/services", label: nav.services },
+      { path: "/farmers", label: nav.farmers },
+      { path: "/locations", label: nav.locations },
+      { path: "/technology/agrobridge-app", label: nav.technology },
+    ],
+    [
+      { path: "/impact", label: nav.impact },
+      { path: "/investors", label: nav.investorRelations },
+      { path: "/partners", label: nav.partners },
+      { path: "/resources", label: nav.resources },
+      { path: "/quality-compliance", label: nav.quality },
+      { path: "/contact", label: nav.contact },
+    ],
   ];
 
   const isActive = (path: string) => {
@@ -120,88 +110,106 @@ export function Header({
     return pathname === target || pathname.startsWith(`${target}/`);
   };
 
-  const tabClass = (active: boolean) =>
-    `inline-flex items-center whitespace-nowrap rounded-full border px-3 py-2 text-[15px] font-medium transition-colors ${
-      active
-        ? "border-forest bg-forest text-white shadow-sm"
-        : "border-transparent text-charcoal/80 hover:border-forest/15 hover:bg-brand-100 hover:text-forest-dark"
-    }`;
-
+  // One banner landmark holds both bars. On md+ the header sticks at
+  // -2.5rem, so the 40px utility bar scrolls away and only the main bar
+  // stays pinned (same visible height as before, so anchors and the
+  // section nav offsets are unchanged).
   return (
-    <header className="sticky top-0 z-40">
-      {/* Utility strip: operating status + official contacts + language.
-          Hidden on small screens; language remains available in the menu. */}
-      <div className="hidden bg-forest-dark text-white md:block">
-        <div className="mx-auto flex h-9 max-w-6xl items-center justify-between gap-4 px-5 text-xs">
-          <p className="min-w-0 truncate font-medium text-white/85">
-            {statusLine}
-          </p>
-          <div className="flex shrink-0 items-center gap-4">
+    <header className="sticky top-0 z-40 md:-top-10">
+      <div className="surface-dark hidden bg-brand-900 text-white md:block">
+        <div className="mx-auto flex h-10 max-w-7xl items-center justify-between gap-6 px-5 text-[13px] sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-5 text-white/80">
+            <span className="inline-flex items-center gap-1.5">
+              <Icon name="pin" className="h-3.5 w-3.5 text-harvest" />
+              {regionLabel}
+            </span>
             {phoneHref && phoneDisplay ? (
               <a
                 href={phoneHref}
-                className="font-semibold text-white/85 transition-colors hover:text-white"
+                className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
               >
+                <Icon name="phone" className="h-3.5 w-3.5 text-harvest" />
                 {phoneDisplay}
               </a>
             ) : null}
             {emailHref && emailDisplay ? (
               <a
                 href={emailHref}
-                className="hidden font-semibold text-white/85 transition-colors hover:text-white lg:inline"
+                className="hidden items-center gap-1.5 transition-colors hover:text-white lg:inline-flex"
               >
+                <Icon name="mail" className="h-3.5 w-3.5 text-harvest" />
                 {emailDisplay}
               </a>
             ) : null}
+          </div>
+          <div className="flex shrink-0 items-center gap-5">
+            <nav aria-label={nav.utilityAriaLabel} className="hidden lg:block">
+              <ul className="flex items-center gap-5">
+                {utilityLinks.map((link) => (
+                  <li key={link.path}>
+                    <Link
+                      href={localizedPath(lang, link.path)}
+                      aria-current={isActive(link.path) ? "page" : undefined}
+                      className="font-medium text-white/80 transition-colors hover:text-white aria-[current=page]:text-harvest"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
             <LanguageSwitch lang={lang} labels={langLabels} tone="dark" />
           </div>
         </div>
       </div>
 
-      {/* Main bar: logo, tab navigation, primary CTA, menu toggle. */}
-      <div className="border-b border-line bg-white/97 backdrop-blur">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 lg:h-[72px]">
+      <div className="border-b border-line bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/90">
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 sm:px-6 lg:h-[72px] lg:px-8">
           <Link
             href={localizedPath(lang, "/")}
-            className="flex shrink-0 items-center gap-2.5"
+            className="flex shrink-0 items-center gap-2.5 rounded-lg"
             aria-label="AgroBridge"
           >
             <LogoMark />
-            <span className="text-xl font-bold tracking-tight text-charcoal">
-              Agro<span className="text-forest">Bridge</span>
-            </span>
+            <Wordmark />
           </Link>
 
-          <nav
-            aria-label={nav.primaryAriaLabel}
-            className="hidden flex-1 justify-center xl:block"
-          >
-            <ul className="flex items-center justify-center gap-1">
-              {primaryLinks.map((link) => (
-                <li key={link.path}>
-                  <Link
-                    href={localizedPath(lang, link.path)}
-                    aria-current={isActive(link.path) ? "page" : undefined}
-                    className={tabClass(isActive(link.path))}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
+          <nav aria-label={nav.primaryAriaLabel} className="ml-auto hidden h-full xl:block">
+            <ul className="flex h-full items-stretch">
+              {primaryLinks.map((link) => {
+                const active = isActive(link.path);
+                return (
+                  <li key={link.path} className="flex">
+                    <Link
+                      href={localizedPath(lang, link.path)}
+                      aria-current={active ? "page" : undefined}
+                      className={`relative flex items-center whitespace-nowrap px-3 text-[15px] font-medium transition-colors after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t-full after:transition-colors ${
+                        active
+                          ? "text-forest after:bg-forest"
+                          : "text-charcoal/80 after:bg-transparent hover:text-forest hover:after:bg-forest/25"
+                      }`}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
             </ul>
           </nav>
 
-          <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-0">
+          <div className="ml-auto flex shrink-0 items-center gap-2 xl:ml-4">
             <Link
-              href={localizedPath(lang, "/farmers")}
-              className="hidden min-h-11 items-center whitespace-nowrap rounded-full bg-forest px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-forest-dark sm:inline-flex"
+              href={localizedPath(lang, "/contact")}
+              className="hidden min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-forest px-5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-forest-dark sm:inline-flex"
             >
-              {registerLabel}
+              {ctaLabel}
             </Link>
             <button
+              ref={toggleRef}
               type="button"
-              onClick={() => setMenuOpen((v) => !v)}
+              onClick={() => setMenuOpen((open) => !open)}
               aria-expanded={menuOpen}
+              aria-controls="site-menu"
               aria-label={menuOpen ? nav.menuClose : nav.menuOpen}
               className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-white text-charcoal transition-colors hover:bg-soft xl:hidden"
             >
@@ -214,47 +222,57 @@ export function Header({
                 strokeLinecap="round"
                 aria-hidden="true"
               >
-                {menuOpen ? (
-                  <path d="M6 6l12 12M18 6L6 18" />
-                ) : (
-                  <path d="M4 7h16M4 12h16M4 17h16" />
-                )}
+                {menuOpen ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
               </svg>
             </button>
           </div>
         </div>
 
         {menuOpen ? (
-          <div className="border-t border-line bg-white xl:hidden">
-            <nav
-              aria-label={nav.primaryAriaLabel}
-              className="mx-auto max-w-6xl px-5 py-4"
-            >
-              <ul className="grid gap-1.5 sm:grid-cols-2">
-                {allLinks.map((link) => (
-                  <li key={link.path}>
-                    <Link
-                      href={localizedPath(lang, link.path)}
-                      aria-current={isActive(link.path) ? "page" : undefined}
-                      className={`flex min-h-12 items-center whitespace-nowrap rounded-xl border px-4 text-base font-medium transition-colors ${
-                        isActive(link.path)
-                          ? "border-forest/25 bg-brand-100 font-semibold text-forest-dark"
-                          : "border-transparent text-charcoal hover:bg-soft"
-                      }`}
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
+          <div
+            id="site-menu"
+            className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line bg-white xl:hidden"
+          >
+            <nav aria-label={nav.primaryAriaLabel} className="mx-auto max-w-7xl px-5 py-5 sm:px-6 lg:px-8">
+              <div className="grid gap-x-6 sm:grid-cols-2">
+                {menuGroups.map((group, index) => (
+                  <ul key={index} className="grid gap-1">
+                    {group.map((link) => {
+                      const active = isActive(link.path);
+                      return (
+                        <li key={link.path}>
+                          <Link
+                            href={localizedPath(lang, link.path)}
+                            aria-current={active ? "page" : undefined}
+                            className={`flex min-h-12 items-center justify-between rounded-xl px-4 text-base font-medium transition-colors ${
+                              active
+                                ? "bg-brand-100 font-semibold text-forest-dark"
+                                : "text-charcoal hover:bg-soft"
+                            }`}
+                          >
+                            {link.label}
+                            <Icon name="arrowRight" className="h-4 w-4 text-charcoal/40" />
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
                 ))}
-              </ul>
-              <div className="mt-4 flex items-center justify-between gap-3 border-t border-line pt-4 md:hidden">
+              </div>
+              <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
                 <LanguageSwitch lang={lang} labels={langLabels} />
+                {phoneHref && phoneDisplay ? (
+                  <a href={phoneHref} className="inline-flex items-center gap-2 font-semibold text-forest">
+                    <Icon name="phone" className="h-4 w-4" />
+                    {phoneDisplay}
+                  </a>
+                ) : null}
               </div>
               <Link
-                href={localizedPath(lang, "/farmers")}
-                className="mt-4 flex min-h-12 items-center justify-center rounded-full bg-forest px-5 py-2.5 font-semibold text-white sm:hidden"
+                href={localizedPath(lang, "/contact")}
+                className="mt-5 flex min-h-12 items-center justify-center rounded-full bg-forest px-5 py-2.5 font-semibold text-white sm:hidden"
               >
-                {registerLabel}
+                {ctaLabel}
               </Link>
             </nav>
           </div>

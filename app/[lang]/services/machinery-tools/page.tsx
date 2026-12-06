@@ -27,6 +27,7 @@ export default async function MachineryToolsPage({
     <ServiceSubPage
       lang={lang}
       dict={dict}
+      serviceSlug="tools-machinery"
       title={copy.title}
       intro={copy.intro}
       imageKey="tractor"

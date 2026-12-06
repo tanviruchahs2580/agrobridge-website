@@ -27,6 +27,7 @@ export default async function SeedsPage({
     <ServiceSubPage
       lang={lang}
       dict={dict}
+      serviceSlug="seeds"
       title={copy.title}
       intro={copy.intro}
       imageKey="planting"
