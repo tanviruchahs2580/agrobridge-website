@@ -58,5 +58,7 @@ describe("proxy locale routing (PRD §5.1)", () => {
       typeof entry === "string" ? entry : ((entry as { source?: string })?.source ?? "");
     expect(source).toContain("api");
     expect(source).toContain("sitemap.xml");
+    // Netlify Forms skeleton must not be locale-rewritten.
+    expect(source).toContain("__forms.html");
   });
 });

@@ -190,6 +190,16 @@ export async function POST(request: Request) {
     parsed.data.locale = acceptLanguage.startsWith("en") ? "en" : "bn";
   }
 
+  // Dry run: full validation without delivery. Lets smoke tests exercise
+  // the live endpoint without creating real submissions.
+  if (request.headers.get("x-agrobridge-dry-run") === "1") {
+    return respond(200, {
+      success: true,
+      data: { status: "VALIDATED", dryRun: true },
+      meta: { requestId },
+    });
+  }
+
   const result = await deliverLead(parsed.data, { idempotencyKey });
   if (!result.ok) {
     if (result.reason === "idempotency-conflict") {

@@ -73,6 +73,8 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|sitemap.xml|robots.txt|opengraph-image).*)",
+    // __forms.html must reach Netlify's form handler untouched (no
+    // locale rewrite), or server-side lead delivery breaks.
+    "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|sitemap.xml|robots.txt|opengraph-image|__forms.html).*)",
   ],
 };

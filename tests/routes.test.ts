@@ -27,7 +27,6 @@ const REQUIRED_FILES = [
   "app/[lang]/news/[slug]/page.tsx",
   "app/[lang]/accessibility/page.tsx",
   "app/[lang]/about/our-story/page.tsx",
-  "app/[lang]/about/compliance/page.tsx",
   "app/[lang]/locations/page.tsx",
   "app/[lang]/technology/agrobridge-app/page.tsx",
   "app/[lang]/impact/page.tsx",

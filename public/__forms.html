@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<title>AgroBridge — form registration</title>
+</head>
+<body>
+<!--
+  agrobridge-forms-skeleton
+  Build-time registration of the website lead form for Netlify Forms.
+  Not a user-facing page. Submissions are posted here server-side by
+  /api/leads after validation (src/lib/leads/deliver.ts). Field names must
+  match NETLIFY_FORM_FIELDS (enforced by tests/netlify-forms.test.ts).
+-->
+<form name="agrobridge-leads" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="text" name="bot-field">
+  <input type="text" name="referenceId">
+  <input type="text" name="type">
+  <input type="text" name="name">
+  <input type="tel" name="phone">
+  <input type="email" name="email">
+  <input type="text" name="organisation">
+  <input type="text" name="village">
+  <input type="text" name="union">
+  <input type="text" name="upazila">
+  <input type="text" name="mainCrop">
+  <input type="text" name="farmSize">
+  <input type="text" name="preferredCentre">
+  <textarea name="message"></textarea>
+  <input type="text" name="locale">
+  <input type="text" name="sourcePath">
+  <input type="text" name="consentPurpose">
+  <input type="text" name="consentWordingVersion">
+  <input type="text" name="consentCapturedAt">
+</form>
+</body>
+</html>
