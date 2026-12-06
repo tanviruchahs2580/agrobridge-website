@@ -63,6 +63,28 @@ describe("POST /api/leads handler contract", () => {
     expect(body.meta.requestId).toBeTruthy();
   });
 
+  it("validates without delivering when the dry-run header is set", async () => {
+    const res = await POST(
+      jsonRequest(validFarmer, {
+        "idempotency-key": "route-key-dry-0001",
+        "x-agrobridge-dry-run": "1",
+      }),
+    );
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { success: boolean; data: { status: string; dryRun: boolean } };
+    expect(body.data).toEqual({ status: "VALIDATED", dryRun: true });
+  });
+
+  it("still rejects invalid payloads in dry-run mode", async () => {
+    const res = await POST(
+      jsonRequest(
+        { ...validFarmer, phone: "123" },
+        { "idempotency-key": "route-key-dry-0002", "x-agrobridge-dry-run": "1" },
+      ),
+    );
+    expect(res.status).toBe(422);
+  });
+
   it("rejects oversize chunked bodies with 413 before parsing", async () => {
     const big = JSON.stringify({
       type: "contact",

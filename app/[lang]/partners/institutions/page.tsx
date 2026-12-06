@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import { LeadForm } from "@/components/forms/LeadForm";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
-import { centres } from "@/data/centres";
-import { siteConfig } from "@/config/site";
+import { PartnerApplication } from "@/components/sections/PartnerApplication";
+import { PageHeader } from "@/components/ui/ui";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -16,6 +14,7 @@ export async function generateMetadata({
     dict,
     path: "/partners/institutions",
     title: dict.pages.partners.institutions.title,
+    description: dict.pages.partners.institutions.intro,
   });
 }
 
@@ -25,28 +24,11 @@ export default async function InstitutionsPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang, dict } = await loadPage(params);
-  const bn = lang === "bn";
-  const centreOptions = centres.map((c) => ({
-    id: c.id,
-    label: bn ? c.nameBn : c.nameEn,
-  }));
-
+  const copy = dict.pages.partners.institutions;
   return (
     <>
-      <PageHeader
-        title={dict.pages.partners.institutions.title}
-        intro={dict.pages.partners.institutions.intro}
-      />
-      <Section>
-        <div className={`${containerClass} max-w-3xl px-0`}>
-          <LeadForm
-            labels={dict.forms}
-            common={dict.common}
-            defaultType="partner" lockType="partner" phoneDisplay={siteConfig.phoneDisplay}
-            centreOptions={centreOptions}
-          />
-        </div>
-      </Section>
+      <PageHeader eyebrow={dict.pages.partners.eyebrow} title={copy.title} intro={copy.intro} />
+      <PartnerApplication lang={lang} dict={dict} title={dict.pages.partners.formTitle} />
     </>
   );
 }

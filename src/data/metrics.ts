@@ -18,9 +18,11 @@ export interface SnapshotMetrics {
 
 /**
  * Verified operating snapshot (blueprint §1, 2026-12-05).
- * Null means "not yet measured/reported" — the UI renders "Not reported"
- * and never substitutes an estimate. Registered ≠ active/transacting.
- * Revenue (GMV) ≠ gross profit; both stay null until Finance reports them.
+ * Null means "not yet measured/reported". Null values are never rendered
+ * publicly and never replaced by an estimate: the Impact and Investors pages
+ * publish the metric *definitions* only, and figures are shared with
+ * qualified investors once Finance has reconciled them.
+ * Registered ≠ active/transacting. GMV ≠ revenue ≠ gross profit.
  */
 export const snapshotMetrics: SnapshotMetrics = {
   registeredFarmers: 100,

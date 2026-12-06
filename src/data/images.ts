@@ -21,7 +21,6 @@ export const verifiedImageIds: ReadonlySet<string> = new Set([
   "photo-1592982537447-7440770cbfc9", // green and golden field patches
   "photo-1586771107445-d3ca888129ff", // young seedling rows
   "photo-1499529112087-3cb3b73cec95", // golden wheat ears at sunset
-  "photo-1569880153113-76e33fc52d5f", // man planting in a field (daytime)
 ]);
 
 function unsplash(id: string, width = 1600): string {
@@ -30,7 +29,13 @@ function unsplash(id: string, width = 1600): string {
 
 export const images = {
   hero: {
-    src: unsplash("photo-1625246333195-78d9c38ad449", 2400),
+    src: unsplash("photo-1574943320219-553eb213f72d", 2400),
+    altBn: "জলমগ্ন ধানক্ষেতে একজন কৃষক জোড়া গরু দিয়ে এবং আরেকজন ট্রাক্টর দিয়ে জমি চাষ করছেন",
+    altEn: "In a flooded paddy field, one farmer ploughs with a pair of oxen while another drives a tractor",
+    credit: "Unsplash",
+  },
+  cornRows: {
+    src: unsplash("photo-1625246333195-78d9c38ad449"),
     altBn: "সারি সারিতে বেড়ে ওঠা তরুণ ভুট্টা গাছ",
     altEn: "Young corn plants growing in rows",
     credit: "Unsplash",
@@ -77,16 +82,10 @@ export const images = {
     altEn: "Rows of young seedlings in soil",
     credit: "Unsplash",
   },
-  riceField: {
+  wheatField: {
     src: unsplash("photo-1499529112087-3cb3b73cec95"),
     altBn: "সোনালি গমক্ষেত সূর্যের আলোয়",
     altEn: "A golden wheat field in sunlight",
-    credit: "Unsplash",
-  },
-  fieldWork: {
-    src: unsplash("photo-1569880153113-76e33fc52d5f"),
-    altBn: "মাঠে চারা রোপণ করছেন কৃষক",
-    altEn: "A farmer planting in a field",
     credit: "Unsplash",
   },
 } as const satisfies Record<string, SiteImage>;

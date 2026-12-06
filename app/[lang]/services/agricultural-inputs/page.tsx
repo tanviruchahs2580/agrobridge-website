@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import { LeadForm } from "@/components/forms/LeadForm";
 import { ServiceCard } from "@/components/services/ServiceCard";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
-import { centres } from "@/data/centres";
-import { siteConfig } from "@/config/site";
+import { ServiceRequestSection } from "@/components/services/ServiceSubPage";
+import { ButtonLink, PageHeader, Section } from "@/components/ui/ui";
 import { services } from "@/data/services";
+import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -27,44 +26,37 @@ export default async function AgriculturalInputsPage({
   params: Promise<{ lang: string }>;
 }) {
   const { lang, dict } = await loadPage(params);
-  const bn = lang === "bn";
-  const inputServices = services.filter((s) =>
-    ["seeds", "fertilizers", "pesticides"].includes(s.slug),
-  );
-  const centreOptions = centres.map((c) => ({
-    id: c.id,
-    label: bn ? c.nameBn : c.nameEn,
-  }));
+  const inputServices = services.filter((s) => ["seeds", "fertilizers", "pesticides"].includes(s.slug));
 
   return (
     <>
       <PageHeader
+        eyebrow={dict.pages.services.eyebrow}
         title={dict.pages.services.agriculturalInputs.title}
         intro={dict.pages.services.agriculturalInputs.intro}
-      />
+      >
+        <div className="flex flex-wrap gap-3">
+          <ButtonLink href="#request" variant="gold" icon>
+            {dict.common.requestService}
+          </ButtonLink>
+          <ButtonLink href={localizedPath(lang, "/locations")} variant="outlineLight">
+            {dict.common.findCentre}
+          </ButtonLink>
+        </div>
+      </PageHeader>
       <Section>
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {inputServices.map((service) => (
-            <ServiceCard key={service.slug} service={service} lang={lang} dict={dict} />
+            <ServiceCard key={service.slug} service={service} lang={lang} dict={dict} headingLevel={2} />
           ))}
         </div>
       </Section>
-
-      <section id="request" className="scroll-mt-24 border-t border-charcoal/10">
-        <div className={`${containerClass} max-w-3xl py-14 sm:py-20`}>
-          <h2 className="text-2xl font-bold text-charcoal sm:text-3xl">
-            {dict.common.requestService}
-          </h2>
-          <div className="mt-8">
-            <LeadForm
-              labels={dict.forms}
-              common={dict.common}
-              defaultType="service" lockType="service" phoneDisplay={siteConfig.phoneDisplay}
-              centreOptions={centreOptions}
-            />
-          </div>
-        </div>
-      </section>
+      <ServiceRequestSection
+        lang={lang}
+        dict={dict}
+        title={dict.howItWorks.title}
+        text={dict.howItWorks.subtitle}
+      />
     </>
   );
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Noto_Sans_Bengali } from "next/font/google";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
@@ -8,7 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { emailHref, phoneHref, siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n/get-dictionary";
-import { buildOrganizationJsonLd } from "@/lib/structured-data";
+import { buildOrganizationJsonLd, buildWebsiteJsonLd } from "@/lib/structured-data";
 import { isLocale, locales } from "@/i18n/locales";
 
 /* PRD §6.3: Inter for Latin, Noto Sans Bengali for Bangla glyphs. */
@@ -29,6 +29,10 @@ const notoSansBengali = Noto_Sans_Bengali({
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
+
+export const viewport: Viewport = {
+  themeColor: "#0e5a3c",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
@@ -58,12 +62,16 @@ export default async function LocaleLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-            __html: JSON.stringify(
+            __html: JSON.stringify([
               buildOrganizationJsonLd({
                 siteUrl: siteConfig.siteUrl,
                 phoneDisplay: siteConfig.phoneDisplay,
+                email: siteConfig.contactEmail,
+                legalName: siteConfig.legalName,
+                description: dict.meta.defaultDescription,
               }),
-            ),
+              buildWebsiteJsonLd({ siteUrl: siteConfig.siteUrl, lang }),
+            ]).replace(/</g, "\\u003c"),
           }}
         />
         <a
@@ -76,8 +84,8 @@ export default async function LocaleLayout({
           lang={lang}
           nav={dict.nav}
           langLabels={dict.lang}
-          registerLabel={dict.common.registerFarmer}
-          statusLine={dict.footer.statusLine}
+          ctaLabel={dict.common.contactUs}
+          regionLabel={dict.common.region}
           phoneDisplay={siteConfig.phoneDisplay}
           phoneHref={phoneHref}
           emailDisplay={siteConfig.contactEmail}
@@ -87,7 +95,7 @@ export default async function LocaleLayout({
         <Footer lang={lang} dict={dict} />
         <div
           aria-hidden="true"
-          className="h-[calc(4rem+env(safe-area-inset-bottom))] md:hidden"
+          className="h-[calc(4rem+env(safe-area-inset-bottom))] bg-brand-900 md:hidden"
         />
         <MobileActionBar
           lang={lang}

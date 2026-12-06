@@ -1,124 +1,154 @@
 # AgroBridge Website
 
-**AgroBridge — Integrated Agricultural Services & Technology Platform**
+**AgroBridge — Integrated Agricultural Services & Technology**
 
-Investor-ready bilingual (বাংলা default / English) corporate website for AgroBridge, built to the
-AgroBridge Website Architecture & Investor-Readiness Blueprint (Phase 1 / P0 release). It is a public
-business platform — farmer services, locations, technology, impact, and investor relations — not an
-online shop and not a duplicate of the AgroBridge farmer app.
+Bilingual (বাংলা default / English) corporate and investor-relations website for AgroBridge, an
+integrated agricultural services company operating service centres in Rajshahi, Bangladesh. It is a
+public business platform (farmer services, service centres, technology, impact, partnerships and
+investor relations). It is not an online shop and does not duplicate the AgroBridge farmer app.
 
-Repo: `tanviruchahs2580/agrobridge-website` · Design spec: `docs/superpowers/specs/2026-12-05-agrobridge-website-design.md` · Plan: `docs/superpowers/plans/2026-12-05-agrobridge-website.md` · Environment/image audit: `docs/audit/env-and-image-audit.md`
+- Live: https://agrobridge-website.netlify.app (Netlify, auto-deploys from `main`)
+- Overhaul 2026-12: audit & plan `docs/overhaul-2026-12/01-audit-and-plan.md` · design system
+  `docs/overhaul-2026-12/02-design-system.md` · verification `docs/overhaul-2026-12/03-verification.md`
+- Earlier history: `docs/superpowers/`, `docs/enterprise-v2/`, `docs/audit/`
 
 ## Quick start
 
-Requires Node.js 22 LTS (pinned in `.nvmrc`; local verification for v1.0.0 ran on Node v24.19.0 — see audit doc).
+Requires Node.js 22 LTS (`.nvmrc`).
 
 ```bash
 npm install
 cp .env.example .env.local   # adjust values; never commit .env.local
-npm run dev                  # http://localhost:3000 (redirects to /bn)
+npm run dev                  # http://localhost:3000 serves Bangla at the root
 ```
 
 | Command | Purpose |
 |---|---|
 | `npm run dev` | Dev server on port 3000 |
 | `npm run build` / `npm run start` | Production build / serve on port 3000 |
-| `npm test` | Vitest suite (dictionary parity, data honesty, lead schemas, routes, sitemap) |
+| `npm test` | Vitest suite (see *Tests* below) |
 | `npm run typecheck` | `tsc --noEmit` (strict) |
-| `npm run lint` | ESLint (Next.js flat config) |
-| `node scripts/smoke.mjs` | Runtime smoke against a running server (`SMOKE_BASE_URL` overridable) |
+| `npm run lint` | ESLint (Next.js flat config, jsx-a11y) |
+| `SMOKE_BASE_URL=<url> node scripts/smoke.mjs` | Runtime smoke (default `http://localhost:3000`) against a running server: every route × locale, redirects, SEO files, forms skeleton, lead API contract |
 
-CI (`.github/workflows/ci.yml`) runs typecheck → lint → test → build on Node 22.
+CI (`.github/workflows/ci.yml`) runs typecheck → lint → test → build → smoke on Node 22.
 
 ## Stack
 
-- **Next.js 16.5 / React 19.3 / TypeScript (strict)** — App Router, `[lang]` segment, statically prerendered pages
-- **Tailwind CSS v4** — blueprint palette in `src/app/globals.css` (`@theme`): Forest `#166534`, Soft `#F5F7F3`, Charcoal `#202923`, Sage `#A3B18A`
-- **Hind Siliguri** (Bengali + Latin) via `next/font/google`
-- **Zod** lead validation · **Vitest** tests · npm (no pnpm)
+- **Next.js 16.5 / React 19 / TypeScript (strict)**: App Router, every page statically prerendered in both locales
+- **Tailwind CSS v4**: tokens in `src/app/globals.css` (`@theme`): deep green `#0e5a3c`, dark `#072a1d`, harvest gold `#d9a93f`, charcoal `#18211c`. See the design-system doc
+- **Inter** (Latin) + **Noto Sans Bengali** via `next/font/google`
+- **Zod 4** validation · **Vitest** · npm
 
-## How the site is organised
+## Routing
 
-- `app/[lang]/…` — every public page in both locales (`/bn` default, `/en`); `/` redirects by `Accept-Language`
-- `src/i18n/dictionaries/{bn,en}.ts` — all UI copy; BN is the type source, EN must match key-for-key (test-enforced)
-- `src/data/` — verified content only: centres, services, metrics snapshot, images, news/resources
-- `src/config/site.ts` — owner-supplied facts from `NEXT_PUBLIC_*` env vars; **empty ⇒ the UI omits the element** (a phone number is never invented)
-- `src/lib/leads/` — lead schemas (BD phone normalisation), delivery adapter, honeypot anti-spam
-- `app/api/leads/route.ts` — validated lead intake with rate limiting; returns a reference ID
+- Bangla is canonical at the root (`/about`). `proxy.ts` rewrites it internally to the `[lang]=bn` segment.
+- English lives under `/en/...`.
+- Legacy `/bn/...`, trailing-slash and renamed URLs resolve in one 308 hop. `/about/compliance`
+  now redirects to `/quality-compliance`.
+- `app/[lang]/…` holds every public page; `app/api/leads` is the lead BFF.
 
-### Honesty rules built into the code (do not weaken)
+## How the code is organised
 
-Verified snapshot only: **2 centres (Mollapara, Taherpur) · 100 registered farmers · Puthia-focused ·
-7 listed categories**. Revenue, gross profit, monthly active / transacting farmers, repeat rate,
-orders, and drone-operation counts are `null` in `src/data/metrics.ts` and render as “Not reported”
-until Finance reports real figures (GMV ≠ revenue ≠ gross profit). **Taherpur's upazila is not asserted**
-(records conflict — Bagmara vs Puthia) until the owner verifies it. There are no prices, live-stock
-claims, fabricated testimonials/case studies, partner logos, licence numbers, or unbuilt app features
-presented as live — unbuilt capabilities are labelled Pilot / Roadmap / Coming Soon. Automated tests
-(`tests/data-honesty.test.ts`) fail if any of these regress.
+| Path | Contents |
+|---|---|
+| `src/i18n/dictionaries/{bn,en}.ts` | All copy. BN is the type source; EN must match key-for-key (test-enforced). Bangla is stored in Unicode NFC |
+| `src/data/` | Verified content only: centres, services (+status), metrics snapshot, images, resources, news, leadership. Market statistics and their sources live in the dictionaries |
+| `src/config/site.ts` | Owner-supplied facts from `NEXT_PUBLIC_*` env vars. **Empty ⇒ the element is omitted** (contacts are never invented) |
+| `src/components/` | `layout/` (header, footer, mobile bar), `ui/` (primitives, icons, diagrams), `sections/` (page sections), `services/`, `forms/` |
+| `src/lib/leads/` | Lead schemas (BD phone normalisation), delivery adapter (webhook / Netlify Forms), anti-spam |
+| `src/lib/metadata.ts`, `structured-data.ts` | Per-page metadata, hreflang, OG, Organization + WebSite JSON-LD |
 
-### Lead delivery — wire this before public launch
+## Content rules (do not weaken)
 
-Forms validate client- and server-side, then `deliverLead()` either POSTs to `LEAD_WEBHOOK_URL`
-(point it at the existing AgroBridge API enquiry route when ready) or, in production without a
-webhook, **refuses with a clear user-facing message** — a lead is never silently dropped. In
-development it accepts locally for testing. Set `LEAD_WEBHOOK_SECRET` to send `x-agrobridge-secret`;
-verify it on the receiving endpoint. Never expose farmer personal data in logs (the adapter logs only
-type + reference ID).
+- **Claims stay as large as the evidence.** Verified snapshot: 2 service centres (Mollapara,
+  Taherpur), 100 registered farmers (unaudited, dated), Puthia-focused, 7 service categories.
+- **Unmeasured metrics are not published.** Revenue, gross profit, active/transacting farmers, repeat
+  rate, orders and drone operations are `null` in `src/data/metrics.ts`. They are never shown as
+  blanks or estimates. The site publishes the KPI *definitions* (GMV ≠ revenue ≠ gross profit;
+  registered ≠ active).
+- **National ambition is labelled strategy.** Roadmap phases 2–4 are marked *Planned*. Services and
+  revenue streams carry Available / Limited / Pilot / Planned status.
+- **Taherpur's upazila is not asserted** (records conflict) until the owner verifies it.
+- No prices, stock claims, testimonials, partner logos, licence numbers or leadership profiles until
+  they are real and approved. `LeadershipGrid` and the newsroom render nothing while their data is empty.
+- Market statistics are official sources (BBS), each cited on the page, and labelled as market
+  context, not AgroBridge performance.
+
+`tests/data-honesty.test.ts` and `tests/dictionaries.test.ts` fail if these regress.
+
+## Lead delivery
+
+Forms validate client- and server-side, then `deliverLead()` (`src/lib/leads/deliver.ts`) tries, in
+order:
+
+1. **Webhook:** `LEAD_WEBHOOK_URL` set → POST JSON (optional `x-agrobridge-secret` from
+   `LEAD_WEBHOOK_SECRET`). Use this to connect the AgroBridge API.
+2. **Netlify Forms:** `LEAD_DELIVERY_MODE=netlify-forms` (set in `netlify.toml`). The API posts the
+   lead server-side to `/__forms.html`, whose hidden form `agrobridge-leads` Netlify registers at
+   deploy. Submissions appear under *Netlify → Forms*. **Requires form detection to be enabled once in
+   the Netlify UI.** Until then delivery fails closed with a clear message.
+3. **Development:** accepted locally for testing.
+4. **Otherwise:** refused with a clear user-facing message. A lead is never silently dropped.
+
+Every lead gets a reference ID. Logs never contain personal data. The API supports
+`x-agrobridge-dry-run: 1`, which validates without delivering; the smoke test uses it against
+deployed environments.
 
 ## Environment variables
 
-See `.env.example`. Public (`NEXT_PUBLIC_*`): `SITE_URL`, `LEGAL_NAME`, `PHONE_DISPLAY`, `PHONE_TEL`,
-`WHATSAPP_NUMBER`, `CONTACT_EMAIL`, `APP_ANDROID_URL`. Server-only: `LEAD_WEBHOOK_URL`,
-`LEAD_WEBHOOK_SECRET`. Leave owner contact values empty until confirmed — the site hides those
-elements rather than showing placeholders.
+See `.env.example`.
 
-## Updating content (governance)
+- **Public:** `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_LEGAL_NAME`, `NEXT_PUBLIC_PHONE_DISPLAY`,
+  `NEXT_PUBLIC_PHONE_TEL`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, `NEXT_PUBLIC_CONTACT_EMAIL`,
+  `NEXT_PUBLIC_APP_ANDROID_URL`.
+- **Server:** `LEAD_WEBHOOK_URL`, `LEAD_WEBHOOK_SECRET`, `LEAD_DELIVERY_MODE`.
 
-| Content | Where | Cadence / owner |
+Netlify `[build.environment]` values are build-time only, so `next.config.ts` inlines
+`LEAD_DELIVERY_MODE` and the deploy origin (`LEAD_FORMS_ORIGIN`) into the server bundle.
+
+## Tests
+
+| File | Guards |
+|---|---|
+| `dictionaries.test.ts` | BN/EN key parity, no empty strings, NFC storage, known status keys |
+| `data-honesty.test.ts` | Verified centres and snapshot only, unreported metrics stay null, no price/stock/yield claims, verified images with bilingual alt text, regulated services gated |
+| `leads.test.ts`, `lead-route.test.ts` | Schemas, phone normalisation, envelope, idempotency, rate limit, honeypot, dry-run |
+| `netlify-forms.test.ts` | Forms skeleton ↔ field contract, delivery success/failure paths, webhook precedence |
+| `proxy.test.ts`, `locales.test.ts`, `routes.test.ts` | Canonical routing, redirects, route manifest |
+| `metadata.test.ts`, `structured-data.test.ts` | Sitemap coverage, hreflang, OG, JSON-LD |
+| `smoke.test.ts` | Design tokens and global CSS contract |
+
+## Updating content
+
+| Content | Where | Owner |
 |---|---|---|
-| Verified metrics | `src/data/metrics.ts` + `lastUpdated` | Monthly, Operations/Finance — only measured values |
-| Centre details | `src/data/centres.ts` (+ env contact facts) | On change, Admin — confirm Taherpur upazila first |
-| Services & status | `src/data/services.ts` | On change, Operations |
-| News / resources | `src/data/content.ts` | Weekly / monthly, Field & Content teams |
-| Page copy (BN/EN) | `src/i18n/dictionaries/` | Keep both locales in sync (parity test) |
-| Photography | `src/data/images.ts` | Replace Unsplash temporaries with AgroBridge's own field photos post-launch; verify subject + alt text, add ID to the verified set |
+| Snapshot metrics (+ `lastUpdated`) | `src/data/metrics.ts` | Operations/Finance: measured values only |
+| Centres | `src/data/centres.ts` | Admin: confirm Taherpur upazila first |
+| Services & status | `src/data/services.ts` | Operations |
+| Leadership | `src/data/leadership.ts` | Management: approved names, roles, bios |
+| News / resources | `src/data/content.ts` | Content team |
+| Copy (BN/EN) | `src/i18n/dictionaries/` | Keep both locales in sync |
+| Photography | `src/data/images.ts` | Replace illustrative Unsplash images with AgroBridge's own |
 
-## Owner data still needed (blueprint §17 checklist)
+## Owner actions still required
 
-Legal company name/registration · Mollapara & Taherpur exact addresses, GPS, hours, contact persons ·
-**Taherpur upazila confirmation** · official phone/WhatsApp/email · Android app URL · pesticide licence
-& supplier authorisation details for the Quality & Compliance page · partner logos (with permission) ·
-3–5 documented farmer case studies (date, place, problem, service, evidence) for the Impact page ·
-monthly sales/margin/repeat-farmer reporting to replace `null` metrics · real centre/app screenshots.
+See `docs/overhaul-2026-12/03-verification.md` §5. In short:
 
-## Roadmap (not in this release)
-
-Phase 2: CRM/lead integration with the existing AgroBridge API (Express/Prisma), drone booking
-workflow, catalogue integration, centre-wise operations. Phase 3: verified KPI dashboard, comments-
-controlled Investor Data Room (authenticated, expiring access, audit logs, watermarking — never public
-URLs), CMS. Phase 4: multi-centre onboarding and expansion analytics. The lead adapter and env-based
-config in this release are the integration seams; **no second farmer database should be created** —
-the website integrates with the existing app's central operational data via API.
+- Enable Netlify form detection (or set `LEAD_WEBHOOK_URL`).
+- Set the official contacts and legal name.
+- Add the leadership profiles.
+- Supply own photography, the production domain, and a counsel review of the legal pages.
 
 ## Deploy
 
-**Netlify (current preview hosting, live):** site `agrobridge-website` → https://agrobridge-website.netlify.app
-(`netlify.toml` in repo). The project is Git-connected (GitHub `main` → Netlify Linux builds with the
-Next.js Runtime; every push auto-deploys). A GitHub Actions deploy workflow is retained as a manual
-fallback (needs the `NETLIFY_AUTH_TOKEN` repository secret; skips cleanly without it). Local Windows
-`netlify deploy --build` fails in Turbopack edge bundling — use Git/CI builds. Before the real domain
-is bought, canonical URLs point at the netlify.app preview origin (`NEXT_PUBLIC_SITE_URL` in
-`netlify.toml`); updating that one value + DNS moves everything.
-
-Alternative: Vercel-ready (static SSG + one Node API route) — import the repo, set the env vars above
-(especially `LEAD_WEBHOOK_URL` before announcing the forms), build command `npm run build`. Suggested
-production domain per blueprint: `agrobridge.com.bd` (verify availability/DNS first); future subdomains
-`app.` / `ops.` / `invest.` are separate systems, out of scope here.
+Netlify site `agrobridge-website` is Git-connected: pushing to `main` builds on Netlify's Linux
+builders with the Next.js runtime, and pull requests get deploy previews. A manual GitHub Actions
+deploy workflow remains as a fallback (needs the `NETLIFY_AUTH_TOKEN` secret). Canonical URLs follow
+`NEXT_PUBLIC_SITE_URL` in `netlify.toml`. Changing that one value plus DNS moves the site to the
+production domain (suggested: `agrobridge.com.bd`, availability to be verified).
 
 ## Safety & isolation
 
-This repo is fully isolated from the existing AgroBridge app (`projects\Agro bridge app`): separate
-folder, git history, port 3000 (never 5173/4000), no shared `.env`, no copied secrets. `.env*` files
-are gitignored; only `.env.example` (names only) is committed. Temporary Unsplash photography is
-credited in the footer and must be replaced with AgroBridge's own imagery.
+This repo is isolated from the AgroBridge app: separate history, port 3000, no shared `.env`, no
+copied secrets. `.env*` files are gitignored; only `.env.example` (names only) is committed.

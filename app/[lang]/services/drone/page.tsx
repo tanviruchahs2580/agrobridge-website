@@ -27,6 +27,7 @@ export default async function DroneServicePage({
     <ServiceSubPage
       lang={lang}
       dict={dict}
+      serviceSlug="drone-services"
       title={copy.title}
       intro={copy.intro}
       imageKey="droneSky"

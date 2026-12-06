@@ -27,6 +27,7 @@ export default async function CropProtectionPage({
     <ServiceSubPage
       lang={lang}
       dict={dict}
+      serviceSlug="pesticides"
       title={copy.title}
       intro={copy.intro}
       imageKey="greenhouse"

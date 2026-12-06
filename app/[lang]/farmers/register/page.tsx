@@ -1,9 +1,10 @@
-import Link from "next/link";
 import type { Metadata } from "next";
 import { LeadForm } from "@/components/forms/LeadForm";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
-import { centres } from "@/data/centres";
+import { FormLayout } from "@/components/sections/FormLayout";
+import { Icon } from "@/components/ui/icons";
+import { PageHeader, TextLink } from "@/components/ui/ui";
 import { siteConfig } from "@/config/site";
+import { centres } from "@/data/centres";
 import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
@@ -18,6 +19,7 @@ export async function generateMetadata({
     dict,
     path: "/farmers/register",
     title: dict.pages.farmers.registerPage.title,
+    description: dict.pages.farmers.registerPage.intro,
   });
 }
 
@@ -29,33 +31,37 @@ export default async function FarmerRegisterPage({
   const { lang, dict } = await loadPage(params);
   const page = dict.pages.farmers.registerPage;
   const bn = lang === "bn";
-  const centreOptions = centres.map((c) => ({
-    id: c.id,
-    label: bn ? c.nameBn : c.nameEn,
-  }));
+  const centreOptions = centres.map((c) => ({ id: c.id, label: bn ? c.nameBn : c.nameEn }));
 
   return (
     <>
-      <PageHeader title={page.title} intro={page.intro} />
-      <Section>
-        <p className="max-w-3xl rounded-2xl border border-sage bg-sage/15 px-5 py-4 leading-relaxed text-charcoal/85">
-          {page.notice}
-        </p>
-        <div className={`${containerClass} max-w-3xl px-0 pt-10`}>
-          <LeadForm
-            labels={dict.forms}
-            common={dict.common}
-            defaultType="farmer" lockType="farmer" phoneDisplay={siteConfig.phoneDisplay}
-            centreOptions={centreOptions}
-          />
-          <Link
-            href={localizedPath(lang, "/farmers/how-it-works")}
-            className="mt-8 inline-block font-semibold text-forest underline-offset-4 hover:underline"
-          >
-            {dict.pages.farmers.howItWorksPage.title}
-          </Link>
-        </div>
-      </Section>
+      <PageHeader eyebrow={dict.pages.farmers.eyebrow} title={page.title} intro={page.intro} />
+      <FormLayout
+        id="register"
+        eyebrow={dict.common.registerFarmer}
+        title={dict.pages.farmers.registrationTitle}
+        lead={dict.pages.farmers.registrationNote}
+        aside={
+          <div className="space-y-6">
+            <p className="flex items-start gap-3 rounded-xl border border-line bg-white p-5 text-[15px] leading-relaxed text-charcoal/80">
+              <Icon name="clipboard" className="mt-0.5 h-5 w-5 shrink-0 text-forest" />
+              {page.notice}
+            </p>
+            <TextLink href={localizedPath(lang, "/farmers/how-it-works")}>
+              {dict.pages.farmers.howItWorksPage.title}
+            </TextLink>
+          </div>
+        }
+      >
+        <LeadForm
+          labels={dict.forms}
+          common={dict.common}
+          defaultType="farmer"
+          lockType="farmer"
+          phoneDisplay={siteConfig.phoneDisplay}
+          centreOptions={centreOptions}
+        />
+      </FormLayout>
     </>
   );
 }

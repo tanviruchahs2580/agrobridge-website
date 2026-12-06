@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { ClosingCta } from "@/components/sections/ClosingCta";
 import { ServiceCard } from "@/components/services/ServiceCard";
-import { PageHeader, Section } from "@/components/ui/ui";
+import { Icon } from "@/components/ui/icons";
+import { ButtonLink, PageHeader, Section } from "@/components/ui/ui";
 import { services } from "@/data/services";
+import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -15,6 +18,7 @@ export async function generateMetadata({
     dict,
     path: "/services",
     title: dict.pages.services.title,
+    description: dict.pages.services.intro,
   });
 }
 
@@ -27,20 +31,23 @@ export default async function ServicesPage({
 
   return (
     <>
-      <PageHeader
-        title={dict.pages.services.title}
-        intro={dict.pages.services.intro}
-      />
-      <Section>
-        <p className="max-w-3xl text-sm leading-relaxed text-charcoal/60">
+      <PageHeader eyebrow={dict.pages.services.eyebrow} title={dict.pages.services.title} intro={dict.pages.services.intro}>
+        <ButtonLink href={localizedPath(lang, "/locations")} variant="gold" icon>
+          {dict.common.findCentre}
+        </ButtonLink>
+      </PageHeader>
+      <Section tone="soft">
+        <p className="flex max-w-4xl items-start gap-3 rounded-xl border border-line bg-white px-5 py-4 text-sm leading-relaxed text-charcoal/75">
+          <Icon name="document" className="mt-0.5 h-4 w-4 shrink-0 text-forest" />
           {dict.pages.services.statusNote}
         </p>
-        <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((service) => (
-            <ServiceCard key={service.slug} service={service} lang={lang} dict={dict} />
+            <ServiceCard key={service.slug} service={service} lang={lang} dict={dict} headingLevel={2} />
           ))}
         </div>
       </Section>
+      <ClosingCta lang={lang} dict={dict} />
     </>
   );
 }

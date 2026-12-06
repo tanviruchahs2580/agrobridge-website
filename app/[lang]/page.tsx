@@ -1,22 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ClosingCta } from "@/components/sections/ClosingCta";
+import { MarketStats } from "@/components/sections/MarketStats";
 import { ServiceCard } from "@/components/services/ServiceCard";
+import { ArchitectureDiagram } from "@/components/ui/ArchitectureDiagram";
+import { Icon, type IconName } from "@/components/ui/icons";
 import {
-  PrimaryLink,
-  SecondaryLink,
+  ButtonLink,
+  CheckList,
+  Eyebrow,
+  FeatureCard,
+  IconBadge,
+  NumberedSteps,
   Section,
-  SectionTitle,
+  SectionHeading,
+  SourceNote,
+  StatGrid,
+  TextLink,
   containerClass,
 } from "@/components/ui/ui";
 import { siteConfig } from "@/config/site";
 import { centres } from "@/data/centres";
-import { newsItems } from "@/data/content";
 import { images } from "@/data/images";
 import { snapshotMetrics } from "@/data/metrics";
 import { services } from "@/data/services";
 import { localizedPath } from "@/i18n/locales";
-import { formatDisplayDate } from "@/lib/format";
+import { formatCount, formatDisplayDate } from "@/lib/format";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -34,6 +44,13 @@ export async function generateMetadata({
   });
 }
 
+const PILLAR_ICONS: IconName[] = ["store", "drone", "expert", "smartphone"];
+const AUDIENCES: Array<{ icon: IconName; path: string }> = [
+  { icon: "sprout", path: "/farmers" },
+  { icon: "chart", path: "/investors" },
+  { icon: "handshake", path: "/partners" },
+];
+
 export default async function HomePage({
   params,
 }: {
@@ -43,302 +60,254 @@ export default async function HomePage({
   const bn = lang === "bn";
   const metrics = snapshotMetrics;
 
-  const metricTiles = [
-    { label: dict.snapshot.registeredFarmers, value: String(metrics.registeredFarmers) },
-    { label: dict.snapshot.serviceCentres, value: String(metrics.serviceCentres) },
-    {
-      label: dict.snapshot.operatingArea,
-      value: bn ? metrics.operatingArea.bn : metrics.operatingArea.en,
-    },
-    {
-      label: dict.snapshot.digitalPlatform,
-      value: bn ? metrics.digitalPlatform.bn : metrics.digitalPlatform.en,
-    },
-    { label: dict.snapshot.serviceCategories, value: String(metrics.serviceCategories) },
-  ];
-
   return (
     <>
       {/* Hero */}
-      <section className="relative flex items-end overflow-hidden bg-charcoal md:min-h-[86vh]">
+      <section className="surface-dark relative isolate overflow-hidden bg-brand-900 text-white">
         <Image
           src={images.hero.src}
           alt={bn ? images.hero.altBn : images.hero.altEn}
           fill
           priority
           sizes="100vw"
-          className="object-cover"
+          className="-z-10 object-cover"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-charcoal/85 via-charcoal/35 to-charcoal/10"
+          className="absolute inset-0 -z-10 bg-gradient-to-t from-brand-900 via-brand-900/75 to-brand-900/30 lg:bg-gradient-to-r lg:from-brand-900/95 lg:via-brand-900/70 lg:to-brand-900/10"
         />
-        <div className={`relative ${containerClass} pb-28 pt-16 sm:pt-24 md:pb-20 md:pt-40`}>
-          <p className="inline-flex rounded-full bg-forest-dark/60 px-3.5 py-1.5 text-[13px] font-bold tracking-wide text-white backdrop-blur-sm">
-            {dict.hero.eyebrow}
-          </p>
-          <h1 className="mt-4 max-w-3xl text-[2rem] font-bold leading-[1.25] tracking-tight text-white sm:text-5xl sm:leading-[1.15] lg:text-6xl">
-            {dict.hero.title}
-          </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg lg:text-xl">
-            {dict.hero.subtitle}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <PrimaryLink href={localizedPath(lang, "/services")}>
-              {dict.hero.primaryCta}
-            </PrimaryLink>
-            <Link
-              href={localizedPath(lang, "/about")}
-              className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/60 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
-            >
-              {dict.hero.secondaryCta}
-            </Link>
+        <div className={`${containerClass} pb-36 pt-20 sm:pt-28 lg:pb-44 lg:pt-36`}>
+          <div className="max-w-3xl">
+            <Eyebrow tone="gold">{dict.hero.eyebrow}</Eyebrow>
+            <h1 className="mt-5 text-[2.15rem] font-bold leading-[1.2] tracking-tight sm:text-5xl sm:leading-[1.12] lg:text-[3.6rem]">
+              {dict.hero.title}
+            </h1>
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/85 sm:text-xl">
+              {dict.hero.subtitle}
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href={localizedPath(lang, "/services")} variant="gold" icon>
+                {dict.hero.primaryCta}
+              </ButtonLink>
+              <ButtonLink href={localizedPath(lang, "/investors")} variant="outlineLight">
+                {dict.hero.secondaryCta}
+              </ButtonLink>
+            </div>
+          </div>
+        </div>
+        <p className="absolute bottom-24 right-5 text-[11px] text-white/70 sm:right-8 lg:bottom-32">
+          {dict.hero.imageCaption}
+        </p>
+      </section>
+
+      {/* Operating snapshot — overlaps the hero */}
+      <section aria-labelledby="snapshot-title" className="relative z-10 -mt-20 lg:-mt-24">
+        <div className={containerClass}>
+          <div className="rounded-2xl border border-line bg-white p-6 shadow-[0_24px_60px_-30px_rgba(7,42,29,0.45)] sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <Eyebrow>{dict.snapshot.eyebrow}</Eyebrow>
+                <h2 id="snapshot-title" className="mt-3 text-xl font-bold text-charcoal sm:text-2xl">
+                  {dict.snapshot.title}
+                </h2>
+              </div>
+              <TextLink href={`${localizedPath(lang, "/impact")}#methodology`}>{dict.snapshot.verifyLink}</TextLink>
+            </div>
+            <div className="mt-6">
+              <StatGrid
+                items={[
+                  { value: formatCount(metrics.serviceCentres, lang), label: dict.snapshot.serviceCentres },
+                  { value: formatCount(metrics.registeredFarmers, lang), label: dict.snapshot.registeredFarmers },
+                  { value: formatCount(metrics.serviceCategories, lang), label: dict.snapshot.serviceCategories },
+                  {
+                    value: dict.snapshot.operatingDistrictValue,
+                    label: dict.snapshot.operatingDistrict,
+                    hint: dict.snapshot.operatingDistrictHint,
+                  },
+                ]}
+              />
+            </div>
+            <SourceNote>
+              {dict.snapshot.note.replace("{date}", formatDisplayDate(metrics.lastUpdated, lang))}
+            </SourceNote>
           </div>
         </div>
       </section>
 
-      {/* Current snapshot */}
-      <Section soft>
-        <SectionTitle title={dict.snapshot.title} subtitle={dict.snapshot.subtitle} />
-        <dl className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-5">
-          {metricTiles.map((tile) => (
-            <div
-              key={tile.label}
-              className="rounded-2xl border border-charcoal/10 bg-white p-5"
-            >
-              <dd
-                className={
-                  tile.value.length <= 3
-                    ? "text-3xl font-bold tabular-nums text-forest sm:text-4xl"
-                    : "text-xl font-bold tabular-nums leading-snug text-forest sm:text-2xl"
-                }
-              >
-                {tile.value}
-              </dd>
-              <dt className="mt-1.5 text-sm font-medium text-charcoal/70">
-                {tile.label}
-              </dt>
+      {/* The model */}
+      <Section labelledBy="model-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <SectionHeading id="model-title" eyebrow={dict.model.eyebrow} title={dict.model.title} lead={dict.model.lead} />
+            <div className="mt-8">
+              <TextLink href={localizedPath(lang, "/business-model")}>{dict.model.cta}</TextLink>
             </div>
-          ))}
-        </dl>
-        <p className="mt-6 max-w-3xl leading-relaxed text-charcoal/70">
-          {dict.snapshot.note}
-        </p>
-        <p className="mt-2 text-sm text-charcoal/70">
-          {dict.snapshot.footnote} {dict.common.lastUpdated}: {formatDisplayDate(metrics.lastUpdated, lang)}
-        </p>
-        <Link
-          href={`${localizedPath(lang, "/impact")}#methodology`}
-          className="mt-3 inline-block font-semibold text-forest underline-offset-4 hover:underline"
-        >
-          {dict.snapshot.verifyLink}
-        </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+            {dict.model.pillars.map((pillar, index) => (
+              <FeatureCard key={pillar.title} icon={PILLAR_ICONS[index]} title={pillar.title} text={pillar.text} />
+            ))}
+          </div>
+        </div>
       </Section>
 
-      {/* What we do */}
-      <Section>
-        <SectionTitle title={dict.whatWeDo.title} subtitle={dict.whatWeDo.subtitle} />
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {/* Products & services */}
+      <Section tone="soft" labelledBy="services-title">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <SectionHeading
+            id="services-title"
+            eyebrow={dict.whatWeDo.eyebrow}
+            title={dict.whatWeDo.title}
+            lead={dict.whatWeDo.subtitle}
+          />
+          <TextLink href={localizedPath(lang, "/services")}>{dict.whatWeDo.viewAll}</TextLink>
+        </div>
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {services.map((service) => (
             <ServiceCard key={service.slug} service={service} lang={lang} dict={dict} />
           ))}
+          <Link
+            href={localizedPath(lang, "/locations")}
+            className="surface-dark group flex flex-col justify-between rounded-2xl bg-forest-dark p-7 text-white transition-colors hover:bg-brand-900"
+          >
+            <IconBadge name="pin" tone="dark" />
+            <span className="mt-6 block text-lg font-bold leading-snug">{dict.common.findCentre}</span>
+            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-harvest">
+              {dict.networkHome.cta}
+              <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </Link>
+        </div>
+      </Section>
+
+      {/* Market context */}
+      <Section tone="brand" labelledBy="market-title">
+        <SectionHeading
+          id="market-title"
+          tone="dark"
+          eyebrow={dict.market.eyebrow}
+          title={dict.market.title}
+          lead={dict.market.lead}
+        />
+        <div className="mt-12">
+          <MarketStats market={dict.market} sourceLabel={dict.common.sourceLabel} tone="dark" />
         </div>
       </Section>
 
       {/* How it works */}
-      <Section soft>
-        <SectionTitle title={dict.howItWorks.title} subtitle={dict.howItWorks.subtitle} />
-        <ol className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {dict.howItWorks.steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="rounded-2xl border border-charcoal/10 bg-white p-6"
-            >
-              <span
-                aria-hidden="true"
-                className="flex h-10 w-10 items-center justify-center rounded-full bg-forest text-base font-bold text-white"
-              >
-                {index + 1}
-              </span>
-              <h3 className="mt-4 text-lg font-bold text-charcoal">{step.title}</h3>
-              <p className="mt-2 leading-relaxed text-charcoal/75">{step.text}</p>
-            </li>
-          ))}
-        </ol>
+      <Section labelledBy="how-title">
+        <SectionHeading
+          id="how-title"
+          eyebrow={dict.howItWorks.eyebrow}
+          title={dict.howItWorks.title}
+          lead={dict.howItWorks.subtitle}
+        />
+        <div className="mt-12">
+          <NumberedSteps lang={lang} steps={dict.howItWorks.steps} />
+        </div>
       </Section>
 
-      {/* Physical network */}
-      <Section>
-        <div className="grid items-center gap-10 lg:grid-cols-2">
+      {/* Network */}
+      <Section tone="soft" labelledBy="network-title">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
-            <SectionTitle title={dict.networkHome.title} />
-            <p className="mt-4 text-lg leading-relaxed text-charcoal/75">
-              {dict.networkHome.text}
-            </p>
-            <ul className="mt-6 space-y-3">
-              {centres.map((centre) => (
-                <li
-                  key={centre.id}
-                  className="flex flex-wrap items-baseline gap-x-3 rounded-xl border border-charcoal/10 bg-soft px-4 py-3"
-                >
-                  <span className="font-bold text-charcoal">
-                    {bn ? centre.nameBn : centre.nameEn}
-                  </span>
-                  <span className="text-charcoal/70">
-                    {bn ? centre.areaBn : centre.areaEn}
-                  </span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-6">
-              <SecondaryLink href={localizedPath(lang, "/locations")}>
-                {dict.networkHome.cta}
-              </SecondaryLink>
-            </div>
-          </div>
-          <div className="relative h-72 overflow-hidden rounded-3xl sm:h-96">
-            <Image
-              src={images.riceField.src}
-              alt={bn ? images.riceField.altBn : images.riceField.altEn}
-              fill
-              sizes="(max-width: 1024px) 100vw, 50vw"
-              className="object-cover"
+            <SectionHeading
+              id="network-title"
+              eyebrow={dict.networkHome.eyebrow}
+              title={dict.networkHome.title}
+              lead={dict.networkHome.text}
             />
-          </div>
-        </div>
-      </Section>
-
-      {/* Digital AgroBridge */}
-      <section className="bg-forest-dark text-white">
-        <div className={`${containerClass} grid items-center gap-12 py-16 sm:py-24 lg:grid-cols-2`}>
-          <div>
-            <h2 className="text-2xl font-bold tracking-tight sm:text-4xl">
-              {dict.appHome.title}
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-white/80">
-              {dict.appHome.text}
-            </p>
-            <ul className="mt-6 space-y-3">
-              {dict.appHome.features.map((feature) => (
-                <li key={feature} className="flex items-start gap-3">
-                  <svg
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                    className="mt-1 h-5 w-5 shrink-0 text-sage"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <path d="M4 12.5l5 5L20 6.5" />
-                  </svg>
-                  <span className="text-white/90">{feature}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href={localizedPath(lang, "/technology/agrobridge-app")}
-                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 py-3 font-semibold text-forest-dark transition-colors hover:bg-soft"
-              >
-                {dict.appHome.cta}
-              </Link>
-              {siteConfig.androidAppUrl ? (
-                <a
-                  href={siteConfig.androidAppUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-white/50 px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10"
-                >
-                  {dict.pages.technology.downloadCta}
-                </a>
-              ) : null}
-            </div>
-          </div>
-
-          <div className="mx-auto w-full max-w-[300px]">
-            <div className="rounded-[2.5rem] border-[6px] border-charcoal bg-white p-4 text-charcoal shadow-2xl">
-              <p className="text-center text-sm font-bold text-forest">AgroBridge</p>
-              <div className="mt-4 space-y-2.5">
-                {services.slice(0, 4).map((service) => (
-                  <div
-                    key={service.slug}
-                    className="rounded-xl bg-soft px-3.5 py-2.5 text-sm font-medium"
-                  >
-                    {bn ? service.titleBn : service.titleEn}
-                  </div>
-                ))}
-                <div className="rounded-xl bg-forest px-3.5 py-2.5 text-center text-sm font-semibold text-white">
-                  {dict.common.getService}
-                </div>
-              </div>
-              <p className="mt-4 text-center text-[11px] text-charcoal/70">
-                {bn ? "চিত্রণমূলক প্রিভিউ" : "Illustrative preview"}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Farmer stories — honest empty state until documented */}
-      <Section>
-        <div className="max-w-3xl">
-          <SectionTitle title={dict.stories.title} />
-          <p className="mt-4 rounded-2xl border border-dashed border-charcoal/25 bg-soft p-6 leading-relaxed text-charcoal/75">
-            {dict.stories.text}
-          </p>
-        </div>
-
-        <div className="mt-14 grid gap-10 lg:grid-cols-2">
-          <div className="rounded-3xl border border-forest/25 bg-soft p-7 sm:p-9">
-            <h2 className="text-2xl font-bold text-charcoal">
-              {dict.investorHighlight.title}
-            </h2>
-            <p className="mt-3 leading-relaxed text-charcoal/75">
-              {dict.investorHighlight.text}
-            </p>
-            <div className="mt-6">
-              <PrimaryLink href={localizedPath(lang, "/investors")}>
-                {dict.investorHighlight.cta}
-              </PrimaryLink>
-            </div>
-          </div>
-
-          <div>
-            <h2 className="text-2xl font-bold text-charcoal">
-              {dict.partnersHome.title}
-            </h2>
-            <p className="mt-3 leading-relaxed text-charcoal/75">
-              {dict.partnersHome.text}
-            </p>
-            <div className="mt-5">
-              <SecondaryLink href={localizedPath(lang, "/partners")}>
-                {dict.partnersHome.cta}
-              </SecondaryLink>
-            </div>
-
-            <h3 className="mt-10 text-lg font-bold text-charcoal">
-              {dict.pages.news.title}
-            </h3>
-            <ul className="mt-3 divide-y divide-charcoal/10">
-              {newsItems.map((item) => (
-                <li key={item.slug} className="py-3.5">
-                  <p className="text-xs font-semibold text-charcoal/70">
-                    {formatDisplayDate(item.date, lang)}
-                  </p>
+            <ul className="mt-8 space-y-3">
+              {centres.map((centre) => (
+                <li key={centre.id}>
                   <Link
-                    href={localizedPath(lang, "/news")}
-                    className="mt-0.5 block font-medium text-charcoal underline-offset-4 hover:text-forest hover:underline"
+                    href={localizedPath(lang, `/locations/${centre.id}`)}
+                    className="group flex items-center gap-4 rounded-xl border border-line bg-white p-4 transition-colors hover:border-forest/30"
                   >
-                    {bn ? item.titleBn : item.titleEn}
+                    <IconBadge name="store" />
+                    <span className="min-w-0 flex-1">
+                      <span className="block font-semibold text-charcoal">{bn ? centre.nameBn : centre.nameEn}</span>
+                      <span className="block text-sm text-charcoal/70">{bn ? centre.areaBn : centre.areaEn}</span>
+                    </span>
+                    <span className="hidden text-xs font-semibold text-forest sm:inline">
+                      {dict.pages.locations.statusOperating}
+                    </span>
+                    <Icon name="arrowRight" className="h-4 w-4 text-forest transition-transform group-hover:translate-x-0.5" />
                   </Link>
                 </li>
               ))}
             </ul>
+            <div className="mt-8">
+              <ButtonLink href={localizedPath(lang, "/locations")} variant="secondary" icon>
+                {dict.networkHome.cta}
+              </ButtonLink>
+            </div>
           </div>
+          <figure>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
+              <Image
+                src={images.wheatField.src}
+                alt={bn ? images.wheatField.altBn : images.wheatField.altEn}
+                fill
+                sizes="(min-width: 1024px) 50vw, 100vw"
+                className="object-cover"
+              />
+            </div>
+            <figcaption className="mt-3 text-xs text-charcoal/70">{dict.hero.imageCaption}</figcaption>
+          </figure>
         </div>
       </Section>
+
+      {/* Technology */}
+      <Section tone="dark" labelledBy="tech-title">
+        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <SectionHeading
+              id="tech-title"
+              tone="dark"
+              eyebrow={dict.appHome.eyebrow}
+              title={dict.appHome.title}
+              lead={dict.appHome.text}
+            />
+            <CheckList items={dict.appHome.features} tone="dark" className="mt-8" />
+            <div className="mt-9 flex flex-wrap gap-3">
+              <ButtonLink href={localizedPath(lang, "/technology/agrobridge-app")} variant="light" icon>
+                {dict.appHome.cta}
+              </ButtonLink>
+              {siteConfig.androidAppUrl ? (
+                <ButtonLink href={siteConfig.androidAppUrl} variant="outlineLight">
+                  {dict.pages.technology.downloadCta}
+                </ButtonLink>
+              ) : null}
+            </div>
+          </div>
+          <ArchitectureDiagram labels={dict.appHome.architecture} />
+        </div>
+      </Section>
+
+      {/* Audiences */}
+      <Section labelledBy="audiences-title">
+        <SectionHeading id="audiences-title" eyebrow={dict.audiences.eyebrow} title={dict.audiences.title} />
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
+          {dict.audiences.items.map((item, index) => (
+            <Link
+              key={item.title}
+              href={localizedPath(lang, AUDIENCES[index].path)}
+              className="group flex flex-col rounded-2xl border border-line bg-white p-7 transition-shadow hover:border-forest/30 hover:shadow-[0_12px_32px_-12px_rgba(10,61,42,0.25)]"
+            >
+              <IconBadge name={AUDIENCES[index].icon} size="lg" />
+              <span className="mt-6 block text-xl font-bold text-charcoal">{item.title}</span>
+              <span className="mt-2.5 block flex-1 leading-relaxed text-charcoal/75">{item.text}</span>
+              <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-forest">
+                {item.cta}
+                <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <ClosingCta lang={lang} dict={dict} />
     </>
   );
 }

@@ -1,9 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { LeadForm } from "@/components/forms/LeadForm";
-import { PageHeader, Section, containerClass } from "@/components/ui/ui";
-import { centres } from "@/data/centres";
-import { siteConfig } from "@/config/site";
+import { PartnerApplication } from "@/components/sections/PartnerApplication";
+import { Icon, type IconName } from "@/components/ui/icons";
+import { ButtonLink, IconBadge, PageHeader, Section } from "@/components/ui/ui";
 import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
@@ -17,9 +16,16 @@ export async function generateMetadata({
     lang,
     dict,
     path: "/partners",
-    title: dict.pages.partners.title,
+    title: dict.nav.partners,
+    description: dict.pages.partners.intro,
   });
 }
+
+const CARDS: Array<{ icon: IconName; path: string }> = [
+  { icon: "truck", path: "/partners/suppliers" },
+  { icon: "drone", path: "/partners/suppliers" },
+  { icon: "handshake", path: "/partners/institutions" },
+];
 
 export default async function PartnersPage({
   params,
@@ -28,51 +34,34 @@ export default async function PartnersPage({
 }) {
   const { lang, dict } = await loadPage(params);
   const page = dict.pages.partners;
-  const bn = lang === "bn";
-  const centreOptions = centres.map((c) => ({
-    id: c.id,
-    label: bn ? c.nameBn : c.nameEn,
-  }));
 
   return (
     <>
-      <PageHeader title={page.title} intro={page.intro} />
+      <PageHeader eyebrow={page.eyebrow} title={page.title} intro={page.intro}>
+        <ButtonLink href="#apply" variant="gold" icon>
+          {page.formTitle}
+        </ButtonLink>
+      </PageHeader>
       <Section>
-        <div className="grid gap-6 md:grid-cols-3">
+        <div className="grid gap-5 md:grid-cols-3">
           {page.cards.map((card, index) => (
-            <article
+            <Link
               key={card.title}
-              className="flex flex-col rounded-3xl border border-charcoal/10 p-7"
+              href={localizedPath(lang, CARDS[index]?.path ?? "/partners")}
+              className="group flex flex-col rounded-2xl border border-line bg-white p-7 transition-shadow hover:border-forest/30 hover:shadow-[0_12px_32px_-12px_rgba(10,61,42,0.25)]"
             >
-              <h2 className="text-xl font-bold text-charcoal">{card.title}</h2>
-              <p className="mt-3 flex-1 leading-relaxed text-charcoal/75">
-                {card.text}
-              </p>
-              <Link
-                href={localizedPath(
-                  lang,
-                  index === 2 ? "/partners/institutions" : "/partners/suppliers",
-                )}
-                className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-forest px-5 py-2.5 font-semibold text-white transition-colors hover:bg-forest-dark"
-              >
+              <IconBadge name={CARDS[index]?.icon ?? "handshake"} size="lg" />
+              <span className="mt-6 block text-xl font-bold text-charcoal">{card.title}</span>
+              <span className="mt-2.5 block flex-1 leading-relaxed text-charcoal/75">{card.text}</span>
+              <span className="mt-6 inline-flex items-center gap-1.5 font-semibold text-forest">
                 {card.cta}
-              </Link>
-            </article>
+                <Icon name="arrowRight" className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </Link>
           ))}
         </div>
-        <p className="mt-8 text-sm text-charcoal/60">{page.logosNote}</p>
       </Section>
-
-      <section id="apply" className="scroll-mt-24 border-t border-charcoal/10">
-        <div className={`${containerClass} max-w-3xl py-14 sm:py-20`}>
-          <LeadForm
-            labels={dict.forms}
-            common={dict.common}
-            defaultType="partner" lockType="partner" phoneDisplay={siteConfig.phoneDisplay}
-            centreOptions={centreOptions}
-          />
-        </div>
-      </section>
+      <PartnerApplication lang={lang} dict={dict} title={page.formTitle} lead={page.intro} />
     </>
   );
 }

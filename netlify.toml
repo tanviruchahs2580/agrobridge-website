@@ -10,6 +10,12 @@
 [build.environment]
   NODE_VERSION = "22"
   NEXT_PUBLIC_SITE_URL = "https://agrobridge-website.netlify.app"
+  # Website leads are delivered to Netlify Forms (form "agrobridge-leads",
+  # registered by public/__forms.html). Requires form detection to be
+  # enabled once in the Netlify UI (Forms -> Enable form detection). If it
+  # is not, /api/leads fails closed with 503 — never a false success.
+  # A LEAD_WEBHOOK_URL (set in the Netlify UI) takes precedence.
+  LEAD_DELIVERY_MODE = "netlify-forms"
 
 [functions]
   directory = ".netlify/functions-internal"

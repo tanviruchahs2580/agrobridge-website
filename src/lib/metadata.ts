@@ -44,8 +44,9 @@ export function pageMetadata({
     openGraph: {
       title: `${title} | AgroBridge`,
       description: desc,
-      siteName: "AgroBridge",
+      siteName: dict.meta.siteName,
       locale: lang === "bn" ? "bn_BD" : "en_US",
+      alternateLocale: lang === "bn" ? ["en_US"] : ["bn_BD"],
       type: "website",
       url: canonical,
       images: [
@@ -53,7 +54,7 @@ export function pageMetadata({
           url: "/opengraph-image",
           width: 1200,
           height: 630,
-          alt: "AgroBridge — Integrated Agricultural Services & Technology Platform",
+          alt: dict.meta.ogAlt,
         },
       ],
     },

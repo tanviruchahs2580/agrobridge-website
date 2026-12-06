@@ -40,8 +40,26 @@ describe("bilingual dictionaries", () => {
   });
 
   it("keeps the PRD §9.2 Bengali hero headline", () => {
-    expect(bn.hero.title).toContain("কৃষকের প্রয়োজন");
-    expect(bn.hero.title).toContain("সমন্বিত সেবাব্যবস্থায়");
+    // Compare in NFC: য় / ড় can be encoded precomposed or with a nukta.
+    const title = bn.hero.title.normalize("NFC");
+    expect(title).toContain("কৃষকের প্রয়োজন".normalize("NFC"));
+    expect(title).toContain("সমন্বিত সেবাব্যবস্থায়".normalize("NFC"));
+  });
+
+  it("stores Bangla copy in Unicode NFC (consistent search and matching)", () => {
+    const serialized = JSON.stringify(bn);
+    expect(serialized).toBe(serialized.normalize("NFC"));
+  });
+
+  it("uses only known status keys (unknown keys would silently read as Planned)", () => {
+    const allowed = new Set(["available", "limited", "pilot", "comingSoon"]);
+    for (const dict of [bn, en]) {
+      const keys = [
+        ...dict.pages.businessModel.economics.rows.map((r) => r.statusKey),
+        ...dict.pages.investors.roadmap.phases.map((p) => p.statusKey),
+      ];
+      for (const key of keys) expect(allowed.has(key), key).toBe(true);
+    }
   });
 
   it("getDictionary resolves bn/en and rejects unknown locales", async () => {

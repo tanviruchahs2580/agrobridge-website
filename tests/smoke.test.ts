@@ -6,10 +6,11 @@ describe("scaffold contract", () => {
     const css = readFileSync("src/app/globals.css", "utf8");
     expect(css).toContain('@import "tailwindcss"');
     expect(css).toContain("@theme");
-    expect(css).toContain("--color-forest: #166534");
-    expect(css).toContain("--color-soft: #f5f7f3");
-    expect(css).toContain("--color-charcoal: #202923");
-    expect(css).toContain("--color-sage: #a3b18a");
+    // 2026-12 design system (docs/overhaul-2026-12/02-design-system.md).
+    expect(css).toContain("--color-forest: #0e5a3c");
+    expect(css).toContain("--color-charcoal: #18211c");
+    expect(css).toContain("--color-harvest: #d9a93f");
+    expect(css).toContain("--color-harvest-ink: #8a5f06");
   });
 
   it("pins the dev server to port 3000 (never the existing app's 5173/4000)", () => {

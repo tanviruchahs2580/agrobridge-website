@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import sitemap from "../app/sitemap";
+import { newsItems } from "@/data/content";
 import { bn } from "@/i18n/dictionaries/bn";
+import { en } from "@/i18n/dictionaries/en";
 import { pageMetadata } from "@/lib/metadata";
 
 const PUBLIC_PATHS = [
@@ -27,7 +29,6 @@ const PUBLIC_PATHS = [
   "/investors",
   "/partners",
   "/resources",
-  "/news",
   "/contact",
   "/quality-compliance",
   "/privacy",
@@ -61,5 +62,20 @@ describe("sitemap", () => {
     expect(meta.openGraph?.url).toBe("/about");
     const home = pageMetadata({ lang: "bn", dict: bn, path: "", title: "Home" });
     expect(home.openGraph?.url).toBe("/");
+  });
+
+  it("keeps an empty newsroom and removed routes out of the sitemap", () => {
+    const paths = sitemap().map((e) => new URL(e.url).pathname);
+    if (newsItems.length === 0) {
+      expect(paths).not.toContain("/news");
+      expect(paths).not.toContain("/en/news");
+    }
+    expect(paths).not.toContain("/about/compliance");
+  });
+
+  it("uses the localised OG alt text from the dictionary", () => {
+    const meta = pageMetadata({ lang: "en", dict: en, path: "/about", title: "About" });
+    const images = meta.openGraph?.images as Array<{ alt: string }> | undefined;
+    expect(images?.[0]?.alt).toBe(en.meta.ogAlt);
   });
 });

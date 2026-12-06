@@ -7,38 +7,13 @@ export interface NewsItem {
   excerptEn: string;
 }
 
-export const newsItems: NewsItem[] = [
-  {
-    slug: "website-launched",
-    date: "2026-12-05",
-    titleBn: "AgroBridge ওয়েবসাইট প্রিভিউ চালু",
-    titleEn: "AgroBridge website preview",
-    excerptBn:
-      "আমাদের সেবা, কেন্দ্র ও বিনিয়োগ তথ্যের প্রিভিউ এখন দেখা যাবে — চূড়ান্ত যাচাইকরণের পর পাবলিক লঞ্চ।",
-    excerptEn:
-      "A preview of our services, centres, and investor information is available — public launch follows final verification gates.",
-  },
-  {
-    slug: "farmer-registration-online",
-    date: "2026-12-05",
-    titleBn: "কৃষক নিবন্ধন আবেদন (প্রিভিউ)",
-    titleEn: "Farmer registration request (preview)",
-    excerptBn:
-      "প্রিভিউতে নিবন্ধন আবেদন ফর্মটি পরীক্ষা করা যাবে; লিড সিস্টেম চালু হলে আবেদন সংরক্ষণ করা হবে।",
-    excerptEn:
-      "The registration request form can be previewed now; requests will be persisted once the lead system is live.",
-  },
-  {
-    slug: "drone-booking-online",
-    date: "2026-12-05",
-    titleBn: "ড্রোন সেবা আবেদন (প্রিভিউ)",
-    titleEn: "Drone-service request (preview)",
-    excerptBn:
-      "প্রিভিউতে আবেদন প্রক্রিয়া দেখা যাবে; সিস্টেম চালু হলে রেফারেন্স নম্বরসহ আবেদন গৃহীত হবে — অনুরোধ মানেই বুকিং নিশ্চিত নয়।",
-    excerptEn:
-      "The request process can be previewed now; once the system is live, requests will be received with a reference number — a request is not a confirmed booking.",
-  },
-];
+/**
+ * Corporate announcements. Only real, dated, verifiable announcements belong
+ * here — the previous "website preview" placeholders were removed in the
+ * 2026-12 overhaul (audit §2.2). While this list is empty the News page shows
+ * a neutral notice, and News is omitted from navigation and the sitemap.
+ */
+export const newsItems: NewsItem[] = [];
 
 export function newsBySlug(slug: string): NewsItem | undefined {
   return newsItems.find((n) => n.slug === slug);

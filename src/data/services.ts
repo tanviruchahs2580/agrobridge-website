@@ -1,4 +1,4 @@
-import type { ImageKey } from "./images";
+import type { IconName } from "@/components/ui/icons";
 
 export type ServiceStatus =
   | "available"
@@ -17,7 +17,8 @@ export interface Service {
   detailsBn: string[];
   detailsEn: string[];
   status: ServiceStatus;
-  imageKey: ImageKey;
+  /** Line icon used on service cards (consistent, no stock people). */
+  icon: IconName;
 }
 
 export const services: Service[] = [
@@ -31,7 +32,7 @@ export const services: Service[] = [
     detailsBn: ["বীজের বিভাগ ও ব্র্যান্ড", "ফসল উপযোগিতা অনুযায়ী নির্বাচন", "প্যাকের আকার কেন্দ্রে যাচাইযোগ্য"],
     detailsEn: ["Seed categories and brands", "Selection by crop compatibility", "Pack sizes verifiable at the centre"],
     status: "available",
-    imageKey: "planting",
+    icon: "sprout",
   },
   {
     slug: "fertilizers",
@@ -43,7 +44,7 @@ export const services: Service[] = [
     detailsBn: ["সারের ধরন ও ব্র্যান্ড", "ব্যবহারবিধি ও মাত্রা নির্দেশনা", "লেবেল অনুযায়ী সঠিক প্রয়োগ"],
     detailsEn: ["Fertilizer types and brands", "Application method and dose guidance", "Correct application per label"],
     status: "available",
-    imageKey: "cropRows",
+    icon: "sack",
   },
   {
     slug: "pesticides",
@@ -55,7 +56,7 @@ export const services: Service[] = [
     detailsBn: ["নিবন্ধিত পণ্যের তথ্য", "লেবেলের নির্দেশনা ও সতর্কতা", "নিরাপদ ব্যবহারের নির্দেশনা", "লাইসেন্স শর্ত অনুযায়ী বিক্রি"],
     detailsEn: ["Registered-product information", "Label instructions and warnings", "Safe-use guidance", "Sale under licence conditions"],
     status: "limited",
-    imageKey: "greenhouse",
+    icon: "shield",
   },
   {
     slug: "drone-services",
@@ -67,7 +68,7 @@ export const services: Service[] = [
     detailsBn: ["স্প্রে ও ফসলের যত্নে সহায়তা", "আবেদনের পর মূল্য ও সময়সূচি নিশ্চিতকরণ", "সম্পন্ন সেবার রেকর্ড ও ফিডব্যাক"],
     detailsEn: ["Support for spraying and crop care", "Price and schedule confirmed after request", "Job records and feedback after completion"],
     status: "limited",
-    imageKey: "droneField",
+    icon: "drone",
   },
   {
     slug: "tools-machinery",
@@ -79,7 +80,7 @@ export const services: Service[] = [
     detailsBn: ["কৃষি সরঞ্জাম: পণ্য ও ব্যবহার", "যন্ত্রসেবা: পাইলট, উপলব্ধতা যাচাই সাপেক্ষে", "অপারেটর ও সময়সূচি নিশ্চিতকরণ"],
     detailsEn: ["Agricultural tools: products and usage", "Machinery services: pilot, subject to availability", "Operator and schedule confirmation"],
     status: "pilot",
-    imageKey: "tractor",
+    icon: "wrench",
   },
   {
     slug: "expert-support",
@@ -91,7 +92,7 @@ export const services: Service[] = [
     detailsBn: ["ফসল ও জমি সংক্রান্ত পরামর্শ", "কেন্দ্রে এসে অথবা আবেদনের মাধ্যমে", "মাঠপর্যায়ের ফলো-আপ"],
     detailsEn: ["Advice on crops and land", "In person at a centre or via request", "Field-level follow-up"],
     status: "available",
-    imageKey: "fieldWork",
+    icon: "expert",
   },
   {
     slug: "digital-platform",
@@ -103,7 +104,7 @@ export const services: Service[] = [
     detailsBn: ["কৃষক প্রোফাইল ও খামারের তথ্য", "সেবা আবেদন ও ট্র্যাকিং", "কেন্দ্রের সঙ্গে সংযোগ"],
     detailsEn: ["Farmer profile and farm information", "Service requests and tracking", "Connected to centres"],
     status: "available",
-    imageKey: "farmerTech",
+    icon: "smartphone",
   },
 ];
 
