@@ -127,6 +127,12 @@ export default async function HomePage({
         <p className="mt-2 text-sm text-charcoal/70">
           {dict.snapshot.footnote} {dict.common.lastUpdated}: {formatDisplayDate(metrics.lastUpdated, lang)}
         </p>
+        <Link
+          href={`${localizedPath(lang, "/impact")}#methodology`}
+          className="mt-3 inline-block font-semibold text-forest underline-offset-4 hover:underline"
+        >
+          {dict.snapshot.verifyLink}
+        </Link>
       </Section>
 
       {/* What we do */}

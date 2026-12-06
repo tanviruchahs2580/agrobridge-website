@@ -50,6 +50,7 @@ export default async function ResourcesPage({
               <div className="mt-5 flex items-center justify-between gap-3">
                 <span className="text-xs font-medium text-charcoal/70">
                   {dict.common.lastUpdated}: {formatDisplayDate(article.updated, lang)}
+                  {!article.reviewedBy ? ` · ${dict.pages.resources.reviewPending}` : null}
                 </span>
                 <Link
                   href={localizedPath(lang, `/resources/${article.slug}`)}

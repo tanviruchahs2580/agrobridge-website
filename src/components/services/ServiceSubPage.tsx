@@ -3,6 +3,7 @@ import type { Dictionary } from "@/i18n/dictionaries/bn";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { PageHeader, Section, containerClass } from "@/components/ui/ui";
 import { centres } from "@/data/centres";
+import { siteConfig } from "@/config/site";
 import { images, type ImageKey } from "@/data/images";
 import type { Locale } from "@/i18n/locales";
 
@@ -83,7 +84,7 @@ export function ServiceSubPage({
             <LeadForm
               labels={dict.forms}
               common={dict.common}
-              defaultType="service"
+              defaultType="service" lockType="service" phoneDisplay={siteConfig.phoneDisplay}
               centreOptions={centreOptions}
             />
           </div>

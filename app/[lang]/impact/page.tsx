@@ -89,6 +89,13 @@ export default async function ImpactPage({
           {dict.common.lastUpdated}: {formatDisplayDate(metrics.lastUpdated, lang)}
         </p>
 
+        <section id="methodology" className="mt-12 scroll-mt-24 rounded-3xl border border-charcoal/10 p-7 sm:p-9">
+          <h2 className="text-xl font-bold text-charcoal">{page.methodology.title}</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/80">
+            {page.methodology.text}
+          </p>
+        </section>
+
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <article className="rounded-3xl bg-forest-dark p-7 text-white sm:p-9">
             <h2 className="text-xl font-bold">{page.gmvTitle}</h2>

@@ -53,6 +53,17 @@ export default async function CentreProfilePage({
             </p>
           ) : null}
 
+          <dl className="mt-6 space-y-1.5 text-[15px] text-charcoal/75">
+            <div className="flex gap-2">
+              <dt className="font-semibold text-charcoal">{page.statusOperating}:</dt>
+              <dd>{page.statusOperating}</dd>
+            </div>
+            <div className="flex gap-2">
+              <dt className="font-semibold text-charcoal">{dict.common.lastUpdated}:</dt>
+              <dd>{page.lastVerifiedPending}</dd>
+            </div>
+          </dl>
+
           <p className="mt-8 leading-relaxed text-charcoal/75">
             {page.bothCentresNote}
           </p>

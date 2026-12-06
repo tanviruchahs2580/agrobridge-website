@@ -53,6 +53,8 @@ export interface ResourceArticle {
   paragraphsBn: string[];
   paragraphsEn: string[];
   updated: string;
+  /** Named qualified reviewer once assigned (null = review in progress). */
+  reviewedBy: string | null;
 }
 
 export const resourceArticles: ResourceArticle[] = [
@@ -73,6 +75,7 @@ export const resourceArticles: ResourceArticle[] = [
       "Buy only products approved for your specific crop, and never exceed the labelled dose — overdosing damages crops, pollutes the environment, and raises costs. When in doubt, ask an agricultural expert.",
     ],
     updated: "2026-12-05",
+    reviewedBy: null,
   },
   {
     slug: "fertilizer-basics",
@@ -91,6 +94,7 @@ export const resourceArticles: ResourceArticle[] = [
       "Follow the dose on the label and packaging. Excess fertilizer raises costs and can harm soil over time. For plot-specific advice, talk to an expert at a centre.",
     ],
     updated: "2026-12-05",
+    reviewedBy: null,
   },
   {
     slug: "preparing-for-drone-service",
@@ -109,6 +113,7 @@ export const resourceArticles: ResourceArticle[] = [
       "After completion, the job status and your feedback are recorded. Report any issue to the centre — follow-up is part of the service.",
     ],
     updated: "2026-12-05",
+    reviewedBy: null,
   },
 ];
 

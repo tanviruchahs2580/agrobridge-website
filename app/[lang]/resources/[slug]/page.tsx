@@ -51,6 +51,7 @@ export default async function ResourceArticlePage({
         <div className={`${containerClass} max-w-3xl px-0`}>
           <p className="text-sm text-charcoal/70">
             {dict.common.lastUpdated}: {formatDisplayDate(article.updated, lang)}
+            {!article.reviewedBy ? ` · ${dict.pages.resources.reviewPending}` : null}
           </p>
           <div className="mt-5 space-y-5">
             {paragraphs.map((paragraph) => (

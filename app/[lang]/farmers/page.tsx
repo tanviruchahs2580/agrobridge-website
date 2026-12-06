@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { PageHeader, Section, containerClass } from "@/components/ui/ui";
 import { centres } from "@/data/centres";
+import { siteConfig } from "@/config/site";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata({
@@ -80,6 +81,19 @@ export default async function FarmersPage({
             {page.complaintText}
           </p>
         </div>
+
+        <h2 className="mt-14 text-2xl font-bold text-charcoal">{page.rights.title}</h2>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          {page.rights.items.map((item) => (
+            <article
+              key={item.title}
+              className="rounded-2xl border border-charcoal/10 p-6"
+            >
+              <h3 className="font-bold text-charcoal">{item.title}</h3>
+              <p className="mt-2 leading-relaxed text-charcoal/75">{item.text}</p>
+            </article>
+          ))}
+        </div>
       </Section>
 
       <section id="register" className="scroll-mt-24 border-t border-charcoal/10">
@@ -94,7 +108,7 @@ export default async function FarmersPage({
             <LeadForm
               labels={dict.forms}
               common={dict.common}
-              defaultType="farmer"
+              defaultType="farmer" lockType="farmer" phoneDisplay={siteConfig.phoneDisplay}
               centreOptions={centreOptions}
             />
           </div>

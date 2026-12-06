@@ -10,6 +10,7 @@ import {
   statusFromKey,
 } from "@/components/ui/ui";
 import { centres } from "@/data/centres";
+import { siteConfig } from "@/config/site";
 import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
@@ -52,7 +53,24 @@ export default async function InvestorsPage({
     <>
       <PageHeader title={page.title} intro={page.intro} />
       <Section>
-        <div className="grid gap-14 lg:grid-cols-2">
+        <InvestorHeading>{page.atAGlance.title}</InvestorHeading>
+        <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {page.atAGlance.items.map((item) => (
+            <div
+              key={item.label}
+              className="rounded-2xl border border-forest/20 bg-soft p-5"
+            >
+              <dt className="text-sm font-semibold text-charcoal/60">{item.label}</dt>
+              <dd className="mt-1.5 font-bold leading-snug text-charcoal">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <article className="mt-8 rounded-3xl border border-dashed border-charcoal/25 bg-white p-7">
+          <h3 className="text-lg font-bold text-charcoal">{page.team.title}</h3>
+          <p className="mt-2 max-w-3xl leading-relaxed text-charcoal/80">{page.team.text}</p>
+        </article>
+
+        <div className="mt-14 grid gap-14 lg:grid-cols-2">
           <div>
             <InvestorHeading>{page.problemTitle}</InvestorHeading>
             <ul className="mt-5 space-y-3">
@@ -114,6 +132,28 @@ export default async function InvestorsPage({
         </div>
 
         <div className="mt-16">
+          <InvestorHeading>{page.unitEconomics.title}</InvestorHeading>
+          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/75">
+            {page.unitEconomics.intro}
+          </p>
+          <div className="mt-6 overflow-x-auto rounded-2xl border border-charcoal/10">
+            <table className="w-full min-w-[560px] text-left">
+              <tbody>
+                {page.unitEconomics.rows.map((row) => (
+                  <tr key={row.name} className="border-t border-charcoal/10 first:border-t-0">
+                    <td className="px-5 py-4 font-medium text-charcoal">{row.name}</td>
+                    <td className="px-5 py-4 text-charcoal/75">{row.desc}</td>
+                    <td className="px-5 py-4 text-right font-semibold text-charcoal/50">
+                      {dict.common.notReported}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="mt-16">
           <InvestorHeading>{page.expansionTitle}</InvestorHeading>
         </div>
         <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -134,6 +174,48 @@ export default async function InvestorsPage({
           ))}
         </div>
         <p className="mt-4 text-charcoal/70">{page.expansionNote}</p>
+
+        <div className="mt-14 rounded-3xl bg-soft p-7 sm:p-9">
+          <InvestorHeading>{page.expansionPlaybook.title}</InvestorHeading>
+          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/80">
+            {page.expansionPlaybook.intro}
+          </p>
+          <ol className="mt-5 space-y-2.5">
+            {page.expansionPlaybook.steps.map((step, index) => (
+              <li key={step} className="flex items-start gap-3 text-charcoal/85">
+                <span
+                  aria-hidden="true"
+                  className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-forest text-sm font-bold text-white"
+                >
+                  {index + 1}
+                </span>
+                <span className="pt-0.5 leading-relaxed">{step}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="mt-14">
+          <InvestorHeading>{page.risks.title}</InvestorHeading>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {page.risks.items.map((risk) => (
+              <article
+                key={risk.title}
+                className="rounded-2xl border border-charcoal/10 p-6"
+              >
+                <h3 className="font-bold text-charcoal">{risk.title}</h3>
+                <p className="mt-2 leading-relaxed text-charcoal/75">{risk.text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-12 rounded-3xl border border-forest/25 bg-soft p-7 sm:p-9">
+          <InvestorHeading>{page.capitalPlan.title}</InvestorHeading>
+          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/80">
+            {page.capitalPlan.text}
+          </p>
+        </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-2">
           <div>
@@ -180,7 +262,7 @@ export default async function InvestorsPage({
             <LeadForm
               labels={dict.forms}
               common={dict.common}
-              defaultType="investor"
+              defaultType="investor" lockType="investor" phoneDisplay={siteConfig.phoneDisplay}
               centreOptions={centreOptions}
             />
           </div>

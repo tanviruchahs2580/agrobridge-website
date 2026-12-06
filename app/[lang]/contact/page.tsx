@@ -101,6 +101,15 @@ export default async function ContactPage({
             </li>
           ))}
         </ul>
+
+        <div className="mt-10 max-w-3xl rounded-3xl bg-soft p-7">
+          <h2 className="text-lg font-bold text-charcoal">
+            {dict.pages.contact.grievance.title}
+          </h2>
+          <p className="mt-2 leading-relaxed text-charcoal/80">
+            {dict.pages.contact.grievance.text}
+          </p>
+        </div>
       </Section>
 
       <section className="border-t border-charcoal/10">
@@ -112,7 +121,7 @@ export default async function ContactPage({
             <LeadForm
               labels={dict.forms}
               common={dict.common}
-              defaultType="contact"
+              defaultType="contact" phoneDisplay={siteConfig.phoneDisplay}
               centreOptions={centreOptions}
             />
           </div>

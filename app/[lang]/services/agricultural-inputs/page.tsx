@@ -3,6 +3,7 @@ import { LeadForm } from "@/components/forms/LeadForm";
 import { ServiceCard } from "@/components/services/ServiceCard";
 import { PageHeader, Section, containerClass } from "@/components/ui/ui";
 import { centres } from "@/data/centres";
+import { siteConfig } from "@/config/site";
 import { services } from "@/data/services";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
@@ -58,7 +59,7 @@ export default async function AgriculturalInputsPage({
             <LeadForm
               labels={dict.forms}
               common={dict.common}
-              defaultType="service"
+              defaultType="service" lockType="service" phoneDisplay={siteConfig.phoneDisplay}
               centreOptions={centreOptions}
             />
           </div>

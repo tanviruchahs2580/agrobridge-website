@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { LeadForm } from "@/components/forms/LeadForm";
 import { PageHeader, Section, containerClass } from "@/components/ui/ui";
 import { centres } from "@/data/centres";
+import { siteConfig } from "@/config/site";
 import { localizedPath } from "@/i18n/locales";
 import { loadPage, pageMetadata } from "@/lib/metadata";
 
@@ -67,7 +68,7 @@ export default async function PartnersPage({
           <LeadForm
             labels={dict.forms}
             common={dict.common}
-            defaultType="partner"
+            defaultType="partner" lockType="partner" phoneDisplay={siteConfig.phoneDisplay}
             centreOptions={centreOptions}
           />
         </div>

@@ -45,6 +45,7 @@ export default async function BusinessModelPage({
 }) {
   const { dict } = await loadPage(params);
   const page = dict.pages.businessModel;
+  const cols = page.economics.columns;
   const layers = [
     page.diagram.physical,
     page.diagram.digital,
@@ -78,32 +79,33 @@ export default async function BusinessModelPage({
         </div>
 
         <h2 className="mt-16 text-2xl font-bold text-charcoal sm:text-3xl">
-          {page.revenueTitle}
+          {page.economics.title}
         </h2>
         <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/75">
           {page.revenueNote}
         </p>
 
         <div className="mt-6 overflow-x-auto rounded-2xl border border-charcoal/10">
-          <table className="w-full min-w-[560px] text-left">
+          <table className="w-full min-w-[880px] text-left">
             <thead>
               <tr className="bg-soft text-sm text-charcoal/60">
-                <th scope="col" className="px-5 py-3.5 font-semibold">
-                  {dict.common.revenueSource}
-                </th>
-                <th scope="col" className="px-5 py-3.5 font-semibold">
-                  {dict.common.revenueModel}
-                </th>
-                <th scope="col" className="px-5 py-3.5 font-semibold">
-                  {dict.common.statusLabel}
-                </th>
+                <th scope="col" className="px-5 py-3.5 font-semibold">{cols.stream}</th>
+                <th scope="col" className="px-5 py-3.5 font-semibold">{cols.payer}</th>
+                <th scope="col" className="px-5 py-3.5 font-semibold">{cols.sold}</th>
+                <th scope="col" className="px-5 py-3.5 font-semibold">{cols.recognition}</th>
+                <th scope="col" className="px-5 py-3.5 font-semibold">{cols.costs}</th>
+                <th scope="col" className="px-5 py-3.5 font-semibold">{cols.status}</th>
+                <th scope="col" className="px-5 py-3.5 font-semibold">{cols.owner}</th>
               </tr>
             </thead>
             <tbody>
-              {page.revenues.map((row) => (
-                <tr key={row.name} className="border-t border-charcoal/10">
-                  <td className="px-5 py-4 font-medium text-charcoal">{row.name}</td>
-                  <td className="px-5 py-4 text-charcoal/75">{row.model}</td>
+              {page.economics.rows.map((row) => (
+                <tr key={row.stream} className="border-t border-charcoal/10">
+                  <td className="px-5 py-4 font-medium text-charcoal">{row.stream}</td>
+                  <td className="px-5 py-4 text-charcoal/75">{row.payer}</td>
+                  <td className="px-5 py-4 text-charcoal/75">{row.sold}</td>
+                  <td className="px-5 py-4 text-charcoal/75">{row.recognition}</td>
+                  <td className="px-5 py-4 text-charcoal/75">{row.costs}</td>
                   <td className="px-5 py-4">
                     <StatusBadge
                       status={statusFromKey(
@@ -112,6 +114,7 @@ export default async function BusinessModelPage({
                       labels={dict.common}
                     />
                   </td>
+                  <td className="px-5 py-4 text-charcoal/75">{row.owner}</td>
                 </tr>
               ))}
             </tbody>

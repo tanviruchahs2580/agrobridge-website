@@ -71,6 +71,13 @@ export default async function AboutPage({
           ))}
         </div>
 
+        <article className="mt-12 rounded-3xl border border-dashed border-charcoal/25 bg-soft p-7 sm:p-9">
+          <h2 className="text-xl font-bold text-charcoal">{page.leadership.title}</h2>
+          <p className="mt-3 max-w-3xl leading-relaxed text-charcoal/80">
+            {page.leadership.text}
+          </p>
+        </article>
+
         <div className={`${containerClass} px-0 pt-14`}>
           <h2 className="text-2xl font-bold text-charcoal sm:text-3xl">
             {page.positioningTitle}

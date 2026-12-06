@@ -81,6 +81,7 @@ export const en: Dictionary = {
     serviceCategories: "Service categories",
     note: "100 registered farmers does not mean 100 active customers — the two numbers are different. Monthly active farmers, revenue, profit, and order figures are not yet reported; we never publish a number we have not verified.",
     footnote: "Figures reflect the latest approved records.",
+    verifyLink: "How we verify our numbers",
   },
   whatWeDo: {
     title: "Products and services for everyday farming needs",
@@ -168,6 +169,10 @@ export const en: Dictionary = {
         intro:
           "From two local centres, AgroBridge is building one coordinated system that brings products, services, and technology to farmers — physical presence, field support, and a digital platform working together.",
       },
+      leadership: {
+        title: "Leadership & Governance",
+        text: "Founder and operating-team profiles will be published after verification and consent. Accountability is structured as Operations, Finance, Agronomy & Compliance, and Technology & Data — a named owner for each area is being finalised. No advisor or board member is shown without verification.",
+      },
       aboutCompliance: {
         title: "Compliance & Quality",
         intro:
@@ -189,16 +194,28 @@ export const en: Dictionary = {
       revenueTitle: "Revenue streams",
       revenueNote:
         "Operating revenue sources and future opportunities are shown separately. Streams that are not yet live are never presented as current revenue.",
-      revenues: [
-        { name: "Seeds, fertilizers & farm inputs", model: "Product sales margin", statusKey: "available" },
-        { name: "Pesticides", model: "Product sales margin", statusKey: "available" },
-        { name: "Agricultural tools", model: "Product sales margin", statusKey: "available" },
-        { name: "Drone services", model: "Service fee", statusKey: "available" },
-        { name: "Machinery rental & services", model: "Rental / service fee", statusKey: "pilot" },
-        { name: "Supplier partnerships", model: "Distribution / partnership income", statusKey: "comingSoon" },
-        { name: "Digital platform services", model: "Service / platform income", statusKey: "comingSoon" },
-        { name: "Institutional projects", model: "Contract-based income", statusKey: "comingSoon" },
-      ],
+      economics: {
+        title: "Economics by revenue stream",
+        columns: {
+          stream: "Revenue stream",
+          payer: "Who pays",
+          sold: "What is sold",
+          recognition: "Recognition",
+          costs: "Direct costs",
+          status: "Status",
+          owner: "Owner",
+        },
+        rows: [
+          { stream: "Seeds, fertilizers & inputs", payer: "Farmer", sold: "Products", recognition: "At sale", costs: "Procurement & logistics", statusKey: "available", owner: "Operations" },
+          { stream: "Pesticides", payer: "Farmer", sold: "Registered products", recognition: "At sale", costs: "Procurement & compliance", statusKey: "limited", owner: "Ops/Compliance" },
+          { stream: "Agricultural tools", payer: "Farmer", sold: "Tools", recognition: "At sale", costs: "Purchase cost", statusKey: "available", owner: "Operations" },
+          { stream: "Drone services", payer: "Farmer", sold: "Field service", recognition: "On completion", costs: "Operator & equipment", statusKey: "limited", owner: "Drone Operations" },
+          { stream: "Machinery rental/services", payer: "Farmer", sold: "Rental/service", recognition: "On completion", costs: "Maintenance", statusKey: "pilot", owner: "Operations" },
+          { stream: "Supplier partnerships", payer: "Supplier", sold: "Distribution service", recognition: "Per agreement", costs: "Distribution cost", statusKey: "comingSoon", owner: "Procurement" },
+          { stream: "Digital platform", payer: "To be defined", sold: "Platform service", recognition: "Per policy", costs: "Technology operations", statusKey: "comingSoon", owner: "Product" },
+          { stream: "Institutional projects", payer: "Institution", sold: "Project services", recognition: "Contract milestones", costs: "Project delivery", statusKey: "comingSoon", owner: "Business Development" },
+        ],
+      },
       unitEconomicsTitle: "What we prove next",
       unitEconomics:
         "Our next step is to verify unit economics: which categories create the most farmer value and gross profit, what the repeat-customer rate is, and how each centre performs. This data collection is under way; no financial chart is published without verification.",
@@ -314,6 +331,15 @@ export const en: Dictionary = {
         title: "How to get a service",
         intro: "See the steps from sending a request to receiving a service.",
       },
+      rights: {
+        title: "Farmer rights & support",
+        items: [
+          { title: "Clear information", text: "You have the right to know why your information is collected and how it will be used. It is not used without your consent." },
+          { title: "Correction & deletion", text: "Contact us through the contact page or your nearest centre to correct wrong information or request deletion." },
+          { title: "Complaint process", text: "Complaints are recorded and reviewed by the responsible team. You can also complain in person at a centre." },
+          { title: "Registration is not an order", text: "A registration request does not guarantee approval, a service booking, or delivery. Confirmation follows team verification." },
+        ],
+      },
     },
     locations: {
       title: "Our Locations",
@@ -326,6 +352,8 @@ export const en: Dictionary = {
         "Exact addresses, opening hours, responsible persons, and GPS locations will be published here after verification — including confirmation of Taherpur centre's administrative location.",
       servicesAtCentre: "Services at this centre",
       bothCentresNote: "Core service categories are currently offered at both centres; please verify a specific service at the centre before travelling.",
+      statusOperating: "Operating",
+      lastVerifiedPending: "Verification in progress",
     },
     technology: {
       title: "The AgroBridge App",
@@ -372,6 +400,10 @@ export const en: Dictionary = {
       casesTitle: "Real case studies",
       casesText:
         "At least three documented farmer case studies — with date, place, problem, service delivered, and evidence — are being prepared. Yield-growth claims require comparable before/after data; fictional stories are never published.",
+      methodology: {
+        title: "How our numbers are verified",
+        text: "Every published figure requires a definition, source system, reporting period, and approver. Registered, active, transacting, and repeat farmers are separate definitions and are never interchanged. Unmeasured or unreconciled figures are shown as “Not reported” — estimated numbers are never published.",
+      },
     },
     investors: {
       title: "Investors",
@@ -426,6 +458,58 @@ export const en: Dictionary = {
         "For seriously interested investors we share a detailed presentation, financial summary, and operating reports under approval. Sensitive financial statements, farmers' personal data, and confidential supplier agreements are never left open on the public website.",
       requestDeckCta: "Request the investor deck",
       discussCta: "Discuss investment",
+      atAGlance: {
+        title: "Company at a Glance",
+        items: [
+          { label: "Business type", value: "Integrated agricultural service network & digital platform" },
+          { label: "Stage", value: "Early operating and validation stage" },
+          { label: "Operating area", value: "Puthia-focused (Rajshahi)" },
+          { label: "Physical centres", value: "2 (Mollapara & Taherpur)" },
+          { label: "Legal identity", value: "To be published after verification" },
+        ],
+      },
+      unitEconomics: {
+        title: "Unit Economics — Measurement Framework",
+        intro:
+          "The KPIs below form the basis of investable reporting. No value is published without Finance-approved data — all are currently “Not reported”.",
+        rows: [
+          { name: "CAC per activated farmer", desc: "Acquisition spend divided by new activated farmers" },
+          { name: "Average order value", desc: "Mean value of completed transactions" },
+          { name: "Gross margin by category", desc: "Gross profit rate for each service category" },
+          { name: "Repeat farmer rate", desc: "Share of farmers with multiple qualifying transactions" },
+          { name: "Centre operating result", desc: "Centre revenue minus centre-attributable costs" },
+          { name: "Break-even point", desc: "Revenue needed to cover a centre's fixed costs" },
+        ],
+      },
+      expansionPlaybook: {
+        title: "Expansion Playbook",
+        intro: "Each step is validated against measurable criteria before a new centre opens:",
+        steps: [
+          "Site selection and local demand assessment",
+          "Centre capex, working capital, and staffing plan",
+          "Procurement, inventory, and service-delivery SOPs",
+          "Farmer onboarding, grievance, and quality control",
+          "Monthly financial reconciliation and centre profitability reporting",
+        ],
+      },
+      risks: {
+        title: "Risks & Mitigations",
+        items: [
+          { title: "Seasonal demand", text: "Agricultural demand is seasonal — stocking and staffing plans account for seasonal swings." },
+          { title: "Inventory & expiry risk", text: "Input stock expiry and price volatility affect working capital; inventory control is part of operating SOPs." },
+          { title: "Regulatory risk", text: "Pesticide and drone services operate under applicable licences and permissions — claims are not published before verification." },
+          { title: "Operational risk", text: "Centre operations run on standardised SOPs with monthly reporting." },
+          { title: "Data risk", text: "Farmer data is handled with role-based access and audit logs; personal data is never published on the public website." },
+        ],
+      },
+      capitalPlan: {
+        title: "Capital Plan",
+        text: "Capital is directed to centre expansion, inventory and working capital, machinery and drones, technology, field operations, distribution, and farmer acquisition — released against milestones. No amount, equity, or valuation is published without an approved financial model.",
+      },
+      team: {
+        title: "Leadership & Operations",
+        text: "Founder and operating-team profiles will be published after verification and consent. Accountability is structured as: Operations, Finance, Agronomy & Compliance, Technology & Data — a named owner for each area is being finalised.",
+      },
       requestInfo: {
         title: "Investor Information Request",
         intro:
@@ -457,6 +541,7 @@ export const en: Dictionary = {
       title: "Knowledge Hub",
       intro:
         "Practical guidance for farmers and field workers. The information here is educational; for decisions on your specific land and crop, consult an agricultural expert.",
+      reviewPending: "Expert review in progress",
     },
     news: {
       title: "News & Updates",
@@ -469,6 +554,10 @@ export const en: Dictionary = {
       channelsTitle: "Direct contact channels",
       noChannelText: "Direct contact channels will be added here shortly. Until then, use the form below or contact your nearest centre.",
       formTitle: "Send a message",
+      grievance: {
+        title: "Complaints & concerns",
+        text: "For a complaint about a service, product, or use of your information, choose “General contact” in the form and describe it, or raise it at a centre. Every complaint is recorded and reviewed by the responsible team.",
+      },
     },
     compliance: {
       title: "Quality & Compliance",
@@ -482,6 +571,24 @@ export const en: Dictionary = {
       ],
       docsNote:
         "Our licence numbers and authorisation details will be added here after verification. Nothing unverified is published.",
+      evidence: {
+        title: "Compliance Evidence Register",
+        intro:
+          "Each row reflects verification progress. Only verified AgroBridge evidence is published — another organisation's certificate is never presented as ours.",
+        statusPending: "Verification in progress",
+        statusPublished: "Published",
+        statusDraft: "Under review",
+        rows: [
+          { activity: "Company registration", requirement: "Applicable legal registration", status: "pending" },
+          { activity: "Trade licence", requirement: "Local-authority trade licence", status: "pending" },
+          { activity: "Pesticide retail licence", requirement: "Applicable authority licence & conditions", status: "pending" },
+          { activity: "Supplier authorisation", requirement: "Product/brand-specific permission", status: "pending" },
+          { activity: "Drone operating permissions", requirement: "Activity-specific permissions & conditions", status: "pending" },
+          { activity: "Product registrations", requirement: "Applicable product approval", status: "pending" },
+          { activity: "Safe-use SOP summary", requirement: "Internal operating SOP", status: "published" },
+          { activity: "Privacy policy", requirement: "Legal review", status: "draft" },
+        ],
+      },
     },
     privacy: {
       title: "Privacy Policy",
@@ -572,7 +679,8 @@ export const en: Dictionary = {
         "This request may have already been received. Please try again to send corrected details.",
       generic: "Something went wrong. Please try again.",
       deliveryFailed:
-        "Online submission is unavailable right now. Please contact us by phone or at your nearest centre.",
+        "Online submission is unavailable right now. Please try again.",
+      centreFallback: "or visit your nearest centre.",
     },
     honeypotLabel: "Leave this field empty",
   },
