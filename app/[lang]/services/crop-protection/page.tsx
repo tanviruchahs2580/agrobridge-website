@@ -30,7 +30,6 @@ export default async function CropProtectionPage({
       serviceSlug="pesticides"
       title={copy.title}
       intro={copy.intro}
-      imageKey="greenhouse"
       points={copy.points}
       howTitle={copy.howTitle}
       howText={copy.howText}

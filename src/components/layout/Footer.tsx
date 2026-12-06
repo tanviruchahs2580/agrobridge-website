@@ -149,7 +149,15 @@ export function Footer({ lang, dict }: FooterProps) {
                 {dict.pages.accessibility.title}
               </Link>
             </li>
-            <li className="text-white/60">{dict.footer.photoCredit}</li>
+            <li className="text-white/60">
+              {dict.footer.photoCredit}{" "}
+              <Link
+                href={`${localizedPath(lang, "/services")}#photo-credits`}
+                className="underline underline-offset-2 hover:text-white"
+              >
+                {dict.footer.photoCreditsLink}
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
