@@ -43,6 +43,12 @@ Request-changes verdict with 3 Critical / 9 Important. Fix pass (commit 06b80fc)
 - Full audit + rating: `audit-2026-12-06.md` (78 → 89/100 website scope).
 - Deployed to Netlify via Git connection; live smoke re-run after deploy (see README/launch checklist).
 
+## Addendum 2026-12-06 (rollback rehearsal)
+
+- Rehearsed on the live Netlify project **2026-12-06**: published Git-connected deploy `main@3f60d58`, then used Deploy details → **Publish deploy** (confirm) to roll production back to `main@795d45b`. Verified at the edge: live CSP reverted to the previous build's policy (`script-src 'unsafe-inline'`, no nonce) with HTTP 200.
+- Redeploy path verified immediately after: a normal `main` push (this docs commit) triggers a fresh Git build and republishes HEAD — confirmed by the Published deploy changing to the new commit and a full live smoke pass.
+- Rollback owner: project owner (Netlify project admin). Rollback time: <1 minute (republish existing deploy, no rebuild). Forward-fix = push fix commit (Git-connected auto-deploy).
+
 ## Release candidate
 
 Branch `feat/enterprise-v2`, HEAD at time of report: see git log. Status: **staging/preview-ready; production blocked by external facts/systems** (not by website code defects found in review, after fix pass).
