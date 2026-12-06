@@ -17,6 +17,10 @@ const ROUTE_ALIASES: Record<string, string> = {
   "/services/tools-machinery": "/services/machinery-tools",
   "/privacy-policy": "/privacy",
   "/terms-of-use": "/terms",
+  // Merged into the canonical Quality & Compliance page (2026-12). Kept
+  // here, not in next.config redirects: on Netlify the proxy runs first
+  // and rewrites BN paths to /bn/..., so a next.config rule never matches.
+  "/about/compliance": "/quality-compliance",
 };
 
 function withSecurityHeaders(response: NextResponse) {

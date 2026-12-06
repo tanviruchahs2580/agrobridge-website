@@ -44,6 +44,18 @@ describe("proxy locale routing (PRD §5.1)", () => {
     expect(pathnameOf(d)).toBe("/privacy");
   });
 
+  it("redirects the merged /about/compliance page in both locales (proxy, not next.config)", () => {
+    const bnRes = proxy(new NextRequest("http://localhost:3000/about/compliance"));
+    expect(bnRes.status).toBe(308);
+    expect(pathnameOf(bnRes)).toBe("/quality-compliance");
+    const legacy = proxy(new NextRequest("http://localhost:3000/bn/about/compliance/"));
+    expect(legacy.status).toBe(308);
+    expect(pathnameOf(legacy)).toBe("/quality-compliance");
+    const enRes = proxy(new NextRequest("http://localhost:3000/en/about/compliance"));
+    expect(enRes.status).toBe(308);
+    expect(pathnameOf(enRes)).toBe("/en/quality-compliance");
+  });
+
   it("sets CSP and HSTS on document responses (nonce deferred — see proxy.ts note)", () => {
     const res = proxy(new NextRequest("http://localhost:3000/about"));
     const csp = res.headers.get("content-security-policy") ?? "";

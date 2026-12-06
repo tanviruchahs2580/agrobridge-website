@@ -16,13 +16,9 @@ const nextConfig: NextConfig = {
       (process.env.CONTEXT === "production" ? process.env.URL : process.env.DEPLOY_PRIME_URL) ?? "",
   },
   outputFileTracingRoot: projectRoot,
-  // /about/compliance duplicated /quality-compliance; one canonical page.
-  async redirects() {
-    return [
-      { source: "/about/compliance", destination: "/quality-compliance", permanent: true },
-      { source: "/en/about/compliance", destination: "/en/quality-compliance", permanent: true },
-    ];
-  },
+  // Renamed/merged URLs (e.g. /about/compliance) redirect in proxy.ts
+  // ROUTE_ALIASES — not here, because on Netlify the proxy rewrites BN
+  // paths before next.config redirects are evaluated.
   // Security baseline. CSP + HSTS are set in proxy.ts; the remaining
   // static headers live here.
   async headers() {
