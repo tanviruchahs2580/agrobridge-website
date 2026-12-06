@@ -54,7 +54,7 @@ export const services: Service[] = [
     summaryEn: "Registered products, label instructions, and safe-use support.",
     detailsBn: ["নিবন্ধিত পণ্যের তথ্য", "লেবেলের নির্দেশনা ও সতর্কতা", "নিরাপদ ব্যবহারের নির্দেশনা", "লাইসেন্স শর্ত অনুযায়ী বিক্রি"],
     detailsEn: ["Registered-product information", "Label instructions and warnings", "Safe-use guidance", "Sale under licence conditions"],
-    status: "available",
+    status: "limited",
     imageKey: "greenhouse",
   },
   {
@@ -66,7 +66,7 @@ export const services: Service[] = [
     summaryEn: "Field-level drone services — request, verification, and scheduling.",
     detailsBn: ["স্প্রে ও ফসলের যত্নে সহায়তা", "আবেদনের পর মূল্য ও সময়সূচি নিশ্চিতকরণ", "সম্পন্ন সেবার রেকর্ড ও ফিডব্যাক"],
     detailsEn: ["Support for spraying and crop care", "Price and schedule confirmed after request", "Job records and feedback after completion"],
-    status: "available",
+    status: "limited",
     imageKey: "droneField",
   },
   {
@@ -92,6 +92,18 @@ export const services: Service[] = [
     detailsEn: ["Advice on crops and land", "In person at a centre or via request", "Field-level follow-up"],
     status: "available",
     imageKey: "fieldWork",
+  },
+  {
+    slug: "digital-platform",
+    pageSlug: "technology",
+    titleBn: "ডিজিটাল প্ল্যাটফর্ম (App)",
+    titleEn: "Digital Platform (App)",
+    summaryBn: "AgroBridge App-এর মাধ্যমে সেবা গ্রহণ ও খামারের তথ্যে সংযোগ।",
+    summaryEn: "Service access and farm information through the AgroBridge App.",
+    detailsBn: ["কৃষক প্রোফাইল ও খামারের তথ্য", "সেবা আবেদন ও ট্র্যাকিং", "কেন্দ্রের সঙ্গে সংযোগ"],
+    detailsEn: ["Farmer profile and farm information", "Service requests and tracking", "Connected to centres"],
+    status: "available",
+    imageKey: "farmerTech",
   },
 ];
 

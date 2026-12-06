@@ -10,6 +10,10 @@ interface LeadFormProps {
   labels: Dictionary["forms"];
   common: Dictionary["common"];
   defaultType?: LeadType;
+  /** When set, the request type is fixed (dedicated pages: investor, register…). */
+  lockType?: LeadType;
+  /** Verified public phone for the failure fallback; null hides the call hint. */
+  phoneDisplay?: string | null;
   /** Localised centre options for the preferred-centre select. */
   centreOptions: Array<{ id: "mollapara" | "taherpur"; label: string }>;
 }
@@ -63,10 +67,12 @@ export function LeadForm({
   labels,
   common,
   defaultType = "contact",
+  lockType,
+  phoneDisplay = null,
   centreOptions,
 }: LeadFormProps) {
   const uid = useId().replace(/[:]/g, "");
-  const [type, setType] = useState<LeadType>(defaultType);
+  const [type, setType] = useState<LeadType>(lockType ?? defaultType);
   const [values, setValues] = useState<Record<string, string>>({});
   const [consent, setConsent] = useState(false);
   const [website, setWebsite] = useState("");
@@ -222,13 +228,21 @@ export function LeadForm({
         setFormError(labels.errors.conflict);
         setIdempotencyKey(newIdempotencyKey());
       } else if (response.status === 503) {
-        setFormError(labels.errors.deliveryFailed);
+        setFormError(
+          phoneDisplay
+            ? `${labels.errors.deliveryFailed} ${common.callUs}: ${phoneDisplay}`
+            : `${labels.errors.deliveryFailed} ${labels.errors.centreFallback}`,
+        );
       } else {
         setFormError(labels.errors.generic);
       }
       setStatus("failed");
     } catch {
-      setFormError(labels.errors.deliveryFailed);
+      setFormError(
+        phoneDisplay
+          ? `${labels.errors.deliveryFailed} ${common.callUs}: ${phoneDisplay}`
+          : `${labels.errors.deliveryFailed} ${labels.errors.centreFallback}`,
+      );
       setStatus("failed");
     }
   }
@@ -301,30 +315,44 @@ export function LeadForm({
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
-      <div>
-        <label htmlFor={fieldId("type")} className={labelClass}>
-          {labels.typeLabel}
-          {requiredMark()}
-        </label>
-        <select
-          id={fieldId("type")}
-          name="type"
-          value={type}
-          onChange={(e) => {
-            setType(e.target.value as LeadType);
-            setIdempotencyKey(newIdempotencyKey());
-            setFieldErrors({});
-            setFormError(null);
-          }}
-          className={inputClass}
-        >
-          {(Object.keys(labels.types) as LeadType[]).map((key) => (
-            <option key={key} value={key}>
-              {labels.types[key]}
-            </option>
-          ))}
-        </select>
-      </div>
+      {lockType ? (
+        <div>
+          <span id={`${fieldId("type")}-label`} className={labelClass}>
+            {labels.typeLabel}
+          </span>
+          <p
+            aria-labelledby={`${fieldId("type")}-label`}
+            className="mt-1.5 inline-flex rounded-full border border-forest/25 bg-brand-100 px-4 py-2 text-sm font-semibold text-forest-dark"
+          >
+            {labels.types[lockType]}
+          </p>
+        </div>
+      ) : (
+        <div>
+          <label htmlFor={fieldId("type")} className={labelClass}>
+            {labels.typeLabel}
+            {requiredMark()}
+          </label>
+          <select
+            id={fieldId("type")}
+            name="type"
+            value={type}
+            onChange={(e) => {
+              setType(e.target.value as LeadType);
+              setIdempotencyKey(newIdempotencyKey());
+              setFieldErrors({});
+              setFormError(null);
+            }}
+            className={inputClass}
+          >
+            {(Object.keys(labels.types) as LeadType[]).map((key) => (
+              <option key={key} value={key}>
+                {labels.types[key]}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       <div className="grid gap-5 sm:grid-cols-2">
         {textField({

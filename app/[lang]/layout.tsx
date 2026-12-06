@@ -8,6 +8,7 @@ import { Header } from "@/components/layout/Header";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { emailHref, phoneHref, siteConfig } from "@/config/site";
 import { getDictionary } from "@/i18n/get-dictionary";
+import { buildOrganizationJsonLd } from "@/lib/structured-data";
 import { isLocale, locales } from "@/i18n/locales";
 
 /* PRD §6.3: Inter for Latin, Noto Sans Bengali for Bangla glyphs. */
@@ -54,6 +55,17 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${notoSansBengali.variable}`}
     >
       <body className="bg-white font-sans text-charcoal antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(
+              buildOrganizationJsonLd({
+                siteUrl: siteConfig.siteUrl,
+                phoneDisplay: siteConfig.phoneDisplay,
+              }),
+            ),
+          }}
+        />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-forest focus:px-5 focus:py-2.5 focus:font-semibold focus:text-white"

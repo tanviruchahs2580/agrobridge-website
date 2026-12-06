@@ -8,6 +8,9 @@ import type { NextRequest } from "next/server";
  * - English lives under `/en/...` and is served directly.
  * - Legacy `/bn/...`, trailing-slash, and renamed-slug URLs resolve in a
  *   single 308 hop to the canonical target.
+ *
+ * Also owns response security headers (nonce-based CSP + HSTS) so the
+ * per-request nonce reaches Next's inline scripts (PRD §17.4 / ADR-006).
  */
 const ROUTE_ALIASES: Record<string, string> = {
   "/services/agri-inputs": "/services/agricultural-inputs",
@@ -15,6 +18,15 @@ const ROUTE_ALIASES: Record<string, string> = {
   "/privacy-policy": "/privacy",
   "/terms-of-use": "/terms",
 };
+
+function withSecurityHeaders(response: NextResponse, nonce: string) {
+  response.headers.set(
+    "Content-Security-Policy",
+    `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`,
+  );
+  response.headers.set("Strict-Transport-Security", "max-age=31536000");
+  return response;
+}
 
 function redirect(request: NextRequest, targetPath: string, search: string) {
   const url = new URL(request.nextUrl.href);
@@ -24,6 +36,7 @@ function redirect(request: NextRequest, targetPath: string, search: string) {
 }
 
 export function proxy(request: NextRequest) {
+  const nonce = crypto.randomUUID().replace(/-/g, "");
   const { pathname, search } = request.nextUrl;
 
   let path = pathname;
@@ -36,24 +49,36 @@ export function proxy(request: NextRequest) {
   const isEn = path === "/en" || path.startsWith("/en/");
   const bare = isEn ? path.slice("/en".length) || "/" : path;
 
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-nonce", nonce);
+
   const alias = ROUTE_ALIASES[bare];
   if (alias) {
-    return redirect(request, `${isEn ? "/en" : ""}${alias}`, search);
+    return withSecurityHeaders(
+      redirect(request, `${isEn ? "/en" : ""}${alias}`, search),
+      nonce,
+    );
   }
   if (hadBnPrefix || hadTrailingSlash) {
-    return redirect(request, path, search);
+    return withSecurityHeaders(redirect(request, path, search), nonce);
   }
   if (isEn) {
-    return NextResponse.next();
+    return withSecurityHeaders(
+      NextResponse.next({ request: { headers: requestHeaders } }),
+      nonce,
+    );
   }
 
   const url = request.nextUrl.clone();
   url.pathname = `/bn${path === "/" ? "" : path}`;
-  return NextResponse.rewrite(url);
+  return withSecurityHeaders(
+    NextResponse.rewrite(url, { request: { headers: requestHeaders } }),
+    nonce,
+  );
 }
 
 export const config = {
   matcher: [
-    "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|sitemap.xml|robots.txt).*)",
+    "/((?!api|_next/static|_next/image|favicon.ico|icon.svg|manifest.webmanifest|sitemap.xml|robots.txt|opengraph-image).*)",
   ],
 };

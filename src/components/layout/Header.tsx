@@ -19,30 +19,49 @@ interface HeaderProps {
   emailHref: string | null;
 }
 
+/**
+ * AgroBridge mark: a bridge arch with deck + pillars, crowned by a
+ * two-leaf sprout — physical network, digital connection, and growth
+ * in one glyph. Gradient forest square; sage/white leaf pair.
+ */
 function LogoMark() {
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 48 48"
       className="h-10 w-10 shrink-0"
       role="img"
       aria-hidden="true"
     >
-      <rect width="40" height="40" rx="9" fill="#166534" />
+      <defs>
+        <linearGradient id="abg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#166534" />
+          <stop offset="1" stopColor="#14532D" />
+        </linearGradient>
+      </defs>
+      <rect width="48" height="48" rx="12" fill="url(#abg)" />
       <path
-        d="M6 26c5-9 9-13 14-13s9 4 14 13"
+        d="M9 33 C16 19 32 19 39 33"
         fill="none"
         stroke="#ffffff"
-        strokeWidth="3"
+        strokeWidth="3.5"
         strokeLinecap="round"
       />
+      <path d="M9 33 H39" stroke="#ffffff" strokeWidth="3.5" strokeLinecap="round" />
       <path
-        d="M20 13c0-3 1.5-5 4-6"
-        fill="none"
-        stroke="#a3b18a"
+        d="M15 33 V39 M24 33 V39 M33 33 V39"
+        stroke="#DCFCE7"
         strokeWidth="2.5"
         strokeLinecap="round"
       />
-      <circle cx="20" cy="26" r="2.2" fill="#ffffff" />
+      <path d="M24 24 V17" stroke="#A3B18A" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        d="M24 19 C20 19 17.5 16.5 17.5 13 C21 13 23.5 15.5 24 19 Z"
+        fill="#A3B18A"
+      />
+      <path
+        d="M24 19 C28 19 30.5 16.5 30.5 13 C27 13 24.5 15.5 24 19 Z"
+        fill="#ffffff"
+      />
     </svg>
   );
 }

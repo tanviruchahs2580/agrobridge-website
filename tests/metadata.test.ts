@@ -49,6 +49,12 @@ describe("sitemap", () => {
     }
   });
 
+  it("includes a social/OG image in metadata", () => {
+    const meta = pageMetadata({ lang: "bn", dict: bn, path: "/about", title: "About" });
+    const images = meta.openGraph?.images as Array<{ url: string }> | undefined;
+    expect(images?.[0]?.url).toContain("/opengraph-image");
+  });
+
   it("advertises unprefixed BN canonical and og:url (no /bn leak)", () => {
     const meta = pageMetadata({ lang: "bn", dict: bn, path: "/about", title: "About" });
     expect(meta.alternates?.canonical).toBe("/about");

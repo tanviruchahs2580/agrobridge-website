@@ -44,6 +44,15 @@ describe("proxy locale routing (PRD §5.1)", () => {
     expect(pathnameOf(d)).toBe("/privacy");
   });
 
+  it("sets a nonce CSP and HSTS on document responses", () => {
+    const res = proxy(new NextRequest("http://localhost:3000/about"));
+    const csp = res.headers.get("content-security-policy") ?? "";
+    expect(csp).toContain("script-src 'self' 'nonce-");
+    const scriptDirective = csp.split(";").find((d) => d.trim().startsWith("script-src")) ?? "";
+    expect(scriptDirective).not.toContain("'unsafe-inline'");
+    expect(res.headers.get("strict-transport-security")).toContain("max-age=");
+  });
+
   it("matcher excludes the API and static metadata routes", () => {
     const entry: unknown = config.matcher?.[0];
     const source =

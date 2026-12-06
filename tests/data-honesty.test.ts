@@ -31,6 +31,15 @@ describe("content data honesty", () => {
     expect(mollapara.upazila?.en).toBe("Puthia");
   });
 
+  it("derives the category count from canonical service records (P0-06)", () => {
+    expect(snapshotMetrics.serviceCategories).toBe(services.length);
+  });
+
+  it("gates regulated/approval-dependent services to limited availability (P0-07)", () => {
+    expect(services.find((s) => s.slug === "pesticides")?.status).toBe("limited");
+    expect(services.find((s) => s.slug === "drone-services")?.status).toBe("limited");
+  });
+
   it("reports only the verified snapshot; unreported metrics stay null", () => {
     expect(snapshotMetrics.registeredFarmers).toBe(100);
     expect(snapshotMetrics.serviceCentres).toBe(2);

@@ -19,11 +19,15 @@ export function ServiceCard({
   const pagePath =
     service.pageSlug === "farmers"
       ? "/farmers"
-      : `/services/${service.pageSlug}`;
+      : service.pageSlug === "technology"
+        ? "/technology/agrobridge-app"
+        : `/services/${service.pageSlug}`;
   const requestHref =
     service.pageSlug === "farmers"
       ? `${localizedPath(lang, pagePath)}#register`
-      : `${localizedPath(lang, pagePath)}#request`;
+      : service.pageSlug === "technology"
+        ? localizedPath(lang, pagePath)
+        : `${localizedPath(lang, pagePath)}#request`;
 
   return (
     <article className="flex flex-col overflow-hidden rounded-2xl border border-charcoal/10 bg-white">

@@ -1,3 +1,5 @@
+import { services } from "./services";
+
 export interface SnapshotMetrics {
   registeredFarmers: number;
   serviceCentres: number;
@@ -25,7 +27,8 @@ export const snapshotMetrics: SnapshotMetrics = {
   serviceCentres: 2,
   operatingArea: { bn: "পুঠিয়া-কেন্দ্রিক", en: "Puthia-focused" },
   digitalPlatform: { bn: "AgroBridge App", en: "AgroBridge App" },
-  serviceCategories: 7,
+  // Derived from the canonical service records (audit P0-06) — never hardcoded.
+  serviceCategories: services.length,
   monthlyActiveFarmers: null,
   transactingFarmers: null,
   repeatFarmerRate: null,
