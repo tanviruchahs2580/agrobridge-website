@@ -19,10 +19,15 @@ const ROUTE_ALIASES: Record<string, string> = {
   "/terms-of-use": "/terms",
 };
 
-function withSecurityHeaders(response: NextResponse, nonce: string) {
+function withSecurityHeaders(response: NextResponse) {
+  // NOTE: nonce-based script CSP was attempted and reverted 2026-12-06 —
+  // SSG-prerendered HTML baked at build time can never match a per-request
+  // edge nonce, which blocked all Next.js chunks on Netlify (verified in
+  // live browser QA). 'unsafe-inline' remains a documented residual risk
+  // until hosting renders per-request (see threat-model.md).
   response.headers.set(
     "Content-Security-Policy",
-    `default-src 'self'; script-src 'self' 'nonce-${nonce}' 'strict-dynamic'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`,
+    "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' https://images.unsplash.com data:; font-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'",
   );
   response.headers.set("Strict-Transport-Security", "max-age=31536000");
   return response;
@@ -36,7 +41,6 @@ function redirect(request: NextRequest, targetPath: string, search: string) {
 }
 
 export function proxy(request: NextRequest) {
-  const nonce = crypto.randomUUID().replace(/-/g, "");
   const { pathname, search } = request.nextUrl;
 
   let path = pathname;
@@ -49,32 +53,22 @@ export function proxy(request: NextRequest) {
   const isEn = path === "/en" || path.startsWith("/en/");
   const bare = isEn ? path.slice("/en".length) || "/" : path;
 
-  const requestHeaders = new Headers(request.headers);
-  requestHeaders.set("x-nonce", nonce);
-
   const alias = ROUTE_ALIASES[bare];
   if (alias) {
     return withSecurityHeaders(
       redirect(request, `${isEn ? "/en" : ""}${alias}`, search),
-      nonce,
     );
   }
   if (hadBnPrefix || hadTrailingSlash) {
-    return withSecurityHeaders(redirect(request, path, search), nonce);
+    return withSecurityHeaders(redirect(request, path, search));
   }
   if (isEn) {
-    return withSecurityHeaders(
-      NextResponse.next({ request: { headers: requestHeaders } }),
-      nonce,
-    );
+    return withSecurityHeaders(NextResponse.next());
   }
 
   const url = request.nextUrl.clone();
   url.pathname = `/bn${path === "/" ? "" : path}`;
-  return withSecurityHeaders(
-    NextResponse.rewrite(url, { request: { headers: requestHeaders } }),
-    nonce,
-  );
+  return withSecurityHeaders(NextResponse.rewrite(url));
 }
 
 export const config = {

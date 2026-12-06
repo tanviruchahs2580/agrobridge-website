@@ -29,7 +29,7 @@ Status key: `FIXED` verified in repo · `BLOCKED` needs named external owner/sys
 | §5.4 | P1 | Compliance evidence register missing | 8-row register on Quality & Compliance page (pending/published/draft states) | Page render | FIXED (structure) |
 | §5.5 | P1 | Farmer rights/grievance missing | Rights section (data clarity, correction/deletion, complaint process, registration≠entitlement) + contact grievance block | Farmers/Contact pages | FIXED |
 | §7-2 | P1 | In-memory rate limiting | Trusted-hop client IP, hashed storage, bounded/pruned maps, Retry-After; durable limiter remains deploy-platform work | Route tests | PARTIAL |
-| §7-3 | P1 | CSP unsafe-inline | Nonce-based CSP via proxy (`strict-dynamic`, no script unsafe-inline) + HSTS (host-scoped) | `tests/proxy.test.ts`, live smoke headers | FIXED |
+| §7-3 | P1 | CSP unsafe-inline | Nonce CSP attempted via proxy, then **reverted after live QA** (SSG prerender/nonce mismatch blocked all chunks on Netlify); script `'unsafe-inline'` retained as documented residual + host-scoped HSTS added | `tests/proxy.test.ts`, live browser console check | PARTIAL |
 | §7-5 | P1 | Taxonomy inconsistency | See P0-06 | Data tests | FIXED |
 | §7-7 | P1 | Limited structured data/social | Organization JSON-LD (verified facts only) + dynamic OG image + Twitter cards | `tests/structured-data.test.ts`, `tests/metadata.test.ts`, live `/opengraph-image` | FIXED |
 | §7-8 | P1 | No field performance evidence | Lighthouse (browser tool) Home+Investors 100/100/100 a11y/BP/SEO after contrast fixes; field RUM still unavailable | verification-report.md | PARTIAL |

@@ -16,6 +16,6 @@
 | Notification failure | Persistence-before-success at authoritative endpoint (contract); BFF refuses in prod without target instead of faking success | deliverLead tests + smoke 503 path | Medium: depends on F-19/API implementation |
 | Map/address tampering | No exact pins published; centres `verificationStatus: pending` | Data tests | Low |
 | Dependency compromise | Lockfile committed; CI `npm ci` frozen install; audit at install (0 vulns at scaffold) | CI runs | Low; quarterly audit cadence in runbook |
-| Clickjacking / sniffing | CSP `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `nosniff`, referrer + permissions policies | Smoke header checks | Low. CSP uses `'unsafe-inline'` for Next RSC payloads — nonce-based strict CSP is P2 hardening backlog |
+| Clickjacking / sniffing | CSP `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `nosniff`, referrer + permissions policies | Smoke header checks | Medium. CSP uses `'unsafe-inline'` for scripts/styles — a nonce CSP was attempted 2026-12-06 and reverted after live QA proved SSG-prerendered HTML cannot match per-request nonces (blocked all Next chunks on Netlify); revisit only with per-request rendering. HSTS host-scoped via proxy |
 
 No P0/P1 security findings open in website scope. Privacy/security sign-off still required before production (F-16/F-20).
